@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="de" data-type="place" data-radius="soft" data-buttons="arrow" data-motion="" class="m-enter mo-js m-enter-done mo-safe" data-mode="light" style="--g-kl: 0.764; --g-k: 0.764; --g-kp: 0.106; --g-kd: 0.875;" data-tone="light" data-moments-ready="1" data-ready="1"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaffeeklatsch: Café für Kaffee und Kuchen in Leipzig</title>
+<meta name="description" content="Espresso, Filterkaffee und Kuchen in Leipzig, dienstags bis sonntags, mit der ganzen Karte und allen Preisen auf einer Seite.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kaffeeklatsch: Café in Leipzig">
+<meta property="og:description" content="Espresso, Filterkaffee und Kuchen, dienstags bis sonntags.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f1e7">
+<!-- <link rel="canonical" href="https://(die Domain des Cafés)/"> sobald die Domain feststeht -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f6f1e7; --p-surface: #ebe3d4; --p-ink: #2b241e; --p-muted: #6a5f54;
+  --p-accent: #a3472b; --p-accent-ink: #ffffff; --p-action: #a3472b; --p-action-ink: #ffffff;
+  --p-inv-bg: #2b241e; --p-inv-surface: #37302a; --p-inv-ink: #f6f1e7; --p-inv-muted: #a29c94;
+  --p-inv-accent: #f6f1e7; --p-inv-accent-ink: #2b241e; --p-inv-action: #f6f1e7; --p-inv-action-ink: #2b241e;
+  --font-display: "Nunito", system-ui, sans-serif;
+  --font-text: "Nunito", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<style>
+  .head-gap { margin-bottom: var(--s-7); }
+  .menu-groups { row-gap: var(--s-7); }
+  .menu-group .t-label { display: block; margin: 0 0 var(--s-3); font-weight: 500; color: var(--ink); }
+  .menu-group .rows > li { padding-block: 10px; }
+  .menu-strip { margin-top: var(--s-7); }
+  .menu-strip .pl-photo, .place-pair .pl-photo { display: block; overflow: hidden; }
+  .close__word { font-size: min(9vw, 130px); line-height: 1.05; }
+  @media (max-width: 639px) {
+    .close__word { font-size: 10vw; }
+    #karte .menu-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #karte .menu-strip > * { grid-column: auto; }
+    .menu-strip { margin-top: 0; }
+    #karte .menu-strip .pl-photo { --pl-r: .66 !important; }
+    #karte .menu-groups { row-gap: var(--s-4); }
+    .menu-group .rows > li { padding-block: 3px; }
+    .menu-group .t-label { margin-bottom: var(--s-2); }
+    .head-gap { margin-bottom: var(--s-6); }
+    .close__word { line-height: 1.1; }
+    #karte .menu-strip { align-content: start; }
+    #cafe .place-pair .pl-photo { --pl-r: 1.5 !important; }
+    footer.closing > .wrap { row-gap: var(--s-6); }
+    .closing__links .footer__lede { display: none; }
+  }
+  /* tablet: the groups, the strip and the pair stay across, so each section keeps to its screen */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #karte .menu-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #karte .menu-groups > * { grid-column: auto; }
+    #karte .menu-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #karte .menu-strip > * { grid-column: auto; }
+    #cafe .place-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #cafe .place-pair > * { grid-column: auto; }
+  }
+</style>
+<link rel="stylesheet" href="http://127.0.0.1:5200/assets/moments/picture-develops/moment.css"></head>
+<body>
+<!-- type: place (Café, Leipzig) · compact page, 8 Fotos
+     deal: hero place (nicht gedealt), nav nav-split (ohne Panel: keine Fotos der Kuchen), close close-word (Typo-Moment name),
+     footer footer-columns, rhythm space, buttons arrow, mark dots, Angebot strip, Raum pair, Typo-Moment name, Zimmer nicht verwendet
+     palette flour-terracotta (heller Mehlton und das Terrakotta alter Kachelöfen und Backsteine eines Leipziger Cafés), type nunito
+     moments: picture-develops auf dem ersten Foto im Abschnitt #cafe (das Foto kommt einmal hervor, wenn es ins Bild läuft) -->
+<header class="nav nav--split" data-m-nav="1">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Zum Inhalt</a>
+    <nav class="nav__links" aria-label="Hauptmenü">
+      <div class="nav__item"><a class="nav__link" href="#kaffee">Kaffee</a></div>
+      <div class="nav__item"><a class="nav__link" href="#kuchen">Kuchen</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cafe">Café</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Anfahrt</a></div>
+    </nav>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Kaffeeklatsch</a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#karte">Speisekarte ansehen</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--place is-still is-entered" data-enter="" aria-labelledby="hero-h">
+    <picture class="hero__bg" data-phone-fill=""><source media="(max-width: 639px)" srcset="assets/img/photo-m189498721-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-m189498721.webp" srcset="assets/img/photo-m189498721-500.webp 500w, assets/img/photo-m189498721-960.webp 960w, assets/img/photo-m189498721-1280.webp 1280w, assets/img/photo-m189498721.webp 1920w" sizes="100vw" width="1920" height="1280" alt="Ein Tablett mit vier Tassen Kaffee wird an der Holztheke entlanggetragen" fetchpriority="high" decoding="async" data-source="library-057" data-subject="bar" style="object-position: 45% 60%"></picture>
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Café für Kaffee und Kuchen in Leipzig</h1>
+        <p class="hero__lead">Espresso, Filterkaffee und Kuchen, dienstags bis sonntags ab <span data-assumed="">8:00</span> Uhr.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#karte">Speisekarte ansehen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="section-head head-gap"><h2 id="visit-h">Anfahrt und Öffnungszeiten</h2></div>
+      <div class="grid grid--top">
+        <div class="visit visit--card span-6">
+          <div class="visit__cols">
+            <div class="visit__col stack-4">
+              <address class="visit__address">Kaffeeklatsch<br>Leipzig</address>
+            </div>
+            <div class="visit__col">
+              <dl class="hours" data-tz="Europe/Berlin" data-assumed="">
+                <dt data-days="tue-fri" class="is-today">Di bis Fr</dt><dd class="is-today">8:00 bis 18:30</dd>
+                <dt data-days="sat,sun">Sa und So</dt><dd>9:30 bis 18:00</dd>
+                <dt data-days="mon">Mo</dt><dd>Ruhetag</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333"><img src="assets/img/photo-m61713103.webp" srcset="assets/img/photo-m61713103-500.webp 500w, assets/img/photo-m61713103-960.webp 960w, assets/img/photo-m61713103.webp 1280w" sizes="(max-width: 639px) 520px, (max-width: 1023px) 100vw, 660px" width="1280" height="853" alt="Filterkaffee tropft in eine Glaskanne auf einer Waage" loading="eager" decoding="async" data-source="library-057" data-subject="bar" style="--pos: 58% 45%"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2m" id="karte" aria-labelledby="karte-h">
+    <div class="wrap">
+      <div class="group">
+      <div class="section-head head-gap">
+        <h2 id="karte-h">Speisekarte und Preise</h2>
+        <p>Alle Preise in Euro, Kuchen pro Stück.</p>
+      </div>
+      <div class="grid grid--top menu-groups">
+        <div class="menu-group span-4" id="kaffee">
+          <span class="t-label">Kaffee</span>
+          <ul class="rows" data-assumed="">
+            <li><span class="rows__name">Espresso</span><span class="rows__value">2,40</span></li>
+            <li><span class="rows__name">Cappuccino</span><span class="rows__value">3,60</span></li>
+            <li><span class="rows__name">Milchkaffee</span><span class="rows__value">3,90</span></li>
+            <li><span class="rows__name">Filterkaffee, Kanne</span><span class="rows__value">4,70</span></li>
+          </ul>
+        </div>
+        <div class="menu-group span-4" id="kuchen">
+          <span class="t-label">Kuchen</span>
+          <ul class="rows" data-assumed="">
+            <li><span class="rows__name">Leipziger Lerche</span><span class="rows__value">3,20</span></li>
+            <li><span class="rows__name">Eierschecke</span><span class="rows__value">3,80</span></li>
+            <li><span class="rows__name">Käsekuchen</span><span class="rows__value">3,90</span></li>
+            <li><span class="rows__name">Apfelstreusel</span><span class="rows__value">3,70</span></li>
+          </ul>
+        </div>
+        <div class="menu-group span-4" id="ohne-kaffee">
+          <span class="t-label">Ohne Kaffee</span>
+          <ul class="rows" data-assumed="">
+            <li><span class="rows__name">Heiße Schokolade</span><span class="rows__value">3,90</span></li>
+            <li><span class="rows__name">Chai Latte</span><span class="rows__value">4,10</span></li>
+            <li><span class="rows__name">Tee, Kanne</span><span class="rows__value">3,40</span></li>
+            <li><span class="rows__name">Zitronenlimonade</span><span class="rows__value">3,60</span></li>
+          </ul>
+        </div>
+      </div>
+      </div>
+      <div class="grid menu-strip">
+        <a class="pl-photo m-zoom span-3" href="#kaffee" style="--pl-r: 1" aria-label="Kaffee auf der Karte"><img src="assets/img/photo-m61716670.webp" srcset="assets/img/photo-m61716670-500.webp 500w, assets/img/photo-m61716670-960.webp 960w, assets/img/photo-m61716670.webp 1280w" sizes="(max-width: 639px) 250px, 430px" width="1280" height="853" alt="Zwei Strahlen Espresso laufen in eine weiße Tasse" loading="eager" decoding="async" data-source="library-057" data-subject="bar" style="--pos: 45% 60%"></a>
+        <a class="pl-photo m-zoom span-3" href="#kaffee" style="--pl-r: 1" aria-label="Espresso auf der Karte"><img src="assets/img/photo-m187311853-1200.webp" srcset="assets/img/photo-m187311853-1200.webp 1200w" sizes="(max-width: 639px) 250px, 430px" width="1200" height="800" alt="Hände tampen gemahlenen Kaffee im Siebträger" loading="eager" decoding="async" data-source="library-057" data-subject="bar" style="--pos: 58% 50%"></a>
+        <a class="pl-photo m-zoom span-3" href="#kaffee" style="--pl-r: 1" aria-label="Milchkaffee auf der Karte"><img src="assets/img/photo-m201752739.webp" srcset="assets/img/photo-m201752739-500.webp 500w, assets/img/photo-m201752739-960.webp 960w, assets/img/photo-m201752739.webp 1280w" sizes="(max-width: 639px) 165px, 282px" width="1280" height="1910" alt="Milch wird an der Maschine in einem roten Kännchen aufgeschäumt" loading="eager" decoding="async" data-source="library-057" data-subject="bar" style="--pos: 40% 55%"></a>
+        <a class="pl-photo m-zoom span-3" href="#kaffee" style="--pl-r: 1" aria-label="Cappuccino auf der Karte"><img src="assets/img/photo-m61714648-960.webp" srcset="assets/img/photo-m61714648-500.webp 500w, assets/img/photo-m61714648-960.webp 960w" sizes="(max-width: 639px) 165px, 282px" width="960" height="1433" alt="Espresso wird aus einem Kännchen in eine Tasse auf der Holztheke gegossen" loading="eager" decoding="async" data-source="library-057" data-subject="hands" style="--pos: 60% 70%"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cafe" aria-labelledby="cafe-h">
+    <div class="wrap">
+      <div class="section-head head-gap">
+        <h2 id="cafe-h">Kaffee aus Siebträger und Filter</h2>
+        <p>Espresso aus der Maschine, Filterkaffee von Hand in die Kanne.</p>
+      </div>
+      <div class="grid grid--top place-pair">
+        <figure class="develop pl-photo span-6 mo-pd mo-pd--film is-live" data-moment="picture-develops" style="--pl-r: 1.3333" data-moment-mounted="1"><img src="assets/img/photo-m28989985-1200.webp" srcset="assets/img/photo-m28989985-1200.webp 1200w" sizes="(max-width: 639px) 460px, (max-width: 1023px) 70vw, 660px" width="1200" height="857" alt="Eine Hand hält eine kleine Tasse unter den Siebträger, Espresso läuft" loading="eager" decoding="async" data-source="library-057" data-subject="bar" style="--pos: 62% 62%"></figure>
+        <a class="pl-photo m-zoom span-6 start-7" href="#kaffee" style="--pl-r: 1.3333" aria-label="Milchkaffee auf der Karte"><img src="assets/img/photo-m61713362.webp" srcset="assets/img/photo-m61713362-500.webp 500w, assets/img/photo-m61713362-960.webp 960w, assets/img/photo-m61713362.webp 1280w" sizes="(max-width: 639px) 460px, (max-width: 1023px) 70vw, 660px" width="1280" height="853" alt="Milch wird in eine weiße Tasse Kaffee gegossen" loading="eager" decoding="async" data-source="library-057" data-subject="hands" style="--pos: 50% 55%"></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Kaffee und Kuchen bis <span data-assumed="">18:30</span> Uhr</h2><p class="t-lead">Dienstags bis freitags, am Wochenende ab <span data-assumed="">9:30</span> Uhr.</p></div>
+        <a class="btn btn--primary" href="#karte">Speisekarte ansehen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Kaffeeklatsch</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Kaffeeklatsch</a>
+          <p class="footer__lede">Café für Kaffee und Kuchen in Leipzig.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Karte</h3><ul><li><a href="#kaffee">Kaffee</a></li><li><a href="#kuchen">Kuchen</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Besuch</h3><ul><li><a href="#cafe">Café</a></li><li><a href="#visit">Anfahrt</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>© 2026 Kaffeeklatsch</span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Schnellzugriff" data-bar="hidden" inert="">
+  <a class="btn btn--primary" href="#karte">Speisekarte ansehen</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+
+
+</body></html>

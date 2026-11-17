@@ -1,0 +1,338 @@
+consistency  /home/user/nextjs-commerce/kaffeeklatsch/index.html
+
+1440x900  6 screens  9 FAIL  10 WARN
+  FAIL empty-visual    main#top > section.hero.hero--place > picture.hero__bg > img  "photo-m189498721.webp"
+       the picture shows nothing here: 99% of it is one colour (#f5f1e6); its image photo-m189498721.webp did not load  [1440-01-empty-visual.jpg]
+       fix: make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame
+  FAIL empty-visual    div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end > img  "photo-m61713103-960.webp"
+       the picture shows nothing here: 98% of it is one colour (#f5f1e6); its image photo-m61713103-960.webp did not load (and 1 more like it: "photo-m61714648-500.webp")  [1440-07-empty-visual.jpg]
+       fix: make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame
+  FAIL cut-text        footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  "Kaffeeklatsch"
+       cut 43px at the top by the overflow of footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  [1440-13-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  FAIL photo-upscale   div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(1) > img  "img: Zwei Strahlen Espresso laufen in ei"
+       photo-m61716670-500.webp: 282x187 shown at 282x282, blown up 1.51x  [1440-10-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(2) > img  "img: Hände tampen gemahlenen Kaffee im S"
+       photo-m187311853-1200.webp: 282x188 shown at 282x282, blown up 1.50x  [1440-11-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL hover-move      section#karte > div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(1)
+       a linked card or photo shows no change on hover (282x282): it does not lift, its photograph does not zoom, nothing darkens or draws (the page marks data-motion, but the motion layer does not reach this card); 5 of the page's linked cards and photos do the same: "section#karte > div.wrap > div", "section#karte > div.wrap > div", "section#karte > div.wrap > div", "section#karte > div.wrap > div"  [1440-15-hover-move.jpg]
+       fix: every linked card and linked photo answers the pointer: give the card class="card" (or the tile its media class) so motion.css lifts it 2px and zooms its photo; hover a linked card up 2px (translateY(-2px)) and zoom its photo to 1.02-1.03 inside its frame; no rotate, no 3D tilt, no growing card
+  WARN scroll-reveal   section#cafe > div.wrap > div.grid.grid--top > figure.develop.pl-photo
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1440-12-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN copy-headings   h2#visit-h  "Anfahrt und Öffnungszeiten"
+       "Anfahrt und Öffnungszeiten" names no product, part, place or section (the one brand line a page may have)  [1440-08-copy-headings.jpg]
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  WARN copy-buttons    header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Speisekarte ansehen"
+       "Speisekarte ansehen" does not start with a verb (book, buy, try, start, get, see...)  [1440-02-copy-buttons.jpg]
+       fix: label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")
+  WARN photo-credit    (the page text)
+       1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people
+       fix: confirm the library photograph shows the client's own product, place or people; otherwise replace it
+  WARN nav-labels      div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link  "Café"
+       "Café" opens a section headed "Kaffee aus Siebträger und Filter"  [1440-03-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      header.nav.nav--split > div.wrap.nav__bar > a.nav__logo  "Kaffeeklatsch"
+       "Kaffeeklatsch" opens a section headed "Café für Kaffee und Kuchen in Leipzig"  [1440-04-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN label-centre    header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Speisekarte ansehen"
+       its label sits 18px off-centre (25px of room at the left, 43px at the right)  [1440-05-label-centre.jpg]
+       fix: centre the label in its button, or fill the empty side with an icon
+  WARN nav-current     header.nav.nav--split
+       the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1440-09-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN action-repeat   header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "speisekarte ansehen"
+       "speisekarte ansehen" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1440-14-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+  WARN assumed         div.hero-text > div.hero__text > p.hero__lead > span  "8:00"
+       5 facts marked as assumed, for the report: "8:00", "Di bis Fr 8:00 bis 18:30 Sa und So 9:30 bis 18:00 Mo Ruhetag", "Espresso 2,40 Cappuccino 3,60 Milchkaffee 3,90 Filterkaffee,", "Leipziger Lerche 3,20 Eierschecke 3,80 Käsekuchen 3,90 Apfel", "Heiße Schokolade 3,90 Chai Latte 4,10 Tee, Kanne 3,40 Zitron"  [1440-06-assumed.jpg]
+       fix: list each assumed fact in the report for the client to confirm, or take it from the brief
+  FAIL container-edges h2#visit-h  "Anfahrt und Öffnungszeiten"
+       the h2 starts 48px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)  [1440-rhythm-01-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL row-lines       footer#contact > div.wrap > div.closing__links > div.grid  "Kaffeeklatsch Café für Kaffee und Kuchen"
+       a row of 3 items: its last item ends at 912px, the container's right line at 1320px (2px either way) (SR-7)  [1440-rhythm-02-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL split-pair      section#cafe > div.wrap > div.grid.grid--top
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)  [1440-rhythm-03-split-pair.jpg]
+       fix: put the text in the left column and the visual in the right, on every split
+
+1024x768  6 screens  2 FAIL  5 WARN
+  FAIL empty-visual    main#top > section.hero.hero--place > picture.hero__bg > img  "photo-m189498721-1280.webp"
+       the picture shows nothing here: 99% of it is one colour (#f5f1e6); its image photo-m189498721-1280.webp did not load (and 2 more like it: "photo-m61713103-960.webp", "photo-m61714648-500.webp")  [1024-01-empty-visual.jpg]
+       fix: make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame
+  FAIL cut-text        footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  "Kaffeeklatsch"
+       cut 31px at the top by the overflow of footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  [1024-06-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  WARN scroll-reveal   section#cafe > div.wrap > div.grid.grid--top > figure.develop.pl-photo
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1024-05-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN label-centre    header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Speisekarte ansehen"
+       its label sits 18px off-centre (25px of room at the left, 43px at the right)  [1024-02-label-centre.jpg]
+       fix: centre the label in its button, or fill the empty side with an icon
+  WARN orphan          div.visit__cols > div.visit__col:nth-of-type(2) > dl.hours > dd:nth-of-type(1)  "8:00 bis 18:30"
+       its last line holds only "18:30" (and 1 more like it: "9:30 bis 18:00")  [1024-03-orphan.jpg]
+       fix: rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word
+  WARN nav-current     header.nav.nav--split
+       the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1024-04-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN action-repeat   header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "speisekarte ansehen"
+       "speisekarte ansehen" shows 2 times on the first screen at 1024px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1024-07-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+
+820x1180  9 screens  17 FAIL  2 WARN
+  FAIL empty-visual    div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end > img  "photo-m61713103-960.webp"
+       the picture shows nothing here: 99% of it is one colour (#f5f1e6); its image photo-m61713103-960.webp did not load (and 1 more like it: "photo-m61714648-500.webp")  [820-02-empty-visual.jpg]
+       fix: make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame
+  FAIL cut-text        footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  "Kaffeeklatsch"
+       cut 25px at the top by the overflow of footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  [820-08-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  FAIL section-gaps    main#top > section.hero.hero--place / section#visit
+       343px between these sections, +81% against the median 190px  [820-09-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL photo-upscale   div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(1) > img  "img: Zwei Strahlen Espresso laufen in ei"
+       photo-m61716670-500.webp: 282x187 shown at 724x724, blown up 3.87x  [820-03-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(2) > img  "img: Hände tampen gemahlenen Kaffee im S"
+       photo-m187311853-1200.webp: 282x188 shown at 724x724, blown up 3.85x  [820-04-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(3) > img  "img: Milch wird an der Maschine in einem"
+       photo-m201752739-500.webp: 282x422 shown at 724x724, blown up 2.57x  [820-05-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div.wrap > div.grid.grid--top > a.pl-photo.m-zoom > img  "img: Milch wird in eine weiße Tasse Kaff"
+       photo-m61713362-960.webp: 587x391 shown at 724x543, blown up 1.39x  [820-07-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  WARN scroll-reveal   section#cafe > div.wrap > div.grid.grid--top > figure.develop.pl-photo
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [820-06-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN label-centre    header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Speisekarte ansehen"
+       its label sits 18px off-centre (25px of room at the left, 43px at the right)  [820-01-label-centre.jpg]
+       fix: centre the label in its button, or fill the empty side with an icon
+  FAIL section-height  section#karte  "Speisekarte und Preise Alle Preise in Eu"
+       the section is 4002px tall (3.4 screens), 1642px over two screens (2360px): every section after the hero is one screen or two, 2px either way (SR-2)  [820-rhythm-01-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#cafe  "Kaffee aus Siebträger und Filter Espress"
+       the scene's section is 1454px tall (1.2 screens), 274px over one screen (1180px): every section after the hero is one screen or two, 2px either way; a pinned scene is (hold + 1) screens tall, so write data-big-scene-opts='{"hold": 1}' (two screens) and keep --h on the section (SR-2)  [820-rhythm-02-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#cafe  "Kaffee aus Siebträger und Filter Espress"
+       the section starts at 6363px, 463px below the screen grid (5 x 1180px): sections start on whole screens (SR-2)  [820-rhythm-03-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  footer#contact  "Kaffee und Kuchen bis 18:30 UhrDienstags"
+       the section starts at 7817px, 443px above the screen grid (7 x 1180px): sections start on whole screens (SR-2)  [820-rhythm-04-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  main#top
+       the page is 7.6 screens long (8997px on a 1180px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)
+       fix: keep a place page at 3 to 6 screens: merge a short block into the section above, or cut a section
+  FAIL section-air     div.grid.grid--top > div.visit.visit--card > ul.visit__rows > li  "Kuchensolange der Vorrat reicht"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [820-rhythm-05-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL one-section     h2#close-h  "Kaffee und Kuchen bis 18:30 Uhr"
+       the screen at scroll 7080px (stride 6) shows 443px of section 5 and the heading of section 5 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [820-rhythm-06-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     section#karte  "Speisekarte und Preise Alle Preise in Eu"
+       the screen at scroll 5900px (stride 5) shows 391px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [820-rhythm-07-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL row-lines       footer#contact > div.wrap > div.closing__links > div.grid  "Kaffeeklatsch Café für Kaffee und Kuchen"
+       a row of 2 items: its last item ends at 398px, the container's right line at 772px (2px either way) (SR-7)  [820-rhythm-08-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL split-pair      div.wrap > div.grid.grid--top > div.visit.visit--card > div.visit__cols  "KaffeeklatschLeipzig Di bis Fr8:00 bis 1"
+       the two columns of the split start 16px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)  [820-rhythm-09-split-pair.jpg]
+       fix: top-align both columns of the split (align-items: start)
+
+768x1024  10 screens  18 FAIL  4 WARN
+  FAIL empty-visual    div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end > img  "photo-m61713103-960.webp"
+       the picture shows nothing here: 98% of it is one colour (#f5f1e6); its image photo-m61713103-960.webp did not load (and 1 more like it: "photo-m61714648-500.webp")  [768-02-empty-visual.jpg]
+       fix: make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame
+  FAIL cut-text        footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  "Kaffeeklatsch"
+       cut 24px at the top by the overflow of footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  [768-09-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  FAIL hole            section#karte  "Speisekarte und Preise"
+       an empty hole 429x819px inside the section (80% of the screen's height), with content above and below it  [768-04-hole.jpg]
+       fix: close the empty space: move the content together, or give the space the visual it lacks
+  FAIL photo-upscale   div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(1) > img  "img: Zwei Strahlen Espresso laufen in ei"
+       photo-m61716670-500.webp: 282x187 shown at 672x672, blown up 3.59x  [768-05-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(2) > img  "img: Hände tampen gemahlenen Kaffee im S"
+       photo-m187311853-1200.webp: 282x188 shown at 672x672, blown up 3.57x  [768-06-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(3) > img  "img: Milch wird an der Maschine in einem"
+       photo-m201752739-500.webp: 282x422 shown at 672x672, blown up 2.38x  [768-07-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  WARN scroll-reveal   section#cafe > div.wrap > div.grid.grid--top > figure.develop.pl-photo
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [768-08-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN section-gaps    main#top > section.hero.hero--place / section#visit
+       271px between these sections, +43% against the median 190px  [768-03-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN label-centre    header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Speisekarte ansehen"
+       its label sits 18px off-centre (25px of room at the left, 43px at the right)  [768-01-label-centre.jpg]
+       fix: centre the label in its button, or fill the empty side with an icon
+  FAIL section-height  section#karte  "Speisekarte und Preise Alle Preise in Eu"
+       the section is 3794px tall (3.7 screens), 1746px over two screens (2048px): every section after the hero is one screen or two, 2px either way (SR-2)  [768-rhythm-01-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#cafe  "Kaffee aus Siebträger und Filter Espress"
+       the scene's section is 1376px tall (1.3 screens), 352px over one screen (1024px): every section after the hero is one screen or two, 2px either way; a pinned scene is (hold + 1) screens tall, so write data-big-scene-opts='{"hold": 1}' (two screens) and keep --h on the section (SR-2)  [768-rhythm-02-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#visit  "Anfahrt und Öffnungszeiten Kaffeeklatsch"
+       the section is 1128px tall (1.1 screens), 104px over one screen (1024px): every section after the hero is one screen or two, 2px either way (SR-2)  [768-rhythm-03-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#cafe  "Kaffee aus Siebträger und Filter Espress"
+       the section starts at 5946px, 198px above the screen grid (6 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-04-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  footer#contact  "Kaffee und Kuchen bis 18:30 UhrDienstags"
+       the section starts at 7321px, 153px below the screen grid (7 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-05-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#karte  "Speisekarte und Preise Alle Preise in Eu"
+       the section starts at 2152px, 104px below the screen grid (2 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-06-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  main#top
+       the page is 8.1 screens long (8345px on a 1024px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)
+       fix: keep a place page at 3 to 6 screens: merge a short block into the section above, or cut a section
+  FAIL section-air     div.grid.grid--top > div.visit.visit--card > ul.visit__rows > li  "Kuchensolange der Vorrat reicht"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [768-rhythm-07-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL one-section     h2#cafe-h  "Kaffee aus Siebträger und Filter"
+       the screen at scroll 5120px (stride 5) shows 198px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [768-rhythm-08-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     section#visit  "Anfahrt und Öffnungszeiten Kaffeeklatsch"
+       the screen at scroll 2048px (stride 2) shows 32px of section 2 beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [768-rhythm-09-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  WARN one-section     section#cafe  "Kaffee aus Siebträger und Filter Espress"
+       the screen at scroll 7168px (stride 7) shows 81px of section 4 beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (it is in a scroll scene: told as a WARN) (SR-4)  [768-rhythm-12-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL row-lines       footer#contact > div.wrap > div.closing__links > div.grid  "Kaffeeklatsch Café für Kaffee und Kuchen"
+       a row of 2 items: its last item ends at 372px, the container's right line at 720px (2px either way) (SR-7)  [768-rhythm-10-row-lines.jpg]
+       fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  FAIL split-pair      div.wrap > div.grid.grid--top > div.visit.visit--card > div.visit__cols  "KaffeeklatschLeipzig Di bis Fr8:00 bis 1"
+       the two columns of the split start 16px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)  [768-rhythm-11-split-pair.jpg]
+       fix: top-align both columns of the split (align-items: start)
+
+390x844  9 screens  18 FAIL  5 WARN
+  FAIL empty-visual    div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(4) > img  "photo-m61714648-500.webp"
+       the picture shows nothing here: 96% of it is one colour (#f5f1e6); its image photo-m61714648-500.webp did not load  [390-08-empty-visual.jpg]
+       fix: make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame
+  FAIL cut-text        footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  "Kaffeeklatsch"
+       cut 12px at the top by the overflow of footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  [390-11-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  FAIL hole            section#visit  "Anfahrt und Öffnungszeiten"
+       an empty hole 160x320px inside the section (38% of the screen's height), with content above and below it  [390-01-hole.jpg]
+       fix: close the empty space: move the content together, or give the space the visual it lacks
+  FAIL hole            section#karte  "Speisekarte und Preise"
+       an empty hole 184x352px inside the section (42% of the screen's height), with content above and below it  [390-05-hole.jpg]
+       fix: close the empty space: move the content together, or give the space the visual it lacks
+  FAIL photo-upscale   div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end > img  "img: Filterkaffee tropft in eine Glaskan"
+       photo-m61713103-500.webp: 342x227 shown at 342x342, blown up 1.51x  [390-04-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(1) > img  "img: Zwei Strahlen Espresso laufen in ei"
+       photo-m61716670-500.webp: 165x109 shown at 342x342, blown up 3.14x  [390-06-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(2) > img  "img: Hände tampen gemahlenen Kaffee im S"
+       photo-m187311853-1200.webp: 165x110 shown at 342x342, blown up 3.11x  [390-07-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(3) > img  "img: Milch wird an der Maschine in einem"
+       photo-m201752739-500.webp: 165x247 shown at 342x342, blown up 2.07x  [390-09-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  WARN scroll-reveal   section#cafe > div.wrap > div.grid.grid--top > figure.develop.pl-photo
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [390-10-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN section-gaps    main#top > section.hero.hero--place / section#visit
+       119px between these sections, -43% against the median 207px  [390-02-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN proximity       section#visit > div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end  "Anfahrt und Öffnungszeiten Kaffeeklatsch"
+       stacked at this width, the visual starts 22px under the text and buttons above it ("Anfahrt und Öffnungszeiten Kaf"): it reads glued to them  [390-03-proximity.jpg]
+       fix: give the stacked split the section's own gap between text and visual (40px or more on a phone)
+  FAIL section-height  section#karte  "Speisekarte und Preise Alle Preise in Eu"
+       the section is 2509px tall (3 screens), 821px over two screens (1688px): every section after the hero is one screen or two, 2px either way (SR-2)  [390-rhythm-01-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#visit  "Anfahrt und Öffnungszeiten Kaffeeklatsch"
+       the section is 909px tall (1.1 screens), 65px over one screen (844px): every section after the hero is one screen or two, 2px either way (SR-2)  [390-rhythm-02-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#cafe  "Kaffee aus Siebträger und Filter Espress"
+       the scene's section is 900px tall (1.1 screens), 56px over one screen (844px): every section after the hero is one screen or two, 2px either way; a pinned scene is (hold + 1) screens tall, so write data-big-scene-opts='{"hold": 1}' (two screens) and keep --h on the section (and 1 more like it: "Kaffee und Kuchen bis 18") (SR-2)  [390-rhythm-03-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  footer#contact  "Kaffee und Kuchen bis 18:30 UhrDienstags"
+       the section starts at 5162px, 98px below the screen grid (6 x 844px): sections start on whole screens (SR-2)  [390-rhythm-04-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#karte  "Speisekarte und Preise Alle Preise in Eu"
+       the section starts at 1753px, 65px below the screen grid (2 x 844px): sections start on whole screens (SR-2)  [390-rhythm-05-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#cafe  "Kaffee aus Siebträger und Filter Espress"
+       the section starts at 4262px, 42px below the screen grid (5 x 844px): sections start on whole screens (SR-2)  [390-rhythm-06-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  main#top
+       the page is 7.2 screens long (6048px on a 844px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)
+       fix: keep a place page at 3 to 6 screens: merge a short block into the section above, or cut a section
+  FAIL section-air     div.grid.grid--top > div.visit.visit--card > ul.visit__rows > li  "Kuchensolange der Vorrat reicht"
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [390-rhythm-07-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  FAIL one-section     section#visit  "Anfahrt und Öffnungszeiten Kaffeeklatsch"
+       the screen at scroll 1688px (stride 2) shows 9px of section 2 beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (1 of 14 screens show a peek: two or more on a page of 8 sections or fewer FAIL) (SR-4)  [390-rhythm-08-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  WARN one-section     section#cafe  "Kaffee aus Siebträger und Filter Espress"
+       the screen at scroll 5064px (stride 6) shows 42px of section 4 beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (it is in a scroll scene: told as a WARN) (SR-4)  [390-rhythm-09-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL empty-visual    img (photo-m61714648-500.webp)  "photo-m61714648-500.webp"
+       on a phone over a slow mobile line (1.6 Mbit/s) the frame of photo-m61714648-500.webp is still empty 1 s after it comes on screen (scrolled to at a reading pace): the file is 45 KB, and 3.5 s later it has not arrived  [390-slow-01-empty-visual.jpg]
+       fix: serve the photograph at the size it is drawn (srcset and sizes: an 800px file for the phone), load it before it is reached (no loading=lazy on the next screen), or give the frame a blurred still of it
+  WARN empty-visual    img (photo-m28989985-1200.webp)  "photo-m28989985-1200.webp"
+       on a phone over a slow mobile line (1.6 Mbit/s) the frame of photo-m28989985-1200.webp is still empty 1 s after a tap on "Café" in the menu brings it on screen: the file is 47 KB, 342px wide for a 363px frame  [390-slow-02-empty-visual.jpg]
+       fix: serve the photograph at the size it is drawn (srcset and sizes: an 800px file for the phone), load it before it is reached (no loading=lazy on the next screen), or give the frame a blurred still of it
+
+first screen at 1280, 1152, 896  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  0 FAIL
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  FAIL empty-visual           PASS hero-fill              PASS flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            PASS nav                    PASS nav-covers             
+  PASS spill                  PASS off-viewport           PASS fold-card              
+  PASS hover-spill            PASS overlap-text           PASS collide                
+  PASS tap-size               PASS row-gap                FAIL cut-text               
+  PASS fold-cut               PASS marquee                PASS scroll-linked          
+  WARN scroll-reveal          PASS pinned                 PASS loop-pause             
+  PASS reduced-motion         PASS hidden-content         PASS webgl                  
+  PASS no-visual              PASS text-only              PASS card-visual            
+  PASS hidden-visual          PASS card-family            PASS card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            PASS button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  PASS cta                    PASS pricing-tiers          PASS copy-headline          
+  PASS copy-fact              WARN copy-headings          WARN copy-buttons           
+  PASS copy-actions           PASS heading-scale          PASS stagger                
+  PASS top-stagger            PASS off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               PASS text-contrast          PASS body-size              
+  PASS busy-ground            FAIL section-gaps           WARN proximity              
+  FAIL hole                   PASS links                  PASS forms                  
+  FAIL photo-upscale          PASS photo-set              WARN photo-credit           
+  PASS nav-family             WARN nav-labels             PASS link-styles            
+  PASS heading-align          WARN label-centre           PASS fake-button            
+  PASS stranded-action        WARN orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           PASS copy-length            WARN nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            PASS grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             PASS hover                  FAIL hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  PASS phone-number           PASS hero-screen            FAIL section-height         
+  FAIL section-air            FAIL one-section            PASS one-heading            
+  FAIL container-edges        FAIL row-lines              FAIL split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           PASS empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           PASS skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              PASS share-meta             
+  WARN action-repeat          PASS map-link               PASS open-now               
+  WARN assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  64 FAIL  26 WARN  (crops and report.json in /home/user/nextjs-commerce/kaffeeklatsch/.taste-skill/consistency)

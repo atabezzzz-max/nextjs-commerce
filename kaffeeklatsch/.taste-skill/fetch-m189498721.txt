@@ -1,0 +1,10 @@
+
+wrote to /home/user/nextjs-commerce/kaffeeklatsch/assets/img/ (assets/img/ in the site folder /home/user/nextjs-commerce/kaffeeklatsch; a page in that folder loads them as assets/img/<file>)
+
+page images at 1440 (the file each of the 2 photographs in this folder loads, the hero at 2x): about 93 KiB of 2,400 - PASS
+
+/home/user/nextjs-commerce/kaffeeklatsch/assets/img/credits.json
+once the page's markup uses these files (credits reads the page for them, so not before): node /root/.claude/plugins/cache/taste-skill/taste-skill/2.5.1/skills/taste-skill/scripts/photos.mjs credits --out /home/user/nextjs-commerce/kaffeeklatsch prints the footer credits for the photographs it uses
+
+not saved:
+m189498721: gave up after 5 tries

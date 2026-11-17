@@ -1,0 +1,120 @@
+consistency  /home/user/nextjs-commerce/kaffeeklatsch/index.html
+--quick: not checked: scroll-linked (stepping), scroll-reveal (the reveal walk; IntersectionObserver reveals are read), hover-spill, hidden-visual, loop-pause, forms, reduced-motion, the dead-IntersectionObserver walk (hidden content is read with scripts off and under reduced motion), hover-move. Still told: IntersectionObserver reveals (scroll-reveal), held sections (pinned) and CSS scroll timelines (scroll-linked); faults inside held or [data-big-scene] sections are WARNs
+
+1440x900  6 screens  2 FAIL  10 WARN
+  FAIL cut-text        footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  "Kaffeeklatsch"
+       cut 33px at the top by the overflow of footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  [1440-09-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  WARN scroll-reveal   section#cafe > div.wrap > div.grid.grid--top > figure.develop.pl-photo
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1440-08-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN copy-headings   h2#visit-h  "Anfahrt und Öffnungszeiten"
+       "Anfahrt und Öffnungszeiten" names no product, part, place or section (the one brand line a page may have)  [1440-06-copy-headings.jpg]
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  WARN copy-buttons    header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Speisekarte ansehen"
+       "Speisekarte ansehen" does not start with a verb (book, buy, try, start, get, see...)  [1440-01-copy-buttons.jpg]
+       fix: label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")
+  WARN photo-credit    (the page text)
+       1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people
+       fix: confirm the library photograph shows the client's own product, place or people; otherwise replace it
+  WARN nav-labels      div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link  "Café"
+       "Café" opens a section headed "Kaffee aus Siebträger und Filter"  [1440-02-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      header.nav.nav--split > div.wrap.nav__bar > a.nav__logo  "Kaffeeklatsch"
+       "Kaffeeklatsch" opens a section headed "Café für Kaffee und Kuchen in Leipzig"  [1440-03-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN label-centre    header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Speisekarte ansehen"
+       its label sits 18px off-centre (25px of room at the left, 43px at the right)  [1440-04-label-centre.jpg]
+       fix: centre the label in its button, or fill the empty side with an icon
+  WARN nav-current     header.nav.nav--split
+       the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1440-07-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN action-repeat   header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "speisekarte ansehen"
+       "speisekarte ansehen" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1440-10-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+  WARN assumed         div.hero-text > div.hero__text > p.hero__lead > span  "8:00"
+       7 facts marked as assumed, for the report: "8:00", "Di bis Fr 8:00 bis 18:30 Sa und So 9:30 bis 18:00 Mo Ruhetag", "Espresso 2,40 Cappuccino 3,60 Milchkaffee 3,90 Filterkaffee,", "Leipziger Lerche 3,20 Eierschecke 3,80 Käsekuchen 3,90 Apfel", "Heiße Schokolade 3,90 Chai Latte 4,10 Tee, Kanne 3,40 Zitron", "18:30", "9:30"  [1440-05-assumed.jpg]
+       fix: list each assumed fact in the report for the client to confirm, or take it from the brief
+  FAIL split-pair      section#cafe > div.wrap > div.grid.grid--top
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)  [1440-rhythm-01-split-pair.jpg]
+       fix: put the text in the left column and the visual in the right, on every split
+
+390x844  7 screens  3 FAIL  4 WARN
+  FAIL cut-text        footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  "Kaffeeklatsch"
+       cut 12px at the top by the overflow of footer#contact > div.wrap > div.closing__cta.close--word > p.close__word  [390-07-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  FAIL section-gaps    section#karte / section#cafe
+       464px between these sections, +124% against the median 207px  [390-04-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL hole            section#karte  "Speisekarte und Preise"
+       an empty hole 184x352px inside the section (42% of the screen's height), with content above and below it  [390-02-hole.jpg]
+       fix: close the empty space: move the content together, or give the space the visual it lacks
+  WARN scroll-reveal   section#cafe > div.wrap > div.grid.grid--top > figure.develop.pl-photo
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [390-05-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN no-visual       section#karte  "Speisekarte und Preise"
+       pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)  [390-03-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  WARN section-gaps    main#top > section.hero.hero--place / section#visit
+       119px between these sections, -43% against the median 207px  [390-01-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-set       div.wrap > div.grid.grid--top > a.pl-photo.m-zoom > img  "photo-m61713362-500.webp"
+       5 photographs in more than one look: saturation from 0.17 to 0.48; the odd one out is photo-m61713362-500.webp  [390-06-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+
+first screen at 1280, 1152, 1024, 896, 768  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  0 FAIL
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  PASS empty-visual           PASS hero-fill              PASS flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            PASS nav                    PASS nav-covers             
+  PASS spill                  PASS off-viewport           PASS fold-card              
+  SKIP hover-spill            PASS overlap-text           PASS collide                
+  PASS tap-size               PASS row-gap                FAIL cut-text               
+  PASS fold-cut               PASS marquee                SKIP scroll-linked          
+  WARN scroll-reveal          PASS pinned                 SKIP loop-pause             
+  SKIP reduced-motion         PASS hidden-content         PASS webgl                  
+  WARN no-visual              PASS text-only              PASS card-visual            
+  SKIP hidden-visual          PASS card-family            PASS card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            PASS button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  PASS cta                    PASS pricing-tiers          PASS copy-headline          
+  PASS copy-fact              WARN copy-headings          WARN copy-buttons           
+  PASS copy-actions           PASS heading-scale          PASS stagger                
+  PASS top-stagger            PASS off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               PASS text-contrast          PASS body-size              
+  PASS busy-ground            FAIL section-gaps           PASS proximity              
+  FAIL hole                   PASS links                  SKIP forms                  
+  PASS photo-upscale          WARN photo-set              WARN photo-credit           
+  PASS nav-family             WARN nav-labels             PASS link-styles            
+  PASS heading-align          WARN label-centre           PASS fake-button            
+  PASS stranded-action        PASS orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           PASS copy-length            WARN nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            PASS grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             SKIP hover                  SKIP hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  PASS phone-number           PASS hero-screen            PASS section-height         
+  PASS section-air            PASS one-section            PASS one-heading            
+  PASS container-edges        PASS row-lines              FAIL split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           PASS empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           PASS skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              PASS share-meta             
+  WARN action-repeat          PASS map-link               PASS open-now               
+  WARN assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  5 FAIL  14 WARN  (crops and report.json in /home/user/nextjs-commerce/kaffeeklatsch/.taste-skill/consistency)

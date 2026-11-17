@@ -1,0 +1,3 @@
+[
+  {"check": "split-pair", "target": "section#cafe > div.wrap > div.grid.grid--top", "reason": "Dealt place composition 'pair' (sections.md 4): two photographs on span-6 under the head row, no text column by design; not a text/visual split."}
+]

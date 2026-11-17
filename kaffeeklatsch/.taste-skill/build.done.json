@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "place",
+ "category": "Café in Leipzig",
+ "primary": "Speisekarte ansehen",
+ "rounds": 3,
+ "start": "2026-11-17T00:13:21.342Z",
+ "by": "gate.mjs --start"
+}

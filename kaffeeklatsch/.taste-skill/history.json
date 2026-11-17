@@ -1,0 +1,57 @@
+{
+ "palettes": [
+  "flour-terracotta"
+ ],
+ "types": [
+  "nunito"
+ ],
+ "dealt": [
+  "nunito",
+  "fraunces",
+  "instrument-sans"
+ ],
+ "moments": [
+  {
+   "id": "picture-develops",
+   "at": "2026-11-17T00:13:30.982Z",
+   "seed": "e82c11e7"
+  }
+ ],
+ "photos": [
+  {
+   "trade": "cafe",
+   "draft": true,
+   "lead": "m147143943",
+   "ids": [
+    "m147143943",
+    "m61716670",
+    "m201752739",
+    "m28989985",
+    "m61713103",
+    "m187311853",
+    "m189498721",
+    "m147143898",
+    "m61713362",
+    "m61714648",
+    "m147143894",
+    "m62054123"
+   ],
+   "sections": [
+    "hero",
+    "bar",
+    "coffee",
+    "coffee",
+    "coffee",
+    "coffee",
+    "cake",
+    "room",
+    "room",
+    "hands",
+    "beans",
+    "closing"
+   ],
+   "seed": "c3r03p",
+   "at": "2026-11-17T00:13:39.432Z"
+  }
+ ]
+}

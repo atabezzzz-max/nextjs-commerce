@@ -1,0 +1,12 @@
+gate: checking index.html (place); this takes a few minutes on a CPU Chrome
+gate: rounds used up; 2 FAIL open
+  FAIL photo-upscale    div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(1) > img "img: Zwei Strahle  [390]
+       photo-m61716670-500.webp: 250x166 shown at 165x250, blown up 1.51x
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale    div.wrap > div.grid.menu-strip > a.pl-photo.m-zoom:nth-of-type(2) > img "img: Hände tampen  [390]
+       photo-m187311853-1200.webp: 250x166 shown at 165x250, blown up 1.51x
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  WAIVED split-pair section#cafe > div.wrap > div.grid.grid--top: Dealt place composition 'pair' (sections.md 4): two photographs on span-6 under the head row, no text column by design; not a text/visual split.
+  13 WARN (not blocking), first: scroll-reveal section#cafe > div.wrap > div.grid.grid-; copy-headings h2#visit-h "Anfahrt und Öffnungszeiten"; copy-buttons header.nav.nav--split > div.wrap.nav__ba; section-gaps section#karte / section#cafe; photo-set div.wrap > div.grid.grid--top > figure.p
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 2 (rounds used up)

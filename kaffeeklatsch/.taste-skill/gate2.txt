@@ -1,0 +1,11 @@
+gate: checking index.html (place); this takes a few minutes on a CPU Chrome
+gate: 2 FAIL open
+  FAIL split-pair       section#cafe > div.wrap > div.grid.grid--top  [1440]
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)
+       fix: put the text in the left column and the visual in the right, on every split
+  FAIL section-gaps     section#karte / section#cafe  [390]
+       419px between these sections, +86% against the median 225px
+       fix: use one gap between sections (all within 25% of each other)
+  13 WARN (not blocking), first: scroll-reveal section#cafe > div.wrap > div.grid.grid-; copy-headings h2#visit-h "Anfahrt und Öffnungszeiten"; copy-buttons header.nav.nav--split > div.wrap.nav__ba; section-gaps section#karte / section#cafe; photo-set div.wrap > div.grid.grid--top > figure.p
+A FAIL you judge false: add {"check": "<id>", "target": "<its where, enough to name that one finding>", "reason": "<why, 12+ characters>"} to .taste-skill/waivers.json (one finding each, 5 at most, never for kit-edited or checker-gaming); it goes in your report. Never edit the kit's files or hide the page from the checker.
+GATE: FAIL 2 (round 2 of 3)

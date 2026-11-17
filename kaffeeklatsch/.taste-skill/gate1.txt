@@ -1,0 +1,26 @@
+gate: checking index.html (place); this takes a few minutes on a CPU Chrome
+gate: 7 FAIL open
+  FAIL split-pair       section#cafe > div.wrap > div.grid.grid--top  [1440]
+       the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)
+       fix: put the text in the left column and the visual in the right, on every split
+  FAIL section-gaps     section#karte / section#cafe  [390]
+       461px between these sections, +123% against the median 207px
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL hole             section#karte "Speisekarte und Preise"  [390]
+       an empty hole 184x352px inside the section (42% of the screen's height), with content above and below it
+       fix: close the empty space: move the content together, or give the space the visual it lacks
+  FAIL edge-left        #karte p "Alle Preise in Euro, Kuchen pro "  [1440]
+       starts at x 985.4; the lines are 120 and the column starts
+       fix: start it on the .wrap left line
+  FAIL edge-left        #cafe p "Espresso aus der Maschine, Filte"  [1440]
+       starts at x 756.3; the lines are 120 and the column starts
+       fix: start it on the .wrap left line
+  FAIL lines            page  [1440]
+       headings and leads start on 4 lines (x 120, 732, 985.4, 756.3); the page has 120 and one split line
+       fix: put the block on the .wrap lines or the grid columns
+  FAIL screen-height    #karte section.section.g2m "Speisekarte und Preise Alle Prei"  [390]
+       2114px, 2.51 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills
+       fix: make the section exactly one or two screens (--h: 1 or 2)
+  12 WARN (not blocking), first: scroll-reveal section#cafe > div.wrap > div.grid.grid-; copy-headings h2#visit-h "Anfahrt und Öffnungszeiten"; copy-buttons header.nav.nav--split > div.wrap.nav__ba; photo-credit (the page text); nav-labels div.wrap.nav__bar > nav.nav__links > div
+A FAIL you judge false: add {"check": "<id>", "target": "<its where, enough to name that one finding>", "reason": "<why, 12+ characters>"} to .taste-skill/waivers.json (one finding each, 5 at most, never for kit-edited or checker-gaming); it goes in your report. Never edit the kit's files or hide the page from the checker.
+GATE: FAIL 7 (round 1 of 3)

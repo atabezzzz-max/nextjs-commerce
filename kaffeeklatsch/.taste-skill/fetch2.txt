@@ -1,0 +1,25 @@
+(node:1008) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+saved photo-m189498721-500.webp (15 KB), photo-m189498721-960.webp (30 KB), photo-m189498721-1280.webp (41 KB), photo-m189498721.webp (66 KB)  landscape 1.5  A tray of four coffees carried along a wooden bar, the waiter's face out of frame
+saved photo-m61716670-500.webp (16 KB), photo-m61716670-960.webp (35 KB), photo-m61716670.webp (54 KB)  landscape 1.5  Two streams of espresso running into a white cup at a dark machine
+saved photo-m201752739-500.webp (24 KB), photo-m201752739-960.webp (51 KB), photo-m201752739.webp (81 KB)  portrait 0.67  Milk steamed into a red pitcher at the machine, hands only
+saved photo-m61714648-500.webp (45 KB), photo-m61714648-960.webp (150 KB)  portrait 0.67  Espresso poured from a small jug into a white cup on a worn wooden bar
+  left out (over the 250 KB image cap): 1280w 314 KB
+saved photo-m61713103-500.webp (22 KB), photo-m61713103-960.webp (52 KB), photo-m61713103.webp (75 KB)  landscape 1.5  Filter coffee dripping into a glass server on a scale, kettles behind, warm low light
+
+wrote to /home/user/nextjs-commerce/kaffeeklatsch/assets/img/ (assets/img/ in the site folder /home/user/nextjs-commerce/kaffeeklatsch; a page in that folder loads them as assets/img/<file>)
+
+page images at 1440 (the file each of the 7 photographs in this folder loads, the hero at 2x): about 519 KiB of 2,400 - PASS
+
+the <img> for each (the hero is sized 100vw, as Recipe 3 shows it full width, with a 780x975 phone crop in a <picture>; keep data-phone-fill on the hero picture or img; any other picture is sized for a half-width or full-width frame: set sizes to the shown width; the hero eager, the rest lazy, none hidden or faded in; a photograph in a nav menu, a tab, a carousel or a sideways-scrolling row drops loading="lazy", which may never fire there; data-source and data-subject stay on every picture):
+<picture data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-m189498721-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-m189498721.webp" srcset="assets/img/photo-m189498721-500.webp 500w, assets/img/photo-m189498721-960.webp 960w, assets/img/photo-m189498721-1280.webp 1280w, assets/img/photo-m189498721.webp 1920w" sizes="100vw" width="1920" height="1280" alt="A tray of four coffees carried along a wooden bar, the waiter's face out of frame" fetchpriority="high" decoding="async" data-source="library-057" data-subject="bar" style="object-position: 45% 60%"></picture>  <!-- full-bleed (hero--place, hero--photo): <picture class="hero__bg">, a direct child of the section beside its .wrap; in a frame (.hero__media): as printed -->
+<img src="assets/img/photo-m61716670.webp" srcset="assets/img/photo-m61716670-500.webp 500w, assets/img/photo-m61716670-960.webp 960w, assets/img/photo-m61716670.webp 1280w" sizes="(max-width: 639px) 188vw, (max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="Two streams of espresso running into a white cup at a dark machine" loading="lazy" decoding="async" data-source="library-057" data-subject="bar" style="object-position: 45% 60%">
+<img src="assets/img/photo-m201752739.webp" srcset="assets/img/photo-m201752739-500.webp 500w, assets/img/photo-m201752739-960.webp 960w, assets/img/photo-m201752739.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="1910" alt="Milk steamed into a red pitcher at the machine, hands only" loading="lazy" decoding="async" data-source="library-057" data-subject="bar" style="object-position: 40% 55%">
+<img src="assets/img/photo-m61714648-960.webp" srcset="assets/img/photo-m61714648-500.webp 500w, assets/img/photo-m61714648-960.webp 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="1433" alt="Espresso poured from a small jug into a white cup on a worn wooden bar" loading="lazy" decoding="async" data-source="library-057" data-subject="hands" style="object-position: 60% 70%">
+<img src="assets/img/photo-m61713103.webp" srcset="assets/img/photo-m61713103-500.webp 500w, assets/img/photo-m61713103-960.webp 960w, assets/img/photo-m61713103.webp 1280w" sizes="(max-width: 639px) 188vw, (max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="Filter coffee dripping into a glass server on a scale, kettles behind, warm low light" loading="lazy" decoding="async" data-source="library-057" data-subject="bar" style="object-position: 58% 45%">
+
+/home/user/nextjs-commerce/kaffeeklatsch/assets/img/credits.json
+once the page's markup uses these files (credits reads the page for them, so not before): node /root/.claude/plugins/cache/taste-skill/taste-skill/2.5.1/skills/taste-skill/scripts/photos.mjs credits --out /home/user/nextjs-commerce/kaffeeklatsch prints the footer credits for the photographs it uses
+
+not saved:
+m61713362: gave up after 5 tries
