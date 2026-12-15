@@ -406,3 +406,55 @@ for _, d in workspace:GetDescendants() do
 	filterPrompt(d)
 end
 
+
+----------------------------------------------------------------------
+-- Glimmlinge schweben und drehen sich leicht (nur lokal, kostet keinen Server)
+----------------------------------------------------------------------
+local RunService = game:GetService("RunService")
+local CollectionService = game:GetService("CollectionService")
+RunService.RenderStepped:Connect(function()
+	local t = os.clock()
+	for _, model in CollectionService:GetTagged("Glimmling") do
+		local base = model:GetAttribute("BasePivot")
+		if base and model.Parent then
+			local phase = (base.Position.X + base.Position.Z) * 0.1
+			model:PivotTo(base * CFrame.new(0, math.sin(t * 2 + phase) * 0.35, 0) * CFrame.Angles(0, math.sin(t * 0.8 + phase) * 0.4, 0))
+		end
+	end
+end)
+
+----------------------------------------------------------------------
+-- Tutorial-Hinweise für neue Spieler
+----------------------------------------------------------------------
+local hint = text(gui, {
+	Size = UDim2.fromOffset(520, 36),
+	AnchorPoint = Vector2.new(0.5, 1),
+	Position = UDim2.new(0.5, 0, 1, -60),
+	BackgroundColor3 = Color3.fromRGB(255, 200, 60),
+	BackgroundTransparency = 0.1,
+	TextColor3 = Color3.fromRGB(40, 20, 60),
+	Text = "",
+	Visible = false,
+})
+corner(hint, 10)
+
+task.spawn(function()
+	while true do
+		local msg
+		if state.rebirths == 0 then
+			if state.income == 0 and state.coins < 200 then
+				msg = "👉 Lauf zum leuchtenden Shop in der Mitte und kauf deinen ersten Glimmling!"
+			elseif state.income > 0 and state.income < 20 then
+				msg = "💰 Deine Glimmlinge verdienen Münzen. Kauf seltenere für mehr Einkommen!"
+			elseif state.income >= 20 and state.income < 200 then
+				msg = "⚡ Pflanze während Wetter-Events – dann mutieren Glimmlinge!  [F] = fremde klauen"
+			end
+		end
+		if state.carrying then
+			msg = "🏃 Bring den Glimmling in DEINE Basis, bevor der Besitzer dich berührt!"
+		end
+		hint.Visible = msg ~= nil
+		hint.Text = msg or ""
+		task.wait(1)
+	end
+end)

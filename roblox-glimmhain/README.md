@@ -27,7 +27,8 @@ Die gemeinsamen Erfolgsfaktoren der Top-Spiele:
 6. **Klauen:** `F` gedrückt halten bei einem fremden Glimmling. Danach muss man ihn langsamer in die eigene Basis tragen. Berührt einen der Besitzer, ist er erwischt.
 7. **Schloss:** Sperrt die eigene Basis 60 Sekunden lang (mit Gamepass 120 Sekunden), danach Abklingzeit.
 8. **Rebirth:** Setzt den Fortschritt zurück und gibt dafür dauerhaft +50 % Einkommen.
-9. **Tagesbonus** mit Serie, **Offline-Einkommen** (25 %, höchstens 8 Stunden) und automatisches Speichern.
+9. **Globale Bestenliste** in der Lobby (über alle Server), **Tutorial-Hinweise** für neue Spieler, schwebende Glimmlinge.
+10. **Tagesbonus** mit Serie, **Offline-Einkommen** (25 %, höchstens 8 Stunden) und automatisches Speichern.
 
 ## 3. Monetarisierung
 
@@ -50,6 +51,10 @@ Die Münz-Pakete wachsen mit dem Einkommen des Spielers mit. So bleiben sie auch
 - Sollten später Eier oder Kisten gegen Robux dazukommen, müssen deren Chancen laut Roblox-Richtlinien offen angezeigt werden.
 
 ## 4. Installation
+
+**Am schnellsten:** `Glimmhain.rbxl` herunterladen, per Doppelklick in Roblox Studio öffnen, dann mit Schritt 3 weitermachen.
+
+**Für Entwickler (mit Rojo):**
 
 1. [Rojo](https://rojo.space) installieren (z. B. über Aftman oder das VS-Code-Plugin) und dazu das Rojo-Plugin in Roblox Studio.
 2. In diesem Ordner `rojo serve` ausführen und in Studio im Rojo-Plugin auf **Connect** klicken.

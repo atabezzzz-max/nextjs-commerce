@@ -6,6 +6,8 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local MarketplaceService = game:GetService("MarketplaceService")
 local Lighting = game:GetService("Lighting")
+local CollectionService = game:GetService("CollectionService")
+local DataStoreService = game:GetService("DataStoreService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local DataService = require(script.Parent.DataService)
@@ -138,6 +140,29 @@ shopPrompt.Parent = shopStand
 shopPrompt.Triggered:Connect(function(player)
 	OpenShopRemote:FireClient(player)
 end)
+
+-- Globale Bestenliste in der Lobby
+local board = part({
+	Name = "Leaderboard",
+	Size = Vector3.new(22, 16, 1),
+	CFrame = CFrame.new(0, 9, -48) * CFrame.Angles(0, math.pi, 0),
+	Color = Color3.fromRGB(30, 22, 50),
+	Material = Enum.Material.SmoothPlastic,
+	Parent = Map,
+})
+local boardGui = Instance.new("SurfaceGui")
+boardGui.Face = Enum.NormalId.Front
+boardGui.CanvasSize = Vector2.new(440, 320)
+boardGui.Parent = board
+local boardText = Instance.new("TextLabel")
+boardText.Size = UDim2.fromScale(1, 1)
+boardText.BackgroundTransparency = 1
+boardText.Font = Enum.Font.FredokaOne
+boardText.TextColor3 = Color3.new(1, 1, 1)
+boardText.TextScaled = true
+boardText.RichText = true
+boardText.Text = "🏆 TOP GLIMMHAINE 🏆\nwird geladen…"
+boardText.Parent = boardGui
 
 -- 8 Basen im Kreis
 local PLOT_COUNT = 8
@@ -413,6 +438,8 @@ local function renderSlot(player, index)
 	local scale = slot.grown and 1 or 0.45
 	model:ScaleTo(scale)
 	model:PivotTo(pad.CFrame * CFrame.new(0, 0.3 + Config.Rarities[def.rarity].size * scale / 2, 0))
+	model:SetAttribute("BasePivot", model:GetPivot())
+	CollectionService:AddTag(model, "Glimmling") -- Client lässt getaggte Modelle schweben
 	model.Parent = profile.plot.model
 
 	local text = label(model.PrimaryPart, "", UDim2.fromOffset(200, 50), Vector3.new(0, 3 + Config.Rarities[def.rarity].size * scale / 2, 0))
@@ -1116,6 +1143,48 @@ task.spawn(function()
 		task.wait(0.2)
 		updateCarries()
 		updatePlots()
+	end
+end)
+
+-- Globale Bestenliste (über alle Server) alle 2 Minuten aktualisieren
+local okOrdered, orderedStore = pcall(function()
+	return DataStoreService:GetOrderedDataStore("Glimmhain_TopEarned_v1")
+end)
+local nameCache = {}
+local function nameOf(userId)
+	if nameCache[userId] then
+		return nameCache[userId]
+	end
+	local ok, name = pcall(Players.GetNameFromUserIdAsync, Players, userId)
+	nameCache[userId] = ok and name or ("#" .. userId)
+	return nameCache[userId]
+end
+task.spawn(function()
+	if not okOrdered then
+		boardText.Text = "🏆 TOP GLIMMHAINE 🏆\n(Bestenliste nur im veröffentlichten Spiel)"
+		return
+	end
+	while true do
+		for player, profile in profiles do
+			if profile.canSave then
+				local value = math.floor(math.min(profile.data.totalEarned, 9e15))
+				pcall(orderedStore.SetAsync, orderedStore, tostring(player.UserId), value)
+			end
+		end
+		local ok, pages = pcall(orderedStore.GetSortedAsync, orderedStore, false, 10)
+		if ok then
+			local lines = { '<font color="#FFC83C">🏆 TOP GLIMMHAINE 🏆</font>' }
+			for rank, entry in pages:GetCurrentPage() do
+				table.insert(lines, string.format("%d. %s – %s 💰", rank, nameOf(tonumber(entry.key)), Config.FormatNumber(entry.value)))
+			end
+			if #lines == 1 then
+				table.insert(lines, "Noch keine Einträge – sei der Erste!")
+			end
+			boardText.Text = table.concat(lines, "\n")
+		else
+			boardText.Text = "🏆 TOP GLIMMHAINE 🏆\n(Bestenliste nur im veröffentlichten Spiel)"
+		end
+		task.wait(120)
 	end
 end)
 
