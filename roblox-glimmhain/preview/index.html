@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glimmhain Vorschau</title>
+<meta name="claude:search" content="Spielbare Browser-Vorschau des Roblox-Spiels Glimmhain. Man kauft leuchtende Fantasiewesen im Shop, lässt sie auf Beeten wachsen, verdient Münzen, erlebt Wetter-Events mit Mutationen und fängt einen Dieb, der Glimmlinge klaut. Nächtlicher, leuchtender Look im Stil eines Idle- und Sammelspiels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120b24;--panel:#1e1438;--line:#3a2a66;--ink:#f4efff;--dim:#b7a9dc;--gold:#ffc83c;--vio:#7a4fe0;--go:#19b36b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Fredoka,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:12px 14px 40px}
+h1{font-size:34px;line-height:1.05;margin:6px 0 2px;color:var(--gold)}
+.sub{margin:0 0 12px;color:var(--dim);font-size:15px}
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.coin{font-size:26px;font-weight:700}
+.inc{color:#8ff0a8;font-size:17px}
+.banner{flex:1 1 220px;text-align:end;color:var(--dim);font-size:15px}
+.banner.on{color:var(--gold);font-weight:700}
+.stage{position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--gold);background:#0b0718}
+canvas{display:block;width:100%;touch-action:manipulation}
+.toasts{position:absolute;left:0;right:0;bottom:10px;display:grid;gap:4px;justify-items:center;pointer-events:none}
+.toast{background:#0d0820e6;padding:6px 12px;border-radius:10px;font-size:15px;max-width:92%;text-align:center}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+button{font:inherit;font-weight:700;color:#fff;border:2px solid #0006;border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer;background:var(--vio)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{background:#4a4560;color:#bbb;cursor:default}
+.lock{background:#2a8ad8}.wx{background:#c2406e}
+h2{font-size:22px;margin:18px 0 4px}
+.restock{color:var(--gold);font-size:15px;margin:0 0 8px}
+.shop{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--panel);border:2px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:6px 8px 6px 10px}
+.row b{color:var(--c);display:block;font-size:17px}
+.row small{color:var(--dim);font-size:13px}
+.qty{font-weight:700;color:#8ff0a8;min-width:2.2em;text-align:center}
+.qty.out{color:#777}
+.buy{background:var(--go);min-width:92px}
+.rbx{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.rbx span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px}
+.note{color:var(--dim);font-size:13px;margin-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Glimmhain</h1>
+<p class="sub">Spielbare Vorschau: kaufen, wachsen lassen, Münzen verdienen, Diebe fangen. Tippe auf einen ausgewachsenen Glimmling, um ihn zu verkaufen.</p>
+
+<div class="hud">
+  <div><div class="coin" id="coins">💰 50</div><div class="inc" id="inc">+0/s</div></div>
+  <div class="banner" id="banner"></div>
+</div>
+
+<div class="stage">
+  <canvas id="cv" aria-label="Deine Basis mit Beeten und Glimmlingen"></canvas>
+  <div class="toasts" id="toasts"></div>
+</div>
+
+<div class="acts">
+  <button class="lock" id="lockBtn">Basis sperren</button>
+  <button class="wx" id="wxBtn">Wetter beschwören</button>
+</div>
+
+<h2>Glimmling-Shop</h2>
+<p class="restock" id="restock"></p>
+<div class="shop" id="shop"></div>
+
+<h2>Robux-Shop im echten Spiel</h2>
+<div class="rbx">
+  <span>VIP · 2x Münzen</span><span>+4 Beete</span><span>Glücksbringer</span><span>Super-Schloss</span>
+  <span>Wetter beschwören</span><span>Server-Restock</span><span>Münztruhe</span><span>Glückstrank</span>
+</div>
+
+<p class="note">Vorschau im Browser mit verkürzten Zeiten. Im echten Roblox-Spiel ist alles in 3D, mit eigener Basis, anderen Spielern, die klauen können, Rebirths, Tagesbonus und Bestenliste.</p>
+</main>
+
+<script>
+{
+const RAR={Common:['Gewöhnlich','#cfcfcf',1],Uncommon:['Ungewöhnlich','#5adc6e',1.12],Rare:['Selten','#4696ff',1.25],Epic:['Episch','#b45aff',1.4],Legendary:['Legendär','#ffbe28',1.55],Mythic:['Mythisch','#ff4678',1.7],Secret:['GEHEIM','#e8e8e8',1.85]};
+const C=[
+['Funkelmaus','Common',15,1,4,1,[4,8]],['Moospilz','Common',60,3,6,1,[3,6]],['Glühwurmi','Uncommon',300,12,9,.8,[2,5]],
+['Nebelfuchs','Uncommon',1200,40,12,.65,[2,4]],['Kristallkröte','Rare',5000,140,16,.5,[1,3]],['Sternenkatze','Rare',20000,480,20,.38,[1,3]],
+['Lavaigel','Epic',90000,1800,25,.25,[1,2]],['Aurorahirsch','Epic',400000,7000,30,.17,[1,2]],['Donnerdrache','Legendary',2e6,30000,36,.1,[1,1]],
+['Mondphönix','Legendary',9e6,120000,40,.06,[1,1]],['Leerenwal','Mythic',5e7,6e5,45,.03,[1,1]],['Glimmkönig','Secret',3e8,3e6,50,.01,[1,1]]
+].map(([id,r,p,i,g,s,st])=>({id,r,p,i,g,s,st}));
+const BY=Object.fromEntries(C.map(c=>[c.id,c]));
+const MUT=[{id:'Blutmond',m:12,c:.12,ev:'Blutmond',col:'#d0102a'},{id:'Kosmisch',m:8,c:.2,ev:'Sternenregen',col:'#8a50ff'},
+{id:'Diamant',m:6,c:.01,col:'#96f0ff'},{id:'Golden',m:3,c:.05,col:'#ffd700'},{id:'Elektro',m:2.5,c:.45,ev:'Gewitter',col:'#ffff5a'}];
+const WX=[{id:'Gewitter',l:'Gewitter',d:20,tint:'#3c3c8c'},{id:'Sternenregen',l:'Sternenregen',d:18,tint:'#5a2aa0'},{id:'Blutmond',l:'Blutmond',d:15,tint:'#8c0a1e'}];
+const $=s=>document.getElementById(s);
+const fmt=n=>{n=Math.floor(n);const u=['','K','M','B','T'];let i=0;while(Math.abs(n)>=1000&&i<u.length-1){n/=1000;i++}return i?(n<10?n.toFixed(2):n<100?n.toFixed(1):n.toFixed(0))+u[i]:String(n)};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+let coins=50,stock={},nextRestock=0,weather=null,nextWeather=0,lockUntil=0,lockCd=0,thief=null,nextThief=0,sel=-1,t=0;
+const slots=Array(8).fill(null);
+
+const cv=$('cv'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1;
+function size(){dpr=window.devicePixelRatio||1;W=cv.clientWidth;H=Math.round(Math.min(W*.78,520));cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+
+function toast(m,col){const d=document.createElement('div');d.className='toast';d.textContent=m;if(col)d.style.color=col;$('toasts').append(d);setTimeout(()=>d.remove(),3200);while($('toasts').children.length>3)$('toasts').firstChild.remove()}
+
+function slotPos(i){const col=i%4,row=Math.floor(i/4);const pw=W*.86,ph=H*.62,x0=(W-pw)/2,y0=H*.24;return{x:x0+pw*(col+.5)/4,y:y0+ph*(row+.5)/2,r:Math.min(pw/4,ph/2)*.36}}
+function income(){let s=0;for(const sl of slots)if(sl&&sl.grown){const m=MUT.find(x=>x.id===sl.mut);s+=BY[sl.id].i*(m?m.m:1)}return s}
+function value(sl){const m=MUT.find(x=>x.id===sl.mut);return Math.floor(BY[sl.id].p*.5*(m?m.m:1))}
+
+function restock(){stock={};for(const c of C)if(Math.random()<c.s)stock[c.id]=rnd(c.st[0],c.st[1]);nextRestock=t+30;
+  const rare=C.filter(c=>stock[c.id]&&['Legendary','Mythic','Secret'].includes(c.r));for(const c of rare)toast(c.id+' ist im Shop!',RAR[c.r][1]);renderShop()}
+function renderShop(){$('shop').innerHTML=C.map(c=>{const q=stock[c.id]||0,[lab,col]=RAR[c.r];const ok=q>0&&coins>=c.p&&slots.includes(null);
+  return `<div class="row" style="--c:${col}"><div><b>${c.id}</b><small>${lab} · ${fmt(c.i)}/s · ${Math.round(c.s*100)}% im Bestand</small></div><span class="qty ${q?'':'out'}">${q?'x'+q:'–'}</span><button class="buy" data-id="${c.id}" ${ok?'':'disabled'}>${fmt(c.p)}</button></div>`}).join('')}
+$('shop').addEventListener('click',e=>{const b=e.target.closest('.buy');if(!b)return;const c=BY[b.dataset.id];const i=slots.indexOf(null);
+  if(!(stock[c.id]>0)||coins<c.p||i<0)return;coins-=c.p;stock[c.id]--;slots[i]={id:c.id,end:t+c.g,g:c.g,grown:false,mut:null};toast(c.id+' gepflanzt!');renderShop()});
+
+function startWx(by){const w=WX[Math.floor(Math.random()*WX.length)];weather={...w,end:t+w.d};nextWeather=weather.end+45;toast(w.l+' hat begonnen! Wachsende Glimmlinge können mutieren.'+(by?' (beschworen)':''),'#ffd76a')}
+$('wxBtn').onclick=()=>{if(weather){weather.end+=10;toast('Wetter verlängert!')}else startWx(true)};
+$('lockBtn').onclick=()=>{if(t<lockCd)return;lockUntil=t+15;lockCd=t+35;toast('Basis 15s gesperrt','#8fd0ff');if(thief&&!thief.carry){thief.leave=true}};
+
+function grow(sl){sl.grown=true;for(const m of MUT){if(m.ev&&(!weather||weather.id!==m.ev))continue;if(Math.random()<m.c){sl.mut=m.id;toast(sl.id+' ist '+m.id+' mutiert! x'+m.m,m.col);break}}}
+
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(thief&&Math.hypot(thief.x-x,thief.y-y)<34){if(thief.carry){const i=slots.indexOf(null);if(i>=0)slots[i]=thief.carry;toast('Erwischt! Dein '+thief.carry.id+' ist zurück.','#8ff0a8')}else toast('Dieb verjagt!','#8ff0a8');thief=null;return}
+  for(let i=0;i<8;i++){const p=slotPos(i);if(Math.hypot(p.x-x,p.y-y)<p.r*1.3){const sl=slots[i];if(sl&&sl.grown){if(sel===i){coins+=value(sl);toast(sl.id+' verkauft für '+fmt(value(sl)));slots[i]=null;sel=-1;renderShop()}else sel=i}else sel=-1;return}}sel=-1});
+
+function spawnThief(){const targets=slots.map((s,i)=>s&&s.grown?i:-1).filter(i=>i>=0);if(!targets.length||t<lockUntil)return;
+  const i=targets[Math.floor(Math.random()*targets.length)];thief={x:-30,y:H*.5,target:i,carry:null,steal:0,leave:false};toast('Ein Dieb schleicht sich an! Tippe ihn an!','#ff7a7a')}
+
+function drawCreature(x,y,r,sl,sc){const c=BY[sl.id],m=MUT.find(q=>q.id===sl.mut);const col=m?m.col:(c.r==='Secret'?'#1a1a1a':RAR[c.r][1]);r*=sc*RAR[c.r][2]*.72;
+  ctx.save();ctx.shadowColor=m?m.col:RAR[c.r][1];ctx.shadowBlur=m||['Legendary','Mythic','Secret'].includes(c.r)?28:14;
+  ctx.fillStyle=col;for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(x+s*r*.25,y-r*.7);ctx.lineTo(x+s*r*.75,y-r*1.35);ctx.lineTo(x+s*r*.75,y-r*.45);ctx.fill()}
+  ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.restore();
+  for(const s of[-1,1]){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+s*r*.35,y-r*.15,r*.24,0,7);ctx.fill();ctx.fillStyle='#120b24';ctx.beginPath();ctx.arc(x+s*r*.35,y-r*.1,r*.12,0,7);ctx.fill()}
+  ctx.strokeStyle='#120b24';ctx.lineWidth=Math.max(1.5,r*.07);ctx.beginPath();ctx.arc(x,y+r*.25,r*.25,.2,Math.PI-.2);ctx.stroke()}
+
+function label(x,y,txt,col,size){ctx.font=`700 ${size}px Fredoka,system-ui`;ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#0b0718';ctx.strokeText(txt,x,y);ctx.fillStyle=col;ctx.fillText(txt,x,y)}
+
+function draw(){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,weather?weather.tint:'#1c1240');g.addColorStop(1,'#0b0718');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  for(let i=0;i<40;i++){const sx=(i*97.3)%W,sy=(i*53.7)%(H*.22);ctx.fillStyle=`rgba(255,240,200,${.3+.3*Math.sin(t*2+i)})`;ctx.fillRect(sx,sy,2,2)}
+  if(weather&&weather.id==='Sternenregen')for(let i=0;i<14;i++){const p=(t*.6+i*.13)%1;ctx.strokeStyle='#d8c8ff';ctx.lineWidth=2;ctx.beginPath();const sx=(i*131)%W+p*80,sy=p*H;ctx.moveTo(sx,sy);ctx.lineTo(sx-18,sy-12);ctx.stroke()}
+  if(weather&&weather.id==='Gewitter'&&Math.sin(t*7)>.985){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}
+  if(weather&&weather.id==='Blutmond'){ctx.fillStyle='#d0102a';ctx.shadowColor='#ff2040';ctx.shadowBlur=30;ctx.beginPath();ctx.arc(W*.85,H*.1,H*.06,0,7);ctx.fill();ctx.shadowBlur=0}
+  const pw=W*.92,ph=H*.72;ctx.fillStyle='#3c2b20';ctx.beginPath();ctx.roundRect((W-pw)/2,H*.2,pw,ph,18);ctx.fill();
+  label(W/2,H*.16,'Dein Glimmhain',getComputedStyle(document.body).getPropertyValue('--gold'),Math.max(16,W*.04));
+  for(let i=0;i<8;i++){const p=slotPos(i),sl=slots[i];ctx.fillStyle=i===sel?'#6b4a2e':'#5a3f2a';ctx.beginPath();ctx.ellipse(p.x,p.y+p.r*.55,p.r*1.05,p.r*.42,0,0,7);ctx.fill();
+    if(!sl)continue;const bob=Math.sin(t*2+i)*p.r*.08;
+    if(sl.grown){drawCreature(p.x,p.y+bob,p.r,sl,1);const m=MUT.find(q=>q.id===sl.mut);
+      label(p.x,p.y-p.r*1.35,(m?m.id+' ':'')+sl.id,m?m.col:RAR[BY[sl.id].r][1],Math.max(11,p.r*.34));
+      label(p.x,p.y+p.r*1.25,i===sel?'Tippen: '+fmt(value(sl))+' verkaufen':'+'+fmt(BY[sl.id].i*(m?m.m:1))+'/s',i===sel?'#ffc83c':'#8ff0a8',Math.max(11,p.r*.3))}
+    else{const k=1-Math.max(0,sl.end-t)/sl.g;drawCreature(p.x,p.y+bob,p.r,sl,.45+.25*k);ctx.strokeStyle='#8ff0a8';ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.x,p.y,p.r*.95,-Math.PI/2,-Math.PI/2+k*Math.PI*2);ctx.stroke();
+      label(p.x,p.y+p.r*1.25,'wächst '+Math.ceil(Math.max(0,sl.end-t))+'s','#ddd',Math.max(11,p.r*.3))}}
+  if(t<lockUntil){ctx.fillStyle='#50c8ff22';ctx.strokeStyle='#8fd0ff';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect((W-pw)/2,H*.2,pw,ph,18);ctx.fill();ctx.stroke()}
+  if(thief){const{x,y}=thief;ctx.fillStyle='#22202e';ctx.beginPath();ctx.arc(x,y,18,0,7);ctx.fill();ctx.fillStyle='#d23a3a';ctx.fillRect(x-14,y-6,28,7);ctx.fillStyle='#fff';ctx.fillRect(x-9,y-5,5,4);ctx.fillRect(x+4,y-5,5,4);
+    if(thief.carry)drawCreature(x,y-30,20,thief.carry,1);label(x,y+34,thief.carry?'Fang ihn!':'Dieb!','#ff7a7a',14)}
+}
+
+let last=performance.now();
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;t+=dt;
+  for(const sl of slots)if(sl&&!sl.grown&&t>=sl.end)grow(sl);
+  coins+=income()*dt;
+  if(t>=nextRestock)restock();
+  if(weather&&t>=weather.end){weather=null;nextWeather=t+45}else if(!weather&&t>=nextWeather)startWx(false);
+  if(!thief&&t>=nextThief){nextThief=t+rnd(25,40);spawnThief()}
+  if(thief){const sp=70*dt;
+    if(thief.leave||thief.carry){thief.x+=sp*1.1;if(thief.x>W+40){if(thief.carry)toast('Der Dieb ist mit deinem '+thief.carry.id+' entkommen!','#ff7a7a');thief=null}}
+    else{const p=slotPos(thief.target),dx=p.x-thief.x,dy=p.y-thief.y,d=Math.hypot(dx,dy);
+      if(t<lockUntil)thief.leave=true;else if(!slots[thief.target]||!slots[thief.target].grown)thief.leave=true;
+      else if(d>8){thief.x+=dx/d*sp;thief.y+=dy/d*sp}else{thief.steal+=dt;if(thief.steal>1.5){thief.carry=slots[thief.target];slots[thief.target]=null;toast('Der Dieb hat deinen '+thief.carry.id+'! Schnell antippen!','#ff7a7a');renderShop()}}}}
+  $('coins').textContent='💰 '+fmt(coins);$('inc').textContent='+'+fmt(income())+'/s';
+  const rs=Math.max(0,Math.ceil(nextRestock-t));$('restock').textContent='Neuer Bestand in '+rs+'s';
+  const b=$('banner');if(weather){b.textContent=weather.l+' · noch '+Math.ceil(weather.end-t)+'s';b.className='banner on'}else{b.textContent='Nächstes Wetter in '+Math.ceil(nextWeather-t)+'s';b.className='banner'}
+  const lb=$('lockBtn');lb.disabled=t<lockCd;lb.textContent=t<lockUntil?'Gesperrt '+Math.ceil(lockUntil-t)+'s':t<lockCd?'Lädt '+Math.ceil(lockCd-t)+'s':'Basis sperren';
+  if(Math.floor(t*4)!==Math.floor((t-dt)*4))document.querySelectorAll('.buy').forEach(btn=>{const c=BY[btn.dataset.id];btn.disabled=!(stock[c.id]>0&&coins>=c.p&&slots.includes(null))});
+  draw();requestAnimationFrame(loop)}
+nextWeather=20;nextThief=30;restock();toast('Kauf eine Funkelmaus im Shop unten!','#ffc83c');requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
