@@ -76,6 +76,32 @@ for i, c in Config.Creatures do
 end
 
 ----------------------------------------------------------------------
+-- ANIME-STIL: Element, Farben und Animation pro Glimmling
+-- element bestimmt Körperteile (Ohren, Flügel, Hörner…) und Effekte (Feuer, Eis, Blitz…)
+-- anim: hop = hüpft | bounce = federt | float = schwebt | prowl = schaut sich um
+----------------------------------------------------------------------
+local C3 = Color3.fromRGB
+Config.Styles = {
+	Funkelmaus = { element = "Funken", color = C3(240, 238, 250), accent = C3(255, 140, 200), anim = "hop", title = "Funken" },
+	Moospilz = { element = "Natur", color = C3(120, 205, 110), accent = C3(235, 60, 70), anim = "bounce", title = "Natur" },
+	["Glühwurmi"] = { element = "Licht", color = C3(255, 228, 120), accent = C3(130, 255, 150), anim = "float", title = "Licht" },
+	Nebelfuchs = { element = "Nebel", color = C3(170, 200, 255), accent = C3(240, 248, 255), anim = "prowl", title = "Nebel" },
+	["Kristallkröte"] = { element = "Eis", color = C3(110, 220, 255), accent = C3(225, 250, 255), anim = "hop", title = "Eis" },
+	Sternenkatze = { element = "Kosmos", color = C3(70, 60, 150), accent = C3(255, 228, 120), anim = "prowl", title = "Kosmos" },
+	Lavaigel = { element = "Feuer", color = C3(95, 40, 30), accent = C3(255, 120, 20), anim = "bounce", title = "Feuer" },
+	Aurorahirsch = { element = "Aurora", color = C3(232, 240, 255), accent = C3(120, 255, 210), anim = "prowl", title = "Aurora" },
+	Donnerdrache = { element = "Blitz", color = C3(45, 65, 150), accent = C3(255, 240, 80), anim = "float", title = "Blitz" },
+	["Mondphönix"] = { element = "Phoenix", color = C3(70, 115, 255), accent = C3(255, 200, 60), anim = "float", title = "Phönix" },
+	Leerenwal = { element = "Leere", color = C3(35, 15, 65), accent = C3(200, 80, 255), anim = "float", title = "Leere" },
+	["Glimmkönig"] = { element = "Goettlich", color = C3(255, 242, 205), accent = C3(255, 200, 40), anim = "float", title = "Göttlich" },
+}
+local rarityRank = { Common = 1, Uncommon = 2, Rare = 3, Epic = 4, Legendary = 5, Mythic = 6, Secret = 7 }
+for _, c in Config.Creatures do
+	c.style = Config.Styles[c.id]
+	c.rank = rarityRank[c.rarity]
+end
+
+----------------------------------------------------------------------
 -- MUTATIONEN (werden beim Auswachsen gewürfelt)
 -- chance = Grundchance; event = nur während dieses Wetters möglich
 ----------------------------------------------------------------------

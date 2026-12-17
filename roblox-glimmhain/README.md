@@ -30,6 +30,17 @@ Die gemeinsamen Erfolgsfaktoren der Top-Spiele:
 9. **Globale Bestenliste** in der Lobby (über alle Server), **Tutorial-Hinweise** für neue Spieler, schwebende Glimmlinge.
 10. **Tagesbonus** mit Serie, **Offline-Einkommen** (25 %, höchstens 8 Stunden) und automatisches Speichern.
 
+## 2b. Anime-Look & Effekte
+
+- **Anime-Gesichter:** große glänzende Augen mit Lichtpunkten, Wangenröte, schwarze Umrisslinien (Highlight pro Basis)
+- **12 Elemente** mit eigenen Körperteilen und Effekten: Funken, Natur (Pilzhut), Licht (Fühler, Glühflügel), Nebel (3 Schwänze, Nebel), Eis (Kristalle, kreisende Splitter), Kosmos (Sternenring), Feuer (Flammenstacheln, echtes Feuer), Aurora (Leuchtgeweih, Regenbogen), Blitz (Hörner, Flügel, knisternde Blitze), Phönix (Flammenflügel), Leere (Schwarzes-Loch-Ring), Göttlich (Krone, Heiligenschein, Lichtsäule)
+- **Animationen:** hüpfen, federn, schweben, umschauen; Ohren und Schwänze wackeln, Flügel schlagen, Ringe kreisen
+- **Power-Ups:** Legendäre und höhere Glimmlinge springen zufällig mit Doppeldrehung, Funkenexplosion und Schockwelle
+- **Mutationen** verändern das Aussehen: Golden (Metallglanz), Diamant (Glas), Elektro (Blitze), Kosmisch (Sternenring), Blutmond (rotes Feuer)
+- **Momente:** Lichtsäule beim Kauf, Schockwelle beim Auswachsen, riesiger Anime-Schriftzug bei Mutationen ("GOLDEN!!"), Münzexplosion beim Verkaufen, Kamera-Wackeln bei großen Momenten
+- **Glimmling-Galerie** in der Lobby mit allen 12 Arten auf leuchtenden Sockeln
+- Code: `src/shared/CreatureBuilder.luau` (Aussehen), `src/client/Effects.client.luau` (Animationen & Effekte)
+
 ## 3. Monetarisierung
 
 | Typ | Name | Wirkung | Preisvorschlag |

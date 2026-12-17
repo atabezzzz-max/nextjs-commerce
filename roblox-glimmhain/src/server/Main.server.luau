@@ -11,6 +11,7 @@ local DataStoreService = game:GetService("DataStoreService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local DataService = require(script.Parent.DataService)
+local CreatureBuilder = require(ReplicatedStorage.Shared.CreatureBuilder)
 
 ----------------------------------------------------------------------
 -- Remotes
@@ -32,6 +33,7 @@ local WeatherRemote = remote("Weather") -- Server -> Client: aktuelles Event
 local NotifyRemote = remote("Notify") -- Server -> Client: Toast-Nachricht
 local OpenShopRemote = remote("OpenShop") -- Server -> Client
 local ActionRemote = remote("Action") -- Client -> Server: Buy / Lock / Rebirth / Daily
+local FxRemote = remote("Fx") -- Server -> alle Clients: Effekte (Beschwörung, Mutation, …)
 
 ----------------------------------------------------------------------
 -- Zustand
@@ -258,8 +260,75 @@ for i = 1, PLOT_COUNT do
 		lockLabel = lockLabel,
 		lockPrompt = lockPrompt,
 		shield = shield,
+		creatures = (function()
+			-- Ein Highlight pro Basis = schwarze Anime-Umrisslinie um alle Glimmlinge
+			local holder = Instance.new("Model")
+			holder.Name = "Creatures"
+			holder.Parent = model
+			local outline = Instance.new("Highlight")
+			outline.FillTransparency = 1
+			outline.OutlineColor = Color3.fromRGB(15, 5, 30)
+			outline.OutlineTransparency = 0.1
+			outline.DepthMode = Enum.HighlightDepthMode.Occluded
+			outline.Parent = holder
+			return holder
+		end)(),
 		slots = slots,
 	}
+end
+
+-- Glimmling-Galerie in der Lobby: alle 12 Arten zum Bestaunen (animiert im Client)
+do
+	local galleryCenter = Vector3.new(0, 0, 8)
+	local gallery = Instance.new("Model")
+	gallery.Name = "Galerie"
+	gallery.Parent = Map
+	local gOutline = Instance.new("Highlight")
+	gOutline.FillTransparency = 1
+	gOutline.OutlineColor = Color3.fromRGB(15, 5, 30)
+	gOutline.DepthMode = Enum.HighlightDepthMode.Occluded
+	gOutline.Parent = gallery
+	local n = #Config.Creatures
+	for i, def in Config.Creatures do
+		local a = math.rad(15 + (i - 1) / (n - 1) * 150)
+		local pos = galleryCenter + Vector3.new(math.cos(a) * 40, 0, math.sin(a) * 40)
+		local facing = CFrame.lookAt(pos, Vector3.new(galleryCenter.X, 0, galleryCenter.Z))
+		local rarity = Config.Rarities[def.rarity]
+		local pedestal = part({
+			Name = "Pedestal",
+			Shape = Enum.PartType.Cylinder,
+			Size = Vector3.new(2, 8, 8),
+			CFrame = facing * CFrame.new(0, 1, 0) * CFrame.Angles(0, 0, math.pi / 2),
+			Color = Color3.fromRGB(40, 28, 70),
+			Material = Enum.Material.Marble,
+			Parent = gallery,
+		})
+		part({
+			Shape = Enum.PartType.Cylinder,
+			Size = Vector3.new(0.3, 8.6, 8.6),
+			CFrame = facing * CFrame.new(0, 2, 0) * CFrame.Angles(0, 0, math.pi / 2),
+			Color = rarity.color,
+			Material = Enum.Material.Neon,
+			Parent = gallery,
+		})
+		local model = CreatureBuilder.Build(def, nil)
+		model:PivotTo(facing * CFrame.new(0, 2.6 + rarity.size / 2, 0))
+		model:SetAttribute("BasePivot", model:GetPivot())
+		CollectionService:AddTag(model, "Glimmling")
+		model.Parent = gallery
+		local tag = label(pedestal, string.format('<font color="#%s">%s</font>\n%s · %s', rarity.color:ToHex(), def.id, rarity.label, def.style.title), UDim2.fromOffset(200, 50), Vector3.new(0, 3, 0))
+		tag.Parent.StudsOffsetWorldSpace = Vector3.new(0, 0, 0)
+		tag.Parent.StudsOffset = Vector3.new(0, -1, 0)
+	end
+	local title = part({
+		Name = "GalleryTitle",
+		Size = Vector3.new(1, 1, 1),
+		Position = galleryCenter + Vector3.new(0, 18, 40),
+		Transparency = 1,
+		CanCollide = false,
+		Parent = gallery,
+	})
+	label(title, "✨ GLIMMLING-GALERIE ✨", UDim2.fromOffset(500, 90), Vector3.new(0, 0, 0))
 end
 
 local function isInsidePlot(plot, position: Vector3)
@@ -339,65 +408,11 @@ end
 -- Glimmling-Modelle (prozedural, keine Assets nötig)
 ----------------------------------------------------------------------
 local function buildCreatureModel(def, mutId)
-	local rarity = Config.Rarities[def.rarity]
-	local mut = mutId and Config.MutationById[mutId]
-	local size = rarity.size
+	return CreatureBuilder.Build(def, mutId)
+end
 
-	local model = Instance.new("Model")
-	model.Name = def.id
-
-	local body = part({
-		Name = "Body",
-		Shape = Enum.PartType.Ball,
-		Size = Vector3.one * size,
-		Color = mut and mut.color or rarity.color,
-		Material = (mut or def.rarity == "Mythic" or def.rarity == "Secret") and Enum.Material.Neon
-			or Enum.Material.SmoothPlastic,
-		CanCollide = false,
-		Parent = model,
-	})
-	model.PrimaryPart = body
-
-	for _, side in { -1, 1 } do
-		part({
-			Name = "Eye",
-			Shape = Enum.PartType.Ball,
-			Size = Vector3.one * size * 0.22,
-			Color = Color3.new(1, 1, 1),
-			CFrame = body.CFrame * CFrame.new(side * size * 0.2, size * 0.15, -size * 0.42),
-			CanCollide = false,
-			Parent = model,
-		})
-		part({
-			Name = "Ear",
-			Size = Vector3.new(size * 0.15, size * 0.45, size * 0.15),
-			Color = body.Color,
-			CFrame = body.CFrame * CFrame.new(side * size * 0.3, size * 0.55, 0) * CFrame.Angles(0, 0, side * -0.4),
-			CanCollide = false,
-			Parent = model,
-		})
-	end
-
-	local light = Instance.new("PointLight")
-	light.Color = body.Color
-	light.Range = size * 4
-	light.Brightness = mut and 3 or 1.5
-	light.Parent = body
-
-	if mut or def.rarity == "Legendary" or def.rarity == "Mythic" or def.rarity == "Secret" then
-		local att = Instance.new("Attachment")
-		att.Parent = body
-		local sparkle = Instance.new("ParticleEmitter")
-		sparkle.Texture = "rbxasset://textures/particles/sparkles_main.dds"
-		sparkle.Color = ColorSequence.new(body.Color)
-		sparkle.Rate = 8
-		sparkle.Lifetime = NumberRange.new(1, 2)
-		sparkle.Speed = NumberRange.new(1, 3)
-		sparkle.Size = NumberSequence.new(0.4)
-		sparkle.Parent = att
-	end
-
-	return model
+local function fx(kind, pos, color, text, ownerId, rank)
+	FxRemote:FireAllClients(kind, pos, color, text, ownerId, rank)
 end
 
 local function creatureText(def, slot, mult)
@@ -440,7 +455,7 @@ local function renderSlot(player, index)
 	model:PivotTo(pad.CFrame * CFrame.new(0, 0.3 + Config.Rarities[def.rarity].size * scale / 2, 0))
 	model:SetAttribute("BasePivot", model:GetPivot())
 	CollectionService:AddTag(model, "Glimmling") -- Client lässt getaggte Modelle schweben
-	model.Parent = profile.plot.model
+	model.Parent = profile.plot.creatures
 
 	local text = label(model.PrimaryPart, "", UDim2.fromOffset(200, 50), Vector3.new(0, 3 + Config.Rarities[def.rarity].size * scale / 2, 0))
 	text.Text = creatureText(def, slot, multiplier(profile))
@@ -479,9 +494,11 @@ local function renderSlot(player, index)
 			local d = Config.CreatureById[s.id]
 			local m = s.mut and Config.MutationById[s.mut]
 			local value = math.floor(d.price * Config.SellFactor * (m and m.mult or 1))
+			local sellPos = profile.plot.slots[index].Position
 			profile.data.slots[index] = nil
 			profile.data.coins += value
 			renderSlot(player, index)
+			fx("Sell", sellPos, Color3.fromRGB(255, 210, 60), nil, player.UserId, d.rank)
 			notify(player, string.format("%s verkauft für %s 💰", d.id, Config.FormatNumber(value)))
 		end)
 
@@ -571,6 +588,7 @@ local function buy(player, creatureId)
 	profile.data.slots[idx] = { id = def.id, growEnd = os.time() + def.growTime, grown = false }
 	renderSlot(player, idx)
 	sendStock(player)
+	fx("Summon", profile.plot.slots[idx].Position, def.style and def.style.accent or Color3.new(1, 1, 1), nil, player.UserId, def.rank)
 	notify(player, def.id .. " gepflanzt! 🌱")
 end
 
@@ -724,6 +742,7 @@ local function updateCarries()
 					tp.data.stolen += 1
 					renderSlot(thief, idx)
 					notify(thief, "Erfolgreich geklaut: " .. slot.id .. "! 💎", Color3.fromRGB(120, 255, 120))
+					fx("Steal", tp.plot.slots[idx].Position, Color3.fromRGB(255, 60, 60), nil, thief.UserId, 1)
 					notifyAll(thief.DisplayName .. " hat einen " .. slot.id .. " von " .. carry.owner.DisplayName .. " geklaut!")
 				end
 			end
@@ -802,6 +821,10 @@ local function rebirth(player)
 	profile.data.slots = {}
 	profile.data.rebirths += 1
 	renderAllSlots(player)
+	local rroot = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if rroot then
+		fx("Rebirth", rroot.Position - Vector3.new(0, 3, 0), Color3.fromRGB(255, 210, 60), nil, player.UserId, 7)
+	end
 	notifyAll(string.format("🌟 %s hat Rebirth %d erreicht!", player.DisplayName, profile.data.rebirths), Color3.fromRGB(255, 200, 60))
 end
 
@@ -1099,6 +1122,14 @@ task.spawn(function()
 					slot.grown = true
 					slot.mut = rollMutation(profile, true)
 					renderSlot(player, i)
+					local padPos = profile.plot.slots[i].Position
+					local sdef = Config.CreatureById[slot.id]
+					if slot.mut then
+						local m = Config.MutationById[slot.mut]
+						fx("Mutation", padPos, m.color, string.upper(m.label), player.UserId, sdef.rank)
+					else
+						fx("Mature", padPos, sdef.style and sdef.style.accent or Color3.new(1, 1, 1), nil, player.UserId, sdef.rank)
+					end
 					if slot.mut then
 						notify(player, string.format("✨ Dein %s ist %s mutiert!", slot.id, Config.MutationById[slot.mut].label), Config.MutationById[slot.mut].color)
 					end

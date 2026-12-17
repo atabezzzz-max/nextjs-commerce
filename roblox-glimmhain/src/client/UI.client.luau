@@ -408,22 +408,6 @@ end
 
 
 ----------------------------------------------------------------------
--- Glimmlinge schweben und drehen sich leicht (nur lokal, kostet keinen Server)
-----------------------------------------------------------------------
-local RunService = game:GetService("RunService")
-local CollectionService = game:GetService("CollectionService")
-RunService.RenderStepped:Connect(function()
-	local t = os.clock()
-	for _, model in CollectionService:GetTagged("Glimmling") do
-		local base = model:GetAttribute("BasePivot")
-		if base and model.Parent then
-			local phase = (base.Position.X + base.Position.Z) * 0.1
-			model:PivotTo(base * CFrame.new(0, math.sin(t * 2 + phase) * 0.35, 0) * CFrame.Angles(0, math.sin(t * 0.8 + phase) * 0.4, 0))
-		end
-	end
-end)
-
-----------------------------------------------------------------------
 -- Tutorial-Hinweise für neue Spieler
 ----------------------------------------------------------------------
 local hint = text(gui, {
