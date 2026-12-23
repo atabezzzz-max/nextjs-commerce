@@ -9,7 +9,7 @@ pcall(function()
 end)
 
 local function fresh()
-	return { coins = Config.StartCoins, xp = 0, level = 1, trophies = 0, wins = 0, losses = 0, chapter = 0, fighter = "Kairo", owned = { Kairo = true, Yuna = true }, aura = "None", dailyDay = 0, dailyLast = 0, receipts = {} }
+	return { coins = Config.StartCoins, xp = 0, level = 1, kills = 0, fighter = "Kairo", owned = { Kairo = true, Yuna = true }, aura = "None", dailyDay = 0, dailyLast = 0, receipts = {} }
 end
 
 local function retry(f)

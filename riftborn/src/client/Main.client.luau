@@ -9,6 +9,7 @@ local F = require(RS.Shared.Fighters)
 local Util = require(RS.Shared.Util)
 local Animator = require(script.Parent.Animator)
 local Fx = require(script.Parent.Fx)
+local Vfx = require(script.Parent.Vfx)
 local Cinema = require(script.Parent.Cinema)
 local UI = require(script.Parent.UI)
 
@@ -23,7 +24,6 @@ local char, root, hum, def = nil :: any, nil :: any, nil :: any, nil :: any
 local busy, combo, lastM1, dashAt, holding, blocking = 0, 0, 0, 0, false, false
 local cds = {}
 local predicted = {} -- [key] = time, so the server echo is not played twice
-local session = "lobby"
 
 local function onChar(c)
 	char = c
@@ -41,6 +41,9 @@ local function onChar(c)
 	workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
 	workspace.CurrentCamera.CameraSubject = hum
 	UI.bind(c)
+	UI.ready()
+	Cinema.stop()
+	UI.letterbox(false)
 end
 player.CharacterAdded:Connect(onChar)
 if player.Character then
@@ -98,7 +101,7 @@ local function playMove(model, id, key, dir)
 	UI.sound(if d.look.weapon and d.look.weapon ~= "orbs" then "swordslash.wav" else "swordlunge.wav", 0.35, 0.9 + math.random() * 0.25)
 	if key == "ult" then
 		local mine = model == char
-		UI.cutin(id, mv.name, mine or model:GetAttribute("Rank") == "boss")
+		UI.cutin(id, mv.name, mine)
 		if mine then
 			UI.letterbox(true)
 			Cinema.ultimate(model, mv.anim2.t)
@@ -343,14 +346,17 @@ RunService.Heartbeat:Connect(function(dt)
 		if r and (r.Position - cam).Magnitude < 90 and not m:GetAttribute("KO") then
 			local c = auraColor[m:GetAttribute("Aura") or ""]
 			local s = m:GetAttribute("Scale") or 1
-			if m:GetAttribute("Phase") == 2 then
-				c = F.get(m:GetAttribute("Fighter")).color
-			elseif not c and (m:GetAttribute("Ult") or 0) >= Config.UltMax then
+			if not c and (m:GetAttribute("Ult") or 0) >= Config.UltMax then
 				c = F.get(m:GetAttribute("Fighter")).color
 			end
-			if m:GetAttribute("Rank") ~= "minion" then
+			if not m:GetAttribute("Rank") then
 				-- dark mist rolling off the boots
 				Fx.particles(r.Position - Vector3.new(0, 2.7 * s, 0), { tex = "smoke", n = 1, c0 = F.get(m:GetAttribute("Fighter")).color:Lerp(Color3.new(0, 0, 0), 0.72), size = 1.6 * s, size1 = 4 * s, speed = 2.4, life = 1.5, t0 = 0.55, glow = 0.15, spread = Vector2.new(80, 80) })
+			end
+			if (m:GetAttribute("Shield") or 0) > workspace:GetServerTimeNow() then
+				Fx.part("Ball", Vector3.new(9, 9, 9), CFrame.new(r.Position + Vector3.new(0, 0.6, 0)), Color3.fromRGB(170, 220, 255), Enum.Material.ForceField, 0.2, 0.2, function(_, part)
+					part.CFrame = CFrame.new(r.Position + Vector3.new(0, 0.6, 0))
+				end)
 			end
 			if c then
 				Fx.particles(r.Position - Vector3.new(0, 2 * s, 0), { tex = "fire", n = 3, c0 = c:Lerp(Color3.new(1, 1, 1), 0.4), c1 = c, size = 2.6 * s, speed = 7 * s, life = 0.6, t0 = 0.45, spread = Vector2.new(35, 35), acc = Vector3.new(0, 9, 0) })
@@ -360,72 +366,36 @@ RunService.Heartbeat:Connect(function(dt)
 end)
 
 ----------------------------------------------------------------------
--- animated map decoration
-----------------------------------------------------------------------
-local deco = {}
-CollectionService:GetInstanceAddedSignal("Deco"):Connect(function(p)
-	deco[p] = { cf = p.CFrame, a = p:GetAttribute("Deco"), t = p.Transparency, s = math.random() * 6 }
-end)
-CollectionService:GetInstanceRemovedSignal("Deco"):Connect(function(p)
-	deco[p] = nil
-end)
-for _, p in CollectionService:GetTagged("Deco") do
-	deco[p] = { cf = p.CFrame, a = p:GetAttribute("Deco"), t = p.Transparency, s = math.random() * 6 }
-end
-local arenaCenter = Vector3.new(0, 200, 0)
-RunService.RenderStepped:Connect(function()
-	local t = os.clock()
-	for p, d in deco do
-		if (d.cf.Position - arenaCenter).Magnitude < 500 then
-			if d.a == "float" then
-				p.CFrame = (d.cf + Vector3.new(0, math.sin(t * 0.7 + d.s) * 1.6, 0)) * CFrame.Angles(0, t * 0.12, 0)
-			elseif d.a == "spin" then
-				local c = CFrame.new(arenaCenter)
-				p.CFrame = c * CFrame.Angles(0, t * 0.35, 0) * c:ToObjectSpace(d.cf)
-			elseif d.a == "pulse" and p.Material == Enum.Material.Neon then
-				p.Transparency = math.clamp(d.t + 0.18 + math.sin(t * 2.6 + d.s) * 0.18, 0, 1)
-			end
-		end
-	end
-end)
-
-----------------------------------------------------------------------
 -- server events
 ----------------------------------------------------------------------
 local on = {}
+-- a beaten fighter burns away into sparks
+local function dissolve(model)
+	for _, p in model:GetDescendants() do
+		if p:IsA("BasePart") and p.Transparency < 1 then
+			if math.random() < 0.18 then
+				Fx.K.spark(p.Position, p.Color, 1, 12)
+			end
+			p.Transparency = 1
+		elseif p:IsA("Trail") or p:IsA("Highlight") then
+			p.Enabled = false
+		end
+	end
+	local r = model:FindFirstChild("HumanoidRootPart")
+	if r then
+		local c = F.get(model:GetAttribute("Fighter")).color
+		Fx.particles(r.Position, { n = 34, c0 = Color3.new(1, 1, 1), c1 = c, size = 0.8, speed = 14, life = 1.2, acc = Vector3.new(0, 12, 0) })
+		Vfx.wisps(CFrame.new(r.Position), c, 1, 6, 0.8, 3, 4)
+	end
+end
 function on.Data(d)
 	UI.setData(d)
 end
 on.Toast = UI.toast
-on.Queue = UI.queue
-on.Result = UI.result
+on.Feed = UI.feed
+on.Reward = UI.reward
+on.Down = UI.down
 on.Unlocked = UI.unlocked
-function on.OpenStory()
-	UI.show("story")
-end
-function on.Map(id, kind)
-	UI.fade()
-	session = kind
-	Cinema.stop()
-	Cinema.target = nil
-	Animator.timeScale, Fx.timeScale = 1, 1
-	Cinema.lighting(id)
-	UI.letterbox(false)
-	UI.mode(kind)
-	-- wait for the new character to know where the arena is
-	task.spawn(function()
-		local old = char
-		for _ = 1, 100 do
-			task.wait(0.1)
-			if char and char ~= old and root then
-				break
-			end
-		end
-		if root then
-			arenaCenter = Vector3.new(math.round(root.Position.X / 1400) * 1400, 200, 0)
-		end
-	end)
-end
 function on.Move(model, id, key, dir)
 	if not model or not model.Parent then
 		return
@@ -551,151 +521,29 @@ function on.KO(vic, att)
 		return
 	end
 	Animator.play(vic, "ko")
-	local big = vic:GetAttribute("Rank") == "boss" or session == "pvp"
-	if big then
-		Cinema.slow(0.22, 0.85)
+	local r = vic:FindFirstChild("HumanoidRootPart")
+	if r and att then
+		local d = F.get(att:GetAttribute("Fighter"))
+		local x = { cf = CFrame.new(r.Position - Vector3.new(0, 3, 0)), c = d.color, c2 = d.color2, s = 1 }
+		Fx.K.rays(x, { r = 13, dur = 0.7 })
+		Fx.K.ring(x, { size = 34 })
+	end
+	if vic == char or att == char then
+		Cinema.slow(0.22, 0.6)
 		if Fx.impact then
-			Fx.impact(false)
+			Fx.impact(vic == char)
 		end
-		Fx.shake(1.6)
+		Fx.shake(1.5)
 		Cinema.fovKick = -16
-		UI.banner(if vic:GetAttribute("Rank") == "boss" then "BOSS DEFEATED" else "K.O.", Color3.fromRGB(255, 70, 60), 1.5)
-		UI.stopTimer()
-		local r = vic:FindFirstChild("HumanoidRootPart")
-		if r and vic:GetAttribute("Rank") == "boss" then
-			local d = F.get(vic:GetAttribute("Fighter"))
-			Fx.K.nova({ cf = CFrame.new(r.Position - Vector3.new(0, 3, 0)), c = d.color, c2 = d.color2, s = 1 }, { r = 26 })
-			UI.setBoss(nil)
-		end
-	elseif vic == char then
-		UI.banner("DOWN", Color3.fromRGB(255, 70, 60), 1.4, "Your allies fight on")
-	end
-end
-function on.Phase(model, id)
-	local d = F.get(id)
-	Animator.play(model, "roar")
-	UI.banner("PHASE 2", d.color, 1.1)
-	Fx.shake(1.6)
-	local r = model:FindFirstChild("HumanoidRootPart")
-	if r then
-		local s = model:GetAttribute("Scale") or 1
-		local x = { cf = CFrame.lookAlong(r.Position - Vector3.new(0, 3 * s, 0), r.CFrame.LookVector), c = d.color, c2 = d.color2, s = s, model = model }
-		task.delay(0.45, function()
-			Fx.K.nova(x, { r = 24 })
-			Fx.K.ring(x, { size = 70 })
-			Fx.K.crack(x, { r = 20 })
-			Fx.K.flash(x, {})
-		end)
-	end
-end
-function on.Versus(a, na, b, nb)
-	UI.versus(a, na, b, nb)
-	UI.sound("electronicpingshort.wav", 0.5, 0.5)
-end
-function on.Round(n, s1, s2, ma, mb, time)
-	task.wait(0.15)
-	if not ma or not mb then
-		return
-	end
-	UI.setVersus(ma, mb, s1, s2, time)
-	Cinema.target = if ma == char then mb else ma
-	Cinema.sweep((ma:GetPivot().Position + mb:GetPivot().Position) / 2 - Vector3.new(0, 3, 0), 1.9)
-	UI.letterbox(true)
-	task.delay(1.9, UI.letterbox, false)
-	-- both fighters show off before the bell
-	for i, m in { ma, mb } do
-		task.delay(i * 0.25, function()
-			local d = F.get(m:GetAttribute("Fighter") or "Kairo")
-			Animator.play(m, d.flourish, 1.15)
-		end)
-	end
-	task.wait(0.4)
-	UI.banner(if s1 == Config.RoundsToWin - 1 and s2 == s1 then "FINAL ROUND" else "ROUND " .. n, Color3.fromRGB(255, 200, 80), 1.2)
-end
-function on.Fight()
-	UI.banner("FIGHT!", Color3.fromRGB(255, 80, 60), 0.6)
-	UI.startTimer(Config.RoundTime)
-	Fx.shake(0.6)
-	UI.sound("swordlunge.wav", 0.7, 0.6)
-end
-function on.RoundEnd(win)
-	if win and win.Parent then
-		Cinema.victory(win, 2.4)
-		UI.letterbox(true)
-		task.delay(2.4, UI.letterbox, false)
-	end
-end
-function on.Chapter(title, name, lines)
-	task.wait(0.5)
-	UI.letterbox(true)
-	Cinema.sweep(arenaCenter, 1.1 + #lines * 2.4)
-	UI.banner(name, Color3.fromRGB(190, 110, 255), 1.7, title)
-	task.wait(1.5)
-	for _, l in lines do
-		UI.caption(l, 2.2)
-		task.wait(2.3)
-	end
-	UI.letterbox(false)
-end
-function on.Wave(n, total)
-	UI.banner("WAVE " .. n .. " / " .. total, Color3.fromRGB(190, 110, 255), 0.9)
-end
-function on.SpawnFx(model)
-	local r = model and model:FindFirstChild("HumanoidRootPart")
-	if r then
-		local d = F.get(model:GetAttribute("Fighter"))
-		Fx.K.pillar({ cf = CFrame.new(r.Position - Vector3.new(0, 3, 0)), c = d.color, c2 = d.color2, s = 1 }, { size = 6 })
-		Animator.play(model, "slam", 0.9)
-	end
-end
-function on.Dissolve(model)
-	for _, p in model:GetDescendants() do
-		if p:IsA("BasePart") and p.Transparency < 1 then
-			if math.random() < 0.3 then
-				Fx.K.spark(p.Position, p.Color, 1, 12)
-			end
-			p.Transparency = 1
+		if att == char then
+			UI.banner("K.O.", Color3.fromRGB(255, 70, 60), 0.8)
 		end
 	end
-	local r = model:FindFirstChild("HumanoidRootPart")
-	if r then
-		Fx.particles(r.Position, { n = 30, c0 = Color3.fromRGB(190, 110, 255), size = 1, speed = 14, life = 1.1, acc = Vector3.new(0, 12, 0) })
-	end
-end
-function on.BossIntro(model, id, line)
-	if not model then
-		return
-	end
-	local d = F.get(id)
-	UI.letterbox(true)
-	Cinema.boss(model, 5.2)
-	task.delay(1.1, UI.caption, line, 3, d.name, d.color)
-	task.wait(3.2)
-	if not model.Parent then
-		return
-	end
-	Animator.play(model, "roar")
-	UI.bossTitle(id)
-	task.wait(0.5)
-	local r = model:FindFirstChild("HumanoidRootPart")
-	if r then
-		local s = model:GetAttribute("Scale") or 1
-		local x = { cf = CFrame.lookAlong(r.Position - Vector3.new(0, 3 * s, 0), r.CFrame.LookVector), c = d.color, c2 = d.color2, s = s, model = model }
-		Fx.K.flash(x, {})
-		Fx.K.nova(x, { r = 18 })
-		Fx.K.ring(x, { size = 80 })
-		Fx.K.crack(x, { r = 18 })
-		Fx.K.aura(x, { size = 6 * s, dur = 1.4 })
-		Fx.shake(2)
-	end
-end
-function on.BossFight(model)
-	UI.letterbox(false)
-	if model then
-		UI.setBoss(model, model:GetAttribute("Fighter"))
-		Cinema.target = model
-	end
-	UI.banner("FIGHT!", Color3.fromRGB(255, 80, 60), 0.6)
+	task.delay(2.2, function()
+		if vic.Parent then
+			dissolve(vic)
+		end
+	end)
 end
 
 Ev.OnClientEvent:Connect(function(kind, ...)
@@ -704,4 +552,4 @@ Ev.OnClientEvent:Connect(function(kind, ...)
 		f(...)
 	end
 end)
-Cinema.lighting("Garden")
+Cinema.lighting()

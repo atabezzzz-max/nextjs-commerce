@@ -26,12 +26,13 @@ Config.Auras = {
 Config.VipAura = "Royal"
 
 Config.StartCoins = 300
-Config.Rewards = { winCoins = 150, lossCoins = 50, winXp = 90, lossXp = 35, botFactor = 0.6, winTrophies = 20, lossTrophies = 12 }
+-- per knockout; bots pay less
+Config.Rewards = { koCoins = 45, koXp = 40, botFactor = 0.5, streakBonus = 10 }
 Config.Daily = { 200, 300, 400, 500, 650, 800, 1500 }
-Config.RoundsToWin = 2
-Config.RoundTime = 90
-Config.QueueBotDelay = 12
-Config.PartyDelay = 6
+Config.RespawnTime = 3.5
+Config.SpawnShield = 3
+Config.MinFighters = 4 -- bots fill the arena up to this many, so it never feels empty
+Config.SwitchLock = 6 -- seconds after a hit before you can change fighter
 
 Config.Block = { reduce = 0.2, guard = 220, parryWindow = 0.2, parryStun = 1.1, breakStun = 1.3, regen = 40 }
 Config.Dash = { cd = 1.4, speed = 88, dur = 0.2, iframes = 0.24 }

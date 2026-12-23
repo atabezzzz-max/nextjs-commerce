@@ -1,6 +1,6 @@
 # RIFTBORN – Anime-Kampfspiel für Roblox
 
-Story mit Bossen, PvP 1 gegen 1, 8 Kämpfer. Alle Figuren, Maps und Namen sind eigene Erfindungen. Das Spiel braucht keine hochgeladenen Assets, alles entsteht per Code.
+Eine offene PvP-Lobby auf einer einfachen Platte, 8 Kämpfer, jeder gegen jeden. Alle Figuren, Effekte und Namen sind eigene Erfindungen. Das Spiel braucht keine hochgeladenen Assets, alles entsteht per Code.
 
 ## Starten
 1. `Riftborn.rbxl` in Roblox Studio öffnen und **Play** drücken (vorher ist die Welt leer).
@@ -35,9 +35,12 @@ Auf dem Handy gibt es Knöpfe.
 | Raze | Großschwert, Blut | Crimson Guillotine | 18.000 Münzen oder Pass |
 | Astra | Gravitation, Kosmos | Supernova Requiem | 22.000 Münzen oder Pass |
 
+## Bots
+Bei weniger als 4 Spielern füllen Bots die Lobby auf. Abschalten: `Config.MinFighters = 0`.
+
 ## Code
-- `shared/Fighters` – Werte, Moves, Bosse, Story · `shared/Anims` – Animationen · `shared/Rig` – Körper, Outfits, Waffen · `shared/Config` – Shop und Balancing
-- `server/Combat` – Treffer, Block, Parade · `server/AI` – Gegner, Bosse, Bots · `server/Arenas` – Maps · `server/Main` – Ablauf, Belohnungen, Käufe
-- `client/Fx` – Effekte · `client/Cinema` – Kamera, Licht, Zeitlupe · `client/UI` – Menüs · `client/Animator` – spielt Animationen ab
+- `shared/Fighters` – Werte, Moves, Effekt-Abläufe · `shared/VfxShapes` – geformte Effekt-Modelle · `shared/Anims` – Animationen · `shared/Rig` – Körper, Outfits, Waffen · `shared/Config` – Shop und Balancing
+- `server/Combat` – Treffer, Block, Parade · `server/AI` – Bots · `server/Arenas` – Platte · `server/Main` – Ablauf, Belohnungen, Käufe
+- `client/Vfx` – Battlegrounds-Effekte · `client/Fx` – Grundeffekte (Ersatz ohne Mesh-API) · `client/Cinema` – Kamera, Licht, Zeitlupe · `client/UI` – Menüs · `client/Animator` – spielt Animationen ab
 
 Bauen: `rojo build -o Riftborn.rbxl`

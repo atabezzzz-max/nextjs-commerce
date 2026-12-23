@@ -27,7 +27,7 @@ F.List = {
 		look = { suit = C3(30, 30, 34), armor = C3(52, 50, 52), trim = C3(82, 78, 78), glow = C3(255, 118, 30), head = "operator", bulk = 1.06, gear = { "pads", "gauntlets", "collar", "pack" }, cloth = C3(40, 36, 36) },
 		combo = {
 			m1("jabL", 0.14, 40, 0.28, { "punch", { side = -1 } }), m1("crossR", 0.15, 44, 0.3, { "punch", { side = 1 } }),
-			m1("hookL", 0.16, 48, 0.32, { "punch", { side = -1, big = true } }), m1("uppercut", 0.22, 70, 0.62, { "pillar", { size = 5, off = 4 } }, { kb = 34, up = 42, stun = 0.9 }),
+			m1("elbowR", 0.16, 48, 0.34, { "punch", { side = 1, big = true } }), m1("uppercut", 0.22, 70, 0.62, { "pillar", { size = 5, off = 4 } }, { kb = 34, up = 42, stun = 0.9 }),
 		},
 		skills = {
 			{ name = "Flame Barrage", anim = "barrage", lock = 1.05, cd = 8, lunge = { t = 0.02, speed = 16, dur = 0.8 },
@@ -42,7 +42,7 @@ F.List = {
 		},
 		ult = { name = "SOLAR EXTINCTION", anim = "charge", anim2 = { t = 1.15, "crossR", 0.6 }, lock = 2.6, lunge = { t = 1.15, speed = 120, dur = 0.2 },
 			hits = { { t = 1.35, off = 6, r = 9, dmg = 90, kb = 0, up = 0, stun = 1.4, brk = true }, { t = 1.9, off = 9, r = 18, dmg = 240, kb = 85, up = 55, stun = 1.5, brk = true } },
-			fx = { { 0, "aura", { dur = 2.4, size = 7 } }, { 0.2, "vortex", { r = 12, off = 0, dur = 0.9 } }, { 1.15, "after", { n = 6, dur = 0.25 } }, { 1.35, "flash", {} }, { 1.35, "ring", { size = 22, off = 6, vertical = true } }, { 1.4, "sun", { r = 10, off = 11, y = 9, dur = 0.5 } }, { 1.9, "nova", { r = 22, off = 9 } }, { 1.9, "crack", { r = 20, off = 9 } }, { 1.9, "shake", { p = 2 } } } },
+			fx = { { 0, "dim", { dur = 2.6 } }, { 0, "aura", { dur = 1.1, size = 7 } }, { 0.05, "runes", { r = 15, dur = 1.9 } }, { 0.3, "fan", { size = 16, dur = 1.15 } }, { 0.45, "sun", { r = 4.6, off = -2.5, y = 13, dur = 0.85 } }, { 1.12, "speed", {} }, { 1.15, "after", { n = 6, dur = 0.25 } }, { 1.35, "flash", {} }, { 1.35, "ring", { size = 24, off = 6, vertical = true } }, { 1.42, "sun", { r = 7, off = 11, y = 8, dur = 0.5 } }, { 1.9, "flash", {} }, { 1.9, "nova", { r = 24, off = 9 } }, { 1.95, "pillar", { size = 14, off = 9, dur = 0.8 } }, { 1.9, "crack", { r = 20, off = 9 } }, { 1.9, "shake", { p = 2.2 } } } },
 	},
 
 	Yuna = {
@@ -67,7 +67,7 @@ F.List = {
 		},
 		ult = { name = "THOUSAND WINTERS", anim = "sheathe", anim2 = { t = 1.0, "sheathe", 1.2 }, lock = 2.9, lunge = { t = 1.4, speed = 210, dur = 0.16 },
 			hits = { { t = 1.45, off = -8, r = 14, dmg = 60, kb = 0, stun = 1.6, brk = true }, { t = 2.35, off = -14, r = 20, dmg = 270, kb = 50, up = 50, stun = 1.5, brk = true } },
-			fx = { { 0, "aura", { dur = 1.4, size = 6 } }, { 0.1, "gather", { r = 14, dur = 1.1 } }, { 1.38, "flash", { dark = true } }, { 1.4, "line", { len = 44 } }, { 1.5, "cuts", { n = 34, r = 13, off = -14, dur = 0.8 } }, { 2.35, "flash", {} }, { 2.35, "spikering", { r = 14, n = 20, size = 12, off = -14 } }, { 2.35, "nova", { r = 22, off = -14 } }, { 2.35, "shake", { p = 1.8 } } } },
+			fx = { { 0, "dim", { dur = 2.9 } }, { 0, "aura", { dur = 1.2, size = 6 } }, { 0.05, "runes", { r = 13, dur = 1.5 } }, { 0.1, "gather", { r = 14, dur = 1.1 } }, { 1.38, "flash", { dark = true } }, { 1.4, "line", { len = 44 } }, { 1.42, "speed", {} }, { 1.5, "cuts", { n = 34, r = 13, off = -14, dur = 0.8 } }, { 2.35, "flash", {} }, { 2.35, "spikering", { r = 14, n = 20, size = 12, off = -14 } }, { 2.35, "nova", { r = 22, off = -14 } }, { 2.35, "shake", { p = 2 } } } },
 	},
 
 	Volt = {
@@ -76,7 +76,7 @@ F.List = {
 		hp = 880, speed = 25, color = C3(255, 232, 60), color2 = C3(120, 190, 255), difficulty = 2,
 		look = { suit = C3(24, 24, 30), armor = C3(36, 36, 44), trim = C3(96, 92, 70), glow = C3(255, 226, 40), head = "racer", slim = true, bulk = 0.95, gear = { "pads", "legplates", "shortcape" }, cloth = C3(28, 28, 34) },
 		combo = {
-			m1("kickFront", 0.14, 38, 0.28, { "punch", { side = 1, y = 0.5 } }, { r = 5, off = 5 }), m1("kickRound", 0.17, 42, 0.32, { "slash", { roll = 6, size = 6, dir = 1 } }, { r = 5.5 }),
+			m1("kneeR", 0.14, 38, 0.3, { "punch", { side = 1, y = -0.6 } }, { r = 5, off = 4 }), m1("kickRound", 0.17, 42, 0.32, { "slash", { roll = 6, size = 6, dir = 1 } }, { r = 5.5 }),
 			m1("kickSpin", 0.2, 46, 0.38, { "slash", { roll = -10, size = 7, dir = -1, full = true } }, { r = 6 }), m1("flipKick", 0.23, 66, 0.72, { "slash", { roll = 90, size = 8, dir = 1 } }, { kb = 20, up = 56, stun = 1 }),
 		},
 		skills = {
@@ -92,7 +92,7 @@ F.List = {
 		},
 		ult = { name = "HEAVEN'S VOLTAGE", anim = "charge", anim2 = { t = 1.1, "kickBarrage", 1.0 }, lock = 2.7, blink = { t = 1.1, dist = 14 },
 			hits = { { t = 1.2, off = 4, r = 12, dmg = 45, kb = 0, stun = 0.9, brk = true }, { t = 1.45, off = 4, r = 12, dmg = 45, kb = 0, stun = 0.9, brk = true }, { t = 1.7, off = 4, r = 12, dmg = 45, kb = 0, stun = 0.9, brk = true }, { t = 2.1, off = 5, r = 18, dmg = 190, kb = 70, up = 60, stun = 1.5, brk = true } },
-			fx = { { 0, "aura", { dur = 2.4, size = 7 } }, { 0.3, "bolts", { n = 8, r = 9, off = 0 } }, { 1.1, "flash", {} }, { 1.1, "after", { n = 10, dur = 0.9 } }, { 1.15, "rain", { n = 16, r = 14, off = 4, dur = 0.9, kind = "bolt" } }, { 2.1, "bolts", { n = 14, r = 14, off = 5 } }, { 2.1, "nova", { r = 20, off = 5 } }, { 2.1, "shake", { p = 2 } } } },
+			fx = { { 0, "dim", { dur = 2.7 } }, { 0, "aura", { dur = 2.2, size = 7 } }, { 0.1, "runes", { r = 12, dur = 2 } }, { 0.3, "bolts", { n = 7, r = 10, off = 0 } }, { 0.7, "rays", { r = 14, dur = 0.6 } }, { 1.1, "flash", {} }, { 1.1, "speed", {} }, { 1.1, "after", { n = 7, dur = 0.9 } }, { 1.15, "rain", { n = 14, r = 14, off = 4, dur = 0.9, kind = "bolt" } }, { 1.12, "cuts", { n = 14, r = 3.4, off = 6, dur = 0.8, kind = "punch" } }, { 2.1, "flash", {} }, { 2.1, "bolts", { n = 9, r = 12, off = 5 } }, { 2.1, "nova", { r = 22, off = 5 } }, { 2.1, "crack", { r = 16, off = 5 } }, { 2.1, "shake", { p = 2.2 } } } },
 	},
 
 	Brom = {
@@ -101,7 +101,7 @@ F.List = {
 		hp = 1300, speed = 17, color = C3(120, 220, 90), color2 = C3(210, 170, 110), difficulty = 1, scale = 1.18,
 		look = { suit = C3(34, 38, 32), armor = C3(58, 66, 54), trim = C3(92, 98, 84), glow = C3(140, 255, 80), head = "juggernaut", bulk = 1.3, gear = { "bigpads", "hugecollar", "gauntlets", "legplates", "pack" } },
 		combo = {
-			m1("hookL", 0.17, 52, 0.38, { "punch", { side = -1, big = true } }), m1("crossR", 0.17, 54, 0.4, { "punch", { side = 1, big = true } }),
+			m1("crossR", 0.17, 52, 0.38, { "punch", { side = 1, big = true } }), m1("backfist", 0.22, 54, 0.46, { "punch", { side = -1, big = true } }),
 			m1("stomp", 0.28, 58, 0.55, { "crack", { r = 7, off = 3 } }, { r = 7, up = 10 }), m1("slam", 0.31, 90, 0.8, { "crack", { r = 9, off = 4 } }, { kb = 50, up = 30, r = 8, stun = 1 }),
 		},
 		skills = {
@@ -117,7 +117,7 @@ F.List = {
 		},
 		ult = { name = "WORLDBREAKER", anim = "roar", anim2 = { t = 1.1, "slam", 0.9 }, lock = 2.7,
 			hits = { { t = 1.45, off = 0, r = 26, dmg = 160, kb = 0, up = 66, stun = 1.6, brk = true }, { t = 2.05, off = 0, r = 26, dmg = 190, kb = 55, up = 30, stun = 1.4, brk = true } },
-			fx = { { 0, "aura", { dur = 2.4, size = 9 } }, { 0.5, "ring", { size = 40, off = 0 } }, { 1.42, "flash", {} }, { 1.42, "crack", { r = 26, off = 0 } }, { 1.45, "spikering", { r = 12, n = 14, size = 11 } }, { 1.6, "spikering", { r = 21, n = 22, size = 14 } }, { 2.05, "rain", { n = 14, r = 22, off = 0, dur = 0.3, kind = "rock" } }, { 2.05, "nova", { r = 26, off = 0 } }, { 1.42, "shake", { p = 2.2 } } } },
+			fx = { { 0, "dim", { dur = 2.8 } }, { 0, "aura", { dur = 1.6, size = 9 } }, { 0.1, "runes", { r = 18, dur = 1.8 } }, { 0.5, "ring", { size = 40, off = 0 } }, { 0.6, "rays", { r = 18, dur = 0.8 } }, { 1.42, "flash", {} }, { 1.42, "crack", { r = 26, off = 0 } }, { 1.45, "spikering", { r = 12, n = 12, size = 11 } }, { 1.6, "spikering", { r = 21, n = 18, size = 14 } }, { 2.05, "flash", {} }, { 2.05, "pillars", { n = 6, r = 17, size = 6 } }, { 2.05, "nova", { r = 28, off = 0 } }, { 1.42, "shake", { p = 2.4 } } } },
 	},
 
 	Nyx = {
@@ -142,7 +142,7 @@ F.List = {
 		},
 		ult = { name = "ECLIPSE EXECUTION", anim = "charge", anim2 = { t = 1.1, "twinSlash", 0.5 }, lock = 2.8, behind = { t = 1.1, range = 60 },
 			hits = { { t = 1.2, off = 3, r = 12, dmg = 60, kb = 0, stun = 1.7, brk = true }, { t = 2.2, off = 3, r = 16, dmg = 280, kb = 60, up = 45, stun = 1.5, brk = true } },
-			fx = { { 0, "aura", { dur = 1.2, size = 6 } }, { 0.1, "dome", { r = 26, off = 0, dur = 2.3 } }, { 1.08, "flash", { dark = true } }, { 1.1, "smoke", { size = 9 } }, { 1.2, "after", { n = 9, dur = 0.8 } }, { 1.25, "cuts", { n = 40, r = 10, off = 3, dur = 0.8 } }, { 2.2, "flash", {} }, { 2.2, "cross", { size = 20 } }, { 2.2, "nova", { r = 18, off = 3 } }, { 2.2, "shake", { p = 1.8 } } } },
+			fx = { { 0, "dim", { dur = 2.9 } }, { 0, "aura", { dur = 1.1, size = 6 } }, { 0.1, "gather", { r = 12, dur = 0.9 } }, { 1.08, "flash", { dark = true } }, { 1.1, "smoke", { size = 9 } }, { 1.12, "runes", { r = 14, dur = 1.2 } }, { 1.2, "after", { n = 7, dur = 0.8 } }, { 1.25, "cuts", { n = 34, r = 10, off = 3, dur = 0.85 } }, { 1.5, "rays", { r = 14, off = 3, dur = 0.7 } }, { 2.2, "flash", {} }, { 2.2, "cross", { size = 20 } }, { 2.2, "nova", { r = 20, off = 3 } }, { 2.2, "bolts", { n = 5, r = 14, off = 3 } }, { 2.2, "shake", { p = 2 } } } },
 	},
 
 	Seren = {
@@ -167,7 +167,7 @@ F.List = {
 		},
 		ult = { name = "SPEAR OF THE FIRST DAWN", anim = "castUp", anim2 = { t = 1.2, "castPush", 0.7 }, lock = 2.8, float = 1.4,
 			hits = { { t = 1.7, off = 16, r = 20, dmg = 260, kb = 40, up = 60, stun = 1.5, brk = true }, { t = 2.15, off = 16, r = 20, dmg = 90, kb = 30, up = 20, stun = 1, brk = true } },
-			fx = { { 0, "aura", { dur = 1.8, size = 8 } }, { 0.2, "gather", { r = 16, dur = 1 } }, { 0.8, "tele", { r = 20, off = 16, dur = 0.9 } }, { 1.35, "meteor", { off = 16, size = 6, dur = 0.35, kind = "spear" } }, { 1.7, "flash", {} }, { 1.7, "pillar", { size = 34, off = 16 } }, { 1.7, "nova", { r = 24, off = 16 } }, { 1.7, "crack", { r = 20, off = 16 } }, { 1.7, "shake", { p = 2.2 } } } },
+			fx = { { 0, "dim", { dur = 2.8 } }, { 0, "aura", { dur = 1.2, size = 8 } }, { 0.05, "runes", { r = 11, dur = 1.8 } }, { 0.2, "runes", { r = 9, dur = 1.5, upright = true, off = -3, y = 8 } }, { 0.6, "runes", { r = 20, off = 16, dur = 1.3 } }, { 0.8, "tele", { r = 20, off = 16, dur = 0.9 } }, { 1.35, "meteor", { off = 16, size = 6, dur = 0.35, kind = "spear" } }, { 1.7, "flash", {} }, { 1.7, "pillar", { size = 14, off = 16, dur = 1 } }, { 1.7, "rays", { r = 26, off = 16, dur = 1 } }, { 1.7, "nova", { r = 24, off = 16 } }, { 1.7, "crack", { r = 20, off = 16 } }, { 1.7, "shake", { p = 2.4 } } } },
 	},
 
 	Raze = {
@@ -192,7 +192,7 @@ F.List = {
 		},
 		ult = { name = "CRIMSON GUILLOTINE", anim = "charge", anim2 = { t = 1.1, "overhead", 1.1 }, lock = 2.7, lunge = { t = 1.1, speed = 90, dur = 0.26 }, drain = 0.4,
 			hits = { { t = 1.45, off = 10, r = 17, dmg = 230, kb = 0, up = 40, stun = 1.5, brk = true }, { t = 1.95, off = 14, r = 20, dmg = 130, kb = 65, up = 45, stun = 1.4, brk = true } },
-			fx = { { 0, "aura", { dur = 2.4, size = 8 } }, { 0.2, "vortex", { r = 13, off = 0, dur = 0.8 } }, { 1.4, "flash", {} }, { 1.42, "slash", { roll = 90, size = 30, dir = -1 } }, { 1.45, "crack", { r = 20, off = 12 } }, { 1.5, "spikes", { n = 14, len = 38, size = 11 } }, { 1.95, "nova", { r = 20, off = 14 } }, { 1.45, "shake", { p = 2.2 } } } },
+			fx = { { 0, "dim", { dur = 2.8 } }, { 0, "aura", { dur = 1.4, size = 8 } }, { 0.2, "rays", { r = 18, dur = 0.9 } }, { 0.35, "pillar", { size = 7, off = 0, dur = 0.8 } }, { 0.3, "bolts", { n = 4, r = 13, off = 0 } }, { 1.12, "speed", {} }, { 1.4, "flash", {} }, { 1.42, "slash", { roll = 90, size = 27, dir = -1 } }, { 1.45, "crack", { r = 20, off = 12 } }, { 1.5, "spikes", { n = 14, len = 38, size = 11 } }, { 1.55, "rays", { r = 20, off = 14, dur = 0.8 } }, { 1.95, "flash", {} }, { 1.95, "nova", { r = 24, off = 14 } }, { 1.95, "pillar", { size = 14, off = 14, dur = 0.9 } }, { 1.45, "shake", { p = 2.4 } } } },
 	},
 
 	Astra = {
@@ -217,106 +217,18 @@ F.List = {
 		},
 		ult = { name = "SUPERNOVA REQUIEM", anim = "castUp", anim2 = { t = 1.5, "doublePalm", 0.8 }, lock = 3.0, float = 1.8, pull = { t = 0.5, off = 14, r = 34, dur = 1.3, speed = 40 },
 			hits = { { t = 1.2, off = 14, r = 14, dmg = 60, kb = 0, stun = 1.2, brk = true }, { t = 2.0, off = 14, r = 26, dmg = 290, kb = 90, up = 60, stun = 1.6, brk = true } },
-			fx = { { 0, "aura", { dur = 2, size = 7 } }, { 0.3, "vortex", { r = 24, off = 14, dur = 1.6, hole = true } }, { 0.4, "sun", { r = 6, off = 14, y = 10, dur = 1.5 } }, { 2.0, "flash", {} }, { 2.0, "nova", { r = 34, off = 14 } }, { 2.05, "ring", { size = 70, off = 14 } }, { 2.0, "crack", { r = 24, off = 14 } }, { 2.0, "shake", { p = 2.6 } } } },
+			fx = { { 0, "dim", { dur = 3 } }, { 0, "aura", { dur = 1, size = 7 } }, { 0.05, "runes", { r = 13, dur = 2 } }, { 0.3, "vortex", { r = 21, off = 15, dur = 1.65, hole = true } }, { 2.0, "flash", {} }, { 2.0, "nova", { r = 34, off = 14 } }, { 2.05, "ring", { size = 80, off = 14 } }, { 2.0, "rays", { r = 34, off = 14, dur = 1 } }, { 2.0, "crack", { r = 24, off = 14 } }, { 2.0, "shake", { p = 2.8 } } } },
 	},
 }
 
-----------------------------------------------------------------------
--- ENEMIES
-----------------------------------------------------------------------
-local function tele(t, off, r)
-	return { 0, "tele", { r = r, off = off, dur = t } }
-end
+-- training dummy
 F.Enemies = {
-	Husk = {
-		gait = "march", flourish = "fKnuckles",
-		name = "Rift Trooper", stance = "brute", hp = 230, speed = 13, power = 0.45, color = C3(170, 90, 255), color2 = C3(70, 30, 120), rank = "minion",
-		look = { suit = C3(28, 26, 34), armor = C3(44, 42, 54), trim = C3(76, 72, 90), glow = C3(180, 90, 255), head = "riot", bulk = 1.1, gear = { "pads", "legplates" } },
-		combo = { m1("hookL", 0.26, 70, 0.7, { "punch", { side = -1 } }), m1("crossR", 0.26, 80, 0.8, { "punch", { side = 1 } }) }, skills = {},
-	},
-	Blade = {
-		gait = "ninja", flourish = "fBlade",
-		name = "Rift Operative", stance = "blade", hp = 280, speed = 17, power = 0.5, color = C3(255, 90, 120), color2 = C3(120, 20, 50), rank = "minion",
-		look = { suit = C3(28, 24, 28), armor = C3(50, 40, 46), trim = C3(88, 70, 78), glow = C3(255, 70, 100), head = "operator", weapon = "katana", gear = { "pads", "coat" }, cloth = C3(44, 26, 32) },
-		combo = { m1("slashR", 0.24, 72, 0.6, { "slash", { roll = 10, size = 6, dir = 1 } }), m1("slashL", 0.24, 72, 0.6, { "slash", { roll = -12, size = 6, dir = -1 } }), m1("slashDown", 0.3, 100, 0.9, { "slash", { roll = 90, size = 7, dir = -1 } }, { kb = 30 }) }, skills = {},
-	},
-	Caster = {
-		gait = "march", flourish = "fOrbit",
-		name = "Rift Phantom", stance = "caster", hp = 200, speed = 13, power = 0.5, color = C3(90, 220, 255), color2 = C3(20, 80, 140), rank = "minion", ranged = true, floaty = true,
-		look = { suit = C3(20, 28, 38), armor = C3(34, 48, 62), trim = C3(70, 96, 118), glow = C3(90, 220, 255), head = "stalker", slim = true, weapon = "orbs", gear = { "shortcape", "coat" }, cloth = C3(22, 34, 48) },
-		combo = { { anim = "castPush", lock = 1.1, hits = {}, proj = { t = 0.35, speed = 48, life = 2, r = 3.5, dmg = 90, kb = 14, stun = 0.5, kind = "star", size = 3 }, fx = { { 0.1, "gather", { r = 4, dur = 0.25 } } } } }, skills = {},
-	},
-
-	-- BOSSES --------------------------------------------------------------
-	Gridlock = {
-		gait = "stomp", flourish = "fKnuckles",
-		name = "GRIDLOCK", title = "Warden of Neon District", rank = "boss", stance = "boxer", hp = 5200, speed = 16, power = 0.8, scale = 1.9, poise = 900,
-		color = C3(0, 235, 255), color2 = C3(255, 40, 160),
-		look = { suit = C3(28, 32, 42), armor = C3(60, 68, 86), trim = C3(112, 124, 150), glow = C3(0, 235, 255), head = "juggernaut", bulk = 1.34, armorMaterial = Enum.Material.Metal, gear = { "bigpads", "hugecollar", "gauntlets", "legplates", "core", "pack" } },
-		combo = { m1("hookL", 0.4, 90, 0.8, { "punch", { side = -1, big = true } }, { off = 7, r = 8, kb = 20 }), m1("crossR", 0.4, 110, 0.9, { "punch", { side = 1, big = true } }, { off = 8, r = 8, kb = 50, up = 16 }) },
-		skills = {
-			{ name = "Piston Slam", anim = "slam", animSpeed = 0.42, lock = 1.5, cd = 7, range = 16, hits = { { t = 0.75, off = 0, r = 18, dmg = 150, kb = 45, up = 40, stun = 0.9, brk = true } }, fx = { tele(0.75, 0, 18), { 0.75, "crack", { r = 18, off = 0 } }, { 0.75, "ring", { size = 40, off = 0 } }, { 0.75, "shake", { p = 1.4 } } } },
-			{ name = "Overclock Rush", anim = "dashStrike", animSpeed = 0.6, lock = 1.4, cd = 9, range = 50, lunge = { t = 0.7, speed = 120, dur = 0.35 }, hits = { { t = 0.8, off = 4, r = 9, dmg = 120, kb = 60, up = 20, stun = 0.8 }, { t = 0.98, off = 4, r = 10, dmg = 120, kb = 60, up = 20, stun = 0.8 } }, fx = { { 0, "teleline", { len = 46, w = 12, dur = 0.7 } }, { 0.7, "after", { n = 6, dur = 0.35 } }, { 1.0, "burst", { size = 14, off = 6 } } } },
-			{ name = "Neon Volley", anim = "castUp", animSpeed = 0.6, lock = 1.5, cd = 10, range = 70, proj = { t = 0.6, speed = 62, life = 1.6, r = 4, dmg = 80, kb = 16, stun = 0.5, kind = "orb", size = 3.6, n = 9, spread = 16 }, fx = { { 0, "gather", { r = 9, dur = 0.55 } } } },
-		},
-		ult = { name = "TOTAL SHUTDOWN", anim = "roar", anim2 = { t = 1.4, "slam", 1 }, lock = 2.9, hits = { { t = 1.75, off = 0, r = 30, dmg = 260, kb = 60, up = 50, stun = 1.2, brk = true } }, fx = { { 0, "aura", { dur = 1.7, size = 12 } }, tele(1.75, 0, 30), { 1.75, "flash", {} }, { 1.75, "bolts", { n = 14, r = 26, off = 0 } }, { 1.75, "nova", { r = 32, off = 0 } }, { 1.75, "shake", { p = 2.4 } } } },
-	},
-	Magmaroth = {
-		gait = "stomp", flourish = "fKnuckles",
-		name = "MAGMAROTH", title = "Heart of the Crater", rank = "boss", stance = "brute", hp = 7200, speed = 13, power = 0.9, scale = 2.3, poise = 1200,
-		color = C3(255, 95, 20), color2 = C3(255, 210, 80),
-		look = { suit = C3(40, 26, 22), armor = C3(58, 42, 38), trim = C3(104, 72, 58), glow = C3(255, 104, 20), head = "skull", bone = C3(92, 66, 56), bulk = 1.42, armorMaterial = Enum.Material.Basalt, gear = { "bigpads", "spikes", "horns", "hugecollar", "gauntlets", "legplates", "core" } },
-		combo = { m1("hookL", 0.45, 100, 0.95, { "punch", { side = -1, big = true } }, { off = 8, r = 9, kb = 30 }), m1("stomp", 0.45, 110, 1.0, { "crack", { r = 13, off = 5 } }, { off = 5, r = 12, kb = 26, up = 26 }) },
-		skills = {
-			{ name = "Eruption", anim = "slam", animSpeed = 0.36, lock = 1.7, cd = 8, range = 40, hits = { { t = 0.85, off = 10, r = 11, dmg = 120, kb = 10, up = 34, stun = 0.8 }, { t = 1.05, off = 24, r = 12, dmg = 120, kb = 10, up = 34, stun = 0.8 }, { t = 1.25, off = 38, r = 13, dmg = 120, kb = 20, up = 40, stun = 0.8 } }, fx = { { 0, "teleline", { len = 48, w = 20, dur = 0.85 } }, { 0.83, "spikes", { n = 14, len = 46, size = 10 } }, { 0.85, "shake", { p = 1.5 } } } },
-			{ name = "Meteor Shower", anim = "castUp", animSpeed = 0.5, lock = 1.6, cd = 13, range = 80, targeted = { n = 5, every = 0.35, delay = 0.95, r = 9, dmg = 120, kb = 25, up = 30, stun = 0.8 }, fx = { { 0, "gather", { r = 12, dur = 0.7 } } } },
-			{ name = "Molten Hurl", anim = "castPush", animSpeed = 0.45, lock = 1.3, cd = 7, range = 80, proj = { t = 0.5, speed = 66, life = 1.8, r = 7, dmg = 150, kb = 45, up = 24, stun = 0.9, kind = "rock", size = 8 }, fx = { { 0, "gather", { r = 10, dur = 0.45 } } } },
-		},
-		ult = { name = "CORE MELTDOWN", anim = "roar", anim2 = { t = 1.5, "slam", 1 }, lock = 3.1, hits = { { t = 1.85, off = 0, r = 34, dmg = 280, kb = 60, up = 60, stun = 1.2, brk = true } }, fx = { { 0, "aura", { dur = 1.9, size = 15 } }, tele(1.85, 0, 34), { 1.85, "flash", {} }, { 1.85, "pillars", { n = 16, r = 26, size = 8 } }, { 1.85, "nova", { r = 36, off = 0 } }, { 1.85, "crack", { r = 32, off = 0 } }, { 1.85, "shake", { p = 2.8 } } } },
-	},
-	Isolde = {
-		gait = "march", flourish = "fBlade",
-		name = "QUEEN ISOLDE", title = "Sovereign of the Frozen Shrine", rank = "boss", stance = "spear", hp = 8200, speed = 20, power = 0.95, scale = 1.6, poise = 1000,
-		color = C3(130, 225, 255), color2 = C3(255, 255, 255),
-		look = { suit = C3(32, 40, 58), armor = C3(148, 172, 204), trim = C3(214, 228, 244), glow = C3(130, 225, 255), head = "ghost", skin = C3(196, 208, 224), hair = C3(232, 240, 250), slim = true, weapon = "spear", gear = { "bigpads", "crown", "cape", "coat", "legplates", "ponytail", "wings" }, cloth = C3(60, 84, 124) },
-		combo = { m1("thrust", 0.32, 95, 0.6, { "stab", { len = 14 } }, { off = 8, r = 7, kb = 16, lunge = 60 }), m1("slashL", 0.3, 95, 0.6, { "slash", { roll = -8, size = 11, dir = -1 } }, { off = 5, r = 9, kb = 14, lunge = 50 }), m1("spinSlash", 0.4, 120, 0.9, { "slash", { roll = 0, size = 14, dir = 1, full = true } }, { off = 0, r = 12, kb = 50, up = 20 }) },
-		skills = {
-			{ name = "Glacial Line", anim = "slashDown", animSpeed = 0.42, lock = 1.3, cd = 7, range = 45, hits = { { t = 0.62, off = 9, r = 8, dmg = 110, kb = 6, up = 26, stun = 1 }, { t = 0.76, off = 22, r = 9, dmg = 110, kb = 6, up = 26, stun = 1 }, { t = 0.9, off = 36, r = 10, dmg = 110, kb = 6, up = 26, stun = 1 } }, fx = { { 0, "teleline", { len = 44, w = 15, dur = 0.6 } }, { 0.6, "spikes", { n = 14, len = 42, size = 10 } } } },
-			{ name = "Mirror Step", anim = "twinSlash", animSpeed = 0.5, lock = 1.0, cd = 9, range = 70, behind = { t = 0.25, range = 80 }, hits = { { t = 0.6, off = 4, r = 11, dmg = 140, kb = 40, up = 20, stun = 0.9 } }, fx = { { 0.2, "smoke", { size = 9 } }, { 0.28, "tele", { r = 11, off = 4, dur = 0.32 } }, { 0.6, "slash", { roll = 0, size = 13, dir = 1, full = true } } } },
-			{ name = "Icicle Court", anim = "castUp", animSpeed = 0.5, lock = 1.5, cd = 12, range = 80, targeted = { n = 6, every = 0.28, delay = 0.85, r = 8, dmg = 105, kb = 10, up = 20, stun = 1, kind = "ice" }, fx = { { 0, "gather", { r = 11, dur = 0.7 } } } },
-		},
-		ult = { name = "ABSOLUTE ZERO", anim = "castUp", anim2 = { t = 1.4, "castUp", 1.2 }, lock = 3, float = 1.8, hits = { { t = 1.8, off = 0, r = 34, dmg = 270, kb = 10, up = 10, stun = 2, brk = true } }, fx = { { 0, "aura", { dur = 1.8, size = 11 } }, tele(1.8, 0, 34), { 1.8, "flash", {} }, { 1.8, "spikering", { r = 16, n = 20, size = 13 } }, { 1.88, "spikering", { r = 28, n = 32, size = 16 } }, { 1.8, "dome", { r = 34, off = 0, dur = 0.9 } }, { 1.8, "shake", { p = 2.2 } } } },
-	},
-	Vael = {
-		gait = "drag", flourish = "fShoulder",
-		name = "VAEL, THE RIFTLORD", title = "He Who Opened the Sky", rank = "boss", stance = "heavy", hp = 11500, speed = 19, power = 1.05, scale = 1.8, poise = 1500,
-		color = C3(190, 70, 255), color2 = C3(255, 60, 120),
-		look = { suit = C3(20, 16, 30), armor = C3(38, 30, 58), trim = C3(92, 70, 132), glow = C3(200, 70, 255), head = "skull", bone = C3(70, 58, 92), bulk = 1.22, weapon = "greatsword", gear = { "bigpads", "spikes", "horns", "cape", "legplates", "wings", "core" }, cloth = C3(40, 14, 60) },
-		combo = { m1("heavyR", 0.34, 105, 0.6, { "slash", { roll = 8, size = 15, dir = 1 } }, { off = 7, r = 11, kb = 16, lunge = 60 }), m1("heavyL", 0.34, 105, 0.6, { "slash", { roll = -8, size = 15, dir = -1 } }, { off = 7, r = 11, kb = 16, lunge = 60 }), m1("overhead", 0.44, 150, 1.0, { "slash", { roll = 90, size = 18, dir = -1 } }, { off = 9, r = 12, kb = 50, up = 36, lunge = 40 }) },
-		skills = {
-			{ name = "Void Crescents", anim = "spinSlash", animSpeed = 0.55, lock = 1.3, cd = 8, range = 80, proj = { t = 0.5, speed = 80, life = 1.3, r = 7, dmg = 115, kb = 24, up = 12, stun = 0.8, kind = "crescent", size = 11, n = 3, spread = 26, pierce = true }, fx = { { 0, "gather", { r = 9, dur = 0.45 } }, { 0.46, "slash", { roll = 0, size = 16, dir = 1, full = true } } } },
-			{ name = "Rift Step", anim = "overhead", animSpeed = 0.6, lock = 1.2, cd = 8, range = 80, behind = { t = 0.2, range = 90 }, hits = { { t = 0.62, off = 6, r = 13, dmg = 170, kb = 45, up = 36, stun = 1, brk = true } }, fx = { { 0.15, "smoke", { size = 10 } }, { 0.24, "tele", { r = 13, off = 6, dur = 0.38 } }, { 0.6, "slash", { roll = 90, size = 18, dir = -1 } }, { 0.62, "crack", { r = 13, off = 6 } }, { 0.62, "shake", { p = 1.3 } } } },
-			{ name = "Collapse", anim = "castUp", animSpeed = 0.5, lock = 1.6, cd = 13, range = 80, pull = { t = 0.5, off = 0, r = 50, dur = 1.0, speed = 34 }, hits = { { t = 1.6, off = 0, r = 20, dmg = 180, kb = 70, up = 40, stun = 1, brk = true } }, fx = { { 0.3, "vortex", { r = 26, off = 0, dur = 1.25, hole = true } }, tele(1.6, 0, 20), { 1.6, "nova", { r = 22, off = 0 } }, { 1.6, "shake", { p = 1.6 } } } },
-			{ name = "Falling Sky", anim = "roar", animSpeed = 0.9, lock = 1.6, cd = 14, range = 90, targeted = { n = 8, every = 0.24, delay = 0.85, r = 8, dmg = 110, kb = 20, up = 26, stun = 0.8 }, fx = { { 0, "aura", { dur = 1.4, size = 11 } } } },
-		},
-		ult = { name = "END OF ALL SKIES", anim = "charge", anim2 = { t = 1.5, "overhead", 1.2 }, lock = 3.2, hits = { { t = 1.95, off = 0, r = 38, dmg = 330, kb = 80, up = 60, stun = 1.3, brk = true } }, fx = { { 0, "aura", { dur = 2, size = 13 } }, { 0.2, "vortex", { r = 30, off = 0, dur = 1.6, hole = true } }, tele(1.95, 0, 38), { 1.95, "flash", {} }, { 1.95, "nova", { r = 42, off = 0 } }, { 2.0, "ring", { size = 90, off = 0 } }, { 1.95, "crack", { r = 36, off = 0 } }, { 1.95, "shake", { p = 3 } } } },
+	Dummy = {
+		name = "Training Dummy", gait = "march", flourish = "fKnuckles", stance = "brute", hp = 2000, speed = 0, power = 0.4, color = C3(150, 160, 180), color2 = C3(230, 235, 245), rank = "dummy",
+		look = { suit = C3(46, 48, 56), armor = C3(70, 74, 86), trim = C3(110, 116, 130), glow = C3(200, 210, 230), head = "riot", bulk = 1.05, gear = { "pads", "legplates" } },
+		combo = { m1("crossR", 0.26, 60, 0.8, { "punch", { side = 1 } }) }, skills = {},
 	},
 }
-
-----------------------------------------------------------------------
--- STORY
-----------------------------------------------------------------------
-F.Story = {
-	{ map = "Neon", title = "CHAPTER 1", name = "Neon District", boss = "Gridlock", coins = 300, xp = 200, waves = { { "Husk", "Husk" }, { "Husk", "Husk", "Blade" } },
-		intro = { "The sky tore open above the city tonight.", "Something mechanical woke up on the rooftops." }, bossLine = "INTRUDER DETECTED. INITIATING DEMOLITION." },
-	{ map = "Crater", title = "CHAPTER 2", name = "Ember Crater", boss = "Magmaroth", coins = 500, xp = 350, waves = { { "Blade", "Blade" }, { "Caster", "Husk", "Husk" }, { "Blade", "Blade", "Caster" } },
-		intro = { "The rift's heat runs under the mountain.", "Its heart is beating. It is angry." }, bossLine = "YOU ARE KINDLING." },
-	{ map = "Frost", title = "CHAPTER 3", name = "Frozen Shrine", boss = "Isolde", coins = 750, xp = 500, waves = { { "Caster", "Caster", "Blade" }, { "Blade", "Blade", "Blade" }, { "Caster", "Caster", "Husk", "Husk" } },
-		intro = { "The queen froze her own kingdom to keep the rift shut.", "She no longer remembers why." }, bossLine = "Kneel, and I will make your winter painless." },
-	{ map = "Citadel", title = "FINAL CHAPTER", name = "Rift Citadel", boss = "Vael", coins = 1200, xp = 900, waves = { { "Blade", "Blade", "Caster" }, { "Husk", "Husk", "Husk", "Caster" }, { "Blade", "Blade", "Caster", "Caster" } },
-		intro = { "Beyond the last gate there is no ground, only stars.", "And the one who opened the sky." }, bossLine = "I opened the sky to see something new. Show me." },
-}
-F.PvPMaps = { "Neon", "Crater", "Frost", "Citadel", "Garden" }
 
 function F.get(id: string)
 	return F.List[id] or F.Enemies[id]

@@ -46,7 +46,7 @@ function Sculpt.build(key: string)
 	local s = Sculpt.shapes[key]
 	assert(s, "no shape " .. key)
 	local pos, tri = {}, {}
-	local rs = rings(s)
+	local rs = if s.gen then {} else rings(s)
 	local seg, n = s.seg or 24, s.n or 2.2
 	local function pt(r, a, inset)
 		local sn, cs = math.sin(a), math.cos(a)
@@ -62,7 +62,9 @@ function Sculpt.build(key: string)
 		table.insert(tri, { a, b, c })
 		table.insert(tri, { a, c, d })
 	end
-	if s.arc then
+	if s.gen then
+		s.gen(pos, tri)
+	elseif s.arc then
 		local a0, a1 = math.rad(s.arc[1]), math.rad(s.arc[2])
 		local th = s.th or 0.06
 		local function sheet(inset, flip)

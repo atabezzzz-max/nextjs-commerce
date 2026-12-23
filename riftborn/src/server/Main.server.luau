@@ -1,4 +1,4 @@
--- RIFTBORN – server flow: lobby, PvP matchmaking, story runs, rewards, purchases
+-- RIFTBORN – one open PvP lobby: spawn, fight, respawn. Rewards, shop and purchases.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local MPS = game:GetService("MarketplaceService")
@@ -23,14 +23,14 @@ Act.Parent = Remotes
 Remotes.Parent = RS
 Combat.Ev = Ev
 
-local profiles = {} -- [player] = { d, canSave, passes, fighter combatant c, busy }
-local queue = {} -- PvP: { player, t }
-local parties = {} -- story: [chapter] = { players, t }
-local slots = {} -- arena slots in use
-local nextSession = 0
+local arena: any = { id = "arena", origin = CFrame.new(), radius = Arenas.Size / 2 - 8, over = false }
+Arenas.build(arena.origin)
+
+local profiles = {} -- [player] = { d, canSave, passes, c, streak, spawning }
+local rng = Random.new()
 
 ----------------------------------------------------------------------
--- profile helpers
+-- profiles
 ----------------------------------------------------------------------
 local function owns(pr, id: string): boolean
 	local def = F.List[id]
@@ -48,13 +48,13 @@ local function sync(player)
 		ownedNow[id] = owns(pr, id)
 	end
 	Ev:FireClient(player, "Data", {
-		coins = d.coins, xp = d.xp, level = d.level, need = Config.xpFor(d.level), trophies = d.trophies, wins = d.wins, losses = d.losses,
-		chapter = d.chapter, fighter = d.fighter, owned = ownedNow, aura = d.aura, passes = pr.passes,
-		dailyReady = os.time() - d.dailyLast >= 20 * 3600, dailyDay = d.dailyDay, saving = pr.canSave,
+		coins = d.coins, xp = d.xp, level = d.level, need = Config.xpFor(d.level), kills = d.kills, streak = pr.streak,
+		fighter = d.fighter, owned = ownedNow, aura = d.aura, passes = pr.passes,
+		dailyReady = os.time() - d.dailyLast >= 20 * 3600, dailyDay = d.dailyDay,
 	})
 	local ls = player:FindFirstChild("leaderstats")
 	if ls then
-		(ls :: any).Trophies.Value = d.trophies;
+		(ls :: any).KOs.Value = d.kills;
 		(ls :: any).Level.Value = d.level
 	end
 end
@@ -65,9 +65,6 @@ end
 
 local function reward(player, coins: number, xp: number)
 	local pr = profiles[player]
-	if not pr then
-		return 0, 0, false
-	end
 	if pr.passes.VIP then
 		coins *= 2
 	end
@@ -78,541 +75,163 @@ local function reward(player, coins: number, xp: number)
 	local d = pr.d
 	d.coins += coins
 	d.xp += xp
-	local up = false
 	while d.xp >= Config.xpFor(d.level) do
 		d.xp -= Config.xpFor(d.level)
 		d.level += 1
 		d.coins += 100
-		up = true
+		toast(player, "LEVEL " .. d.level .. "!  +100 coins", Color3.fromRGB(120, 210, 255))
 	end
-	return coins, xp, up
+	return coins, xp
 end
 
 ----------------------------------------------------------------------
--- sessions
+-- spawning
 ----------------------------------------------------------------------
-local function textBillboard(parent, text, color, y)
-	local g = Instance.new("BillboardGui")
-	g.Size = UDim2.fromScale(18, 4)
-	g.StudsOffsetWorldSpace = Vector3.new(0, y, 0)
-	g.MaxDistance = 220
-	g.Parent = parent
-	local t = Instance.new("TextLabel")
-	t.Size = UDim2.fromScale(1, 1)
-	t.BackgroundTransparency = 1
-	t.Font = Enum.Font.GothamBlack
-	t.TextScaled = true
-	t.Text = text
-	t.TextColor3 = Color3.new(1, 1, 1)
-	t.TextStrokeColor3 = color
-	t.TextStrokeTransparency = 0
-	t.Parent = g
-end
-
-local lobby = { id = "lobby", origin = CFrame.new(0, 200, 0), kind = "lobby", map = "Garden", over = false }
-local _, storyPortal, pvpPortal = Arenas.lobby(lobby.origin, textBillboard)
-
-local function newSession(kind: string, map: string)
-	local slot = 1
-	while slots[slot] do
-		slot += 1
+-- the calmest of a few random spots
+local function spawnPoint(): CFrame
+	local best, score = CFrame.new(), -1
+	for _ = 1, 8 do
+		local a, r = rng:NextNumber(0, math.pi * 2), rng:NextNumber(20, 80)
+		local p = Vector3.new(math.cos(a) * r, 0, math.sin(a) * r)
+		local near = 1e9
+		for _, c in Combat.list do
+			if not c.ko then
+				near = math.min(near, (c.root.Position - p).Magnitude)
+			end
+		end
+		if near > score then
+			best, score = CFrame.lookAt(p, Vector3.zero), near
+		end
 	end
-	slots[slot] = true
-	nextSession += 1
-	local s = { id = kind .. nextSession, slot = slot, kind = kind, map = map, over = false, origin = CFrame.new(slot * 1400, 200, 0), players = {} }
-	s.folder = Arenas.build(map, s.origin)
-	return s
+	return arena.origin * best
 end
 
-local function toLobby(player)
+local function spawnPlayer(player, at: CFrame?)
 	local pr = profiles[player]
 	if not pr or not player.Parent then
 		return
 	end
 	if pr.c then
 		Combat.remove(pr.c)
-		pr.c = nil
 	end
-	pr.busy = false
-	player:SetAttribute("Session", lobby.id)
-	Ev:FireClient(player, "Map", lobby.map, "lobby")
-	local a = math.random() * math.pi * 2
-	local cf = lobby.origin * CFrame.new(math.cos(a) * 7, 0, 24 + math.sin(a) * 7)
-	pr.c = Combat.spawn(pr.d.fighter, cf, lobby, "lobby", player, { aura = pr.d.aura })
+	player:SetAttribute("Session", arena.id)
+	pr.c = Combat.spawn(pr.d.fighter, at or spawnPoint(), arena, "p" .. player.UserId, player, { aura = pr.d.aura })
+	pr.c.shield = Combat.now() + Config.SpawnShield
+	pr.c.model:SetAttribute("Shield", pr.c.shield)
 	sync(player)
 end
 
-local function endSession(s)
-	s.over = true
-	for _, c in table.clone(Combat.list) do
-		if c.session == s then
-			if c.player then
-				local pr = profiles[c.player]
-				if pr and pr.c == c then
-					pr.c = nil
-				end
-			end
-			Combat.remove(c)
-		end
-	end
-	for _, p in s.players do
-		if p.Parent and p:GetAttribute("Session") == s.id then
-			toLobby(p)
-		end
-	end
-	s.folder:Destroy()
-	slots[s.slot] = nil
+-- bots ------------------------------------------------------------------
+local BOT_NAMES = { "Ashborn", "Nightcrow", "Stormcall", "Ironveil", "Moonfang", "Hollow", "Vanta", "Grimm" }
+local bots = {}
+local botId = 0
+local function addBot()
+	botId += 1
+	local id = F.Order[rng:NextInteger(1, #F.Order)]
+	local c = Combat.spawn(id, spawnPoint(), arena, "bot" .. botId, nil, { power = 0.6, hpMult = 0.85 })
+	c.isBot = true
+	c.model:SetAttribute("Display", BOT_NAMES[botId % #BOT_NAMES + 1] .. " [BOT]")
+	c.shield = Combat.now() + 1.5
+	bots[c] = true
+	AI.start(c, rng:NextNumber(0.25, 0.5))
 end
 
-local function enter(player, s)
-	local pr = profiles[player]
-	pr.busy = true
-	if pr.c then
-		Combat.remove(pr.c)
-		pr.c = nil
-	end
-	player:SetAttribute("Session", s.id)
-	table.insert(s.players, player)
-	Ev:FireClient(player, "Map", s.map, s.kind)
+local dummies = {}
+local function addDummy(i: number)
+	local c = Combat.spawn("Dummy", arena.origin * CFrame.new(-12 + i * 12, 0, -60), arena, "dummy", nil)
+	c.isBot, c.slot = true, i
+	Combat.refreshSpeed(c)
+	dummies[c] = true
 end
+addDummy(0)
+addDummy(2)
 
-local function spawnPlayer(player, s, cf, team)
-	local pr = profiles[player]
-	if pr.c then
-		Combat.remove(pr.c)
-	end
-	pr.c = Combat.spawn(pr.d.fighter, cf, s, team, player, { aura = pr.d.aura })
-	return pr.c
-end
-
-local function setFrozen(s, on)
-	for _, c in Combat.list do
-		if c.session == s then
-			c.frozen = on
-			c.model:SetAttribute("Frozen", on)
-			Combat.refreshSpeed(c)
-		end
-	end
-end
-
-local function here(p, s)
-	return p and p.Parent and profiles[p] and p:GetAttribute("Session") == s.id
-end
-
+----------------------------------------------------------------------
+-- knockouts
+----------------------------------------------------------------------
 Combat.onKO = function(vic, att)
-	if vic.session.onKO then
-		vic.session.onKO(vic, att)
+	local killer = att and att.player
+	local pr = killer and profiles[killer]
+	if killer and pr and not dummies[vic] then
+		pr.streak += 1
+		pr.d.kills += 1
+		local f = if vic.isBot then Config.Rewards.botFactor else 1
+		local coins, xp = reward(killer, (Config.Rewards.koCoins + math.min(pr.streak - 1, 10) * Config.Rewards.streakBonus) * f, Config.Rewards.koXp * f)
+		Ev:FireClient(killer, "Reward", coins, xp, pr.streak)
+		sync(killer)
 	end
-end
-
--- lobby training dummy -------------------------------------------------
-local function spawnDummy()
-	local d = Combat.spawn("Husk", lobby.origin * CFrame.new(30, 0, 14) * CFrame.Angles(0, math.rad(90), 0), lobby, "dummy", nil, { hpMult = 6 })
-	d.speed = 0
-	d.model:SetAttribute("Display", "Training Dummy")
-	Combat.refreshSpeed(d)
-	return d
-end
-local dummy = spawnDummy()
-lobby.onKO = function(vic)
-	if vic == dummy then
-		task.delay(2.5, function()
-			Combat.remove(dummy)
-			dummy = spawnDummy()
+	if not dummies[vic] then
+		for _, p in Players:GetPlayers() do
+			Ev:FireClient(p, "Feed", att.model:GetAttribute("Display"), att.id, vic.model:GetAttribute("Display"), vic.id)
+		end
+	end
+	if vic.player then
+		local p = vic.player
+		local vp = profiles[p]
+		if vp then
+			vp.streak = 0
+			Ev:FireClient(p, "Down", att.model:GetAttribute("Display"), Config.RespawnTime)
+			task.delay(Config.RespawnTime, function()
+				if profiles[p] == vp and vp.c == vic then
+					spawnPlayer(p)
+				end
+			end)
+		end
+	else
+		task.delay(3, function()
+			bots[vic] = nil
+			Combat.remove(vic)
+			if dummies[vic] then
+				dummies[vic] = nil
+				addDummy(vic.slot)
+			end
 		end)
 	end
 end
 
 ----------------------------------------------------------------------
--- PvP
-----------------------------------------------------------------------
-local BOT_NAMES = { "Riftwalker", "Ashborn", "Nightcrow", "Stormcall", "Ironveil", "Moonfang" }
-
-local function pvp(p1, p2)
-	local s = newSession("pvp", F.PvPMaps[math.random(1, #F.PvPMaps)])
-	local botId = F.Order[math.random(1, #F.Order)]
-	local botName = BOT_NAMES[math.random(1, #BOT_NAMES)] .. " [BOT]"
-	local botSkill = math.clamp(0.3 + profiles[p1].d.trophies / 700, 0.3, 1)
-	local id1 = profiles[p1].d.fighter
-	local id2 = if p2 then profiles[p2].d.fighter else botId
-	enter(p1, s)
-	if p2 then
-		enter(p2, s)
-	end
-	Combat.send(s, "Versus", id1, p1.DisplayName, id2, if p2 then p2.DisplayName else botName, s.map)
-	task.wait(3.4)
-
-	local score = { 0, 0 }
-	local round = 0
-	local left = nil
-	local function gone()
-		if not here(p1, s) then
-			left = 1
-		elseif p2 and not here(p2, s) then
-			left = 2
-		end
-		return left ~= nil
-	end
-	while score[1] < Config.RoundsToWin and score[2] < Config.RoundsToWin and not gone() do
-		round += 1
-		local a = spawnPlayer(p1, s, s.origin * CFrame.new(0, 0, 17), "A")
-		local b
-		local cfB = s.origin * CFrame.new(0, 0, -17) * CFrame.Angles(0, math.pi, 0)
-		if p2 then
-			b = spawnPlayer(p2, s, cfB, "B")
-		else
-			b = Combat.spawn(botId, cfB, s, "B", nil, { power = 0.55 + botSkill * 0.45 })
-			b.model:SetAttribute("Display", botName)
-		end
-		setFrozen(s, true)
-		Combat.send(s, "Round", round, score[1], score[2], a.model, b.model, Config.RoundTime)
-		task.wait(2.8)
-		if gone() then
-			break
-		end
-		setFrozen(s, false)
-		Combat.send(s, "Fight")
-		if not p2 then
-			AI.start(b, botSkill)
-		end
-		local t0 = os.clock()
-		while not a.ko and not b.ko and os.clock() - t0 < Config.RoundTime and not gone() do
-			task.wait(0.1)
-		end
-		if left then
-			break
-		end
-		local w
-		if a.ko ~= b.ko then
-			w = if b.ko then 1 else 2
-		else
-			w = if a.hp / a.maxHp >= b.hp / b.maxHp then 1 else 2
-		end
-		score[w] += 1
-		local win = if w == 1 then a else b
-		task.wait(0.9)
-		setFrozen(s, true)
-		win.model:SetAttribute("Victory", true)
-		Combat.send(s, "RoundEnd", win.model, score[1], score[2])
-		task.wait(2.6)
-		if not p2 then
-			Combat.remove(b)
-		end
-	end
-	local winner = if left then 3 - left else (if score[1] > score[2] then 1 else 2)
-	local R = Config.Rewards
-	for i, p in { p1, p2 } do
-		local pr = p and profiles[p]
-		if pr and here(p, s) then
-			local won = i == winner
-			local f = if p2 then 1 else R.botFactor
-			local coins, xp, up = reward(p, (if won then R.winCoins else R.lossCoins) * f, (if won then R.winXp else R.lossXp) * f)
-			local tr = 0
-			if won then
-				pr.d.wins += 1
-				tr = math.floor(R.winTrophies * f)
-			else
-				pr.d.losses += 1
-				tr = -math.min(pr.d.trophies, math.floor(R.lossTrophies * f))
-			end
-			pr.d.trophies += tr
-			Ev:FireClient(p, "Result", { win = won, title = if won then "VICTORY" else "DEFEAT", sub = if left then "Opponent left" else score[1] .. " - " .. score[2], coins = coins, xp = xp, trophies = tr, levelUp = up })
-			sync(p)
-		end
-	end
-	task.wait(5)
-	endSession(s)
-end
-
-----------------------------------------------------------------------
--- Story (1-4 players together)
-----------------------------------------------------------------------
-local function story(chapter: number, party)
-	local ch = F.Story[chapter]
-	local s: any = newSession("story", ch.map)
-	for _, p in party do
-		enter(p, s)
-	end
-	local function alive()
-		local n, inRun = 0, 0
-		for _, p in s.players do
-			if here(p, s) then
-				inRun += 1
-				local c = profiles[p].c
-				if c and not c.ko then
-					n += 1
-				end
-			end
-		end
-		return n, inRun
-	end
-	for i, p in party do
-		if here(p, s) then
-			spawnPlayer(p, s, s.origin * CFrame.new((i - (#party + 1) / 2) * 6, 0, 30), "heroes")
-		end
-	end
-	setFrozen(s, true)
-	Combat.send(s, "Chapter", ch.title, ch.name, ch.intro)
-	task.wait(1.6 + #ch.intro * 2.4)
-	setFrozen(s, false)
-
-	local hpMult = 1 + (#party - 1) * 0.7
-	local failed = false
-	local function fight(list)
-		while true do
-			local left = 0
-			for _, c in list do
-				if not c.ko and not c.gone then
-					left += 1
-				end
-			end
-			if left == 0 then
-				return true
-			end
-			if alive() == 0 then
-				return false
-			end
-			task.wait(0.2)
-		end
-	end
-	s.onKO = function(vic)
-		if not vic.player and not vic.boss then
-			task.delay(1.4, function()
-				if not vic.gone then
-					Combat.send(s, "Dissolve", vic.model)
-					task.wait(0.5)
-					if not vic.gone then
-						Combat.remove(vic)
-					end
-				end
-			end)
-		end
-	end
-	for w, wave in ch.waves do
-		Combat.send(s, "Wave", w, #ch.waves)
-		task.wait(1.4)
-		local list = {}
-		for i, id in wave do
-			local a = (i / #wave) * math.pi * 1.2 - math.pi * 0.6
-			local cf = s.origin * CFrame.Angles(0, a, 0) * CFrame.new(0, 0, -30) * CFrame.Angles(0, math.pi, 0)
-			local c = Combat.spawn(id, cf, s, "rift", nil, { hpMult = hpMult * (1 + (chapter - 1) * 0.22), power = 1 + (chapter - 1) * 0.12 })
-			Combat.send(s, "SpawnFx", c.model)
-			table.insert(list, c)
-			task.wait(0.25)
-			AI.start(c)
-		end
-		if not fight(list) then
-			failed = true
-			break
-		end
-		-- breather: heal a third
-		for _, p in s.players do
-			local c = here(p, s) and profiles[p].c
-			if c and not c.ko then
-				Combat.setHP(c, c.hp + c.maxHp * 0.35)
-			end
-		end
-		task.wait(1.2)
-	end
-
-	if not failed then
-		local b = Combat.spawn(ch.boss, s.origin * CFrame.new(0, 0, -26) * CFrame.Angles(0, math.pi, 0), s, "rift", nil, { hpMult = hpMult })
-		-- line the heroes up so the entrance reads well
-		local n = 0
-		for _, p in s.players do
-			local c = here(p, s) and profiles[p].c
-			if c and not c.ko then
-				local cf = s.origin * CFrame.new((n - 1) * 6 + 3, 3.2 * c.scale, 22)
-				c.model:PivotTo(cf)
-				Ev:FireClient(p, "Teleport", cf)
-				n += 1
-			end
-		end
-		setFrozen(s, true)
-		Combat.send(s, "BossIntro", b.model, ch.boss, ch.bossLine)
-		task.wait(5.4)
-		setFrozen(s, false)
-		Combat.send(s, "BossFight", b.model)
-		AI.start(b)
-		failed = not fight({ b })
-		task.wait(if failed then 1.2 else 3.4)
-	end
-
-	if not failed then
-		for _, p in s.players do
-			local pr = profiles[p]
-			if pr and here(p, s) then
-				local first = pr.d.chapter < chapter
-				local coins, xp, up = reward(p, ch.coins * (if first then 2 else 1), ch.xp)
-				pr.d.chapter = math.max(pr.d.chapter, chapter)
-				if pr.c and not pr.c.ko then
-					pr.c.model:SetAttribute("Victory", true)
-				end
-				Ev:FireClient(p, "Result", { win = true, title = "CHAPTER CLEARED", sub = ch.name .. (if first then "  •  FIRST CLEAR BONUS" else ""), coins = coins, xp = xp, levelUp = up })
-				sync(p)
-			end
-		end
-	else
-		for _, p in s.players do
-			if here(p, s) then
-				local coins, xp, up = reward(p, 30, 20)
-				Ev:FireClient(p, "Result", { win = false, title = "DEFEATED", sub = "The rift grows stronger...", coins = coins, xp = xp, levelUp = up })
-				sync(p)
-			end
-		end
-	end
-	setFrozen(s, true)
-	task.wait(5)
-	endSession(s)
-end
-
-----------------------------------------------------------------------
--- matchmaking
-----------------------------------------------------------------------
-local function leaveQueues(player)
-	for i = #queue, 1, -1 do
-		if queue[i].p == player then
-			table.remove(queue, i)
-		end
-	end
-	for id, party in parties do
-		local i = table.find(party.players, player)
-		if i then
-			table.remove(party.players, i)
-			if #party.players == 0 then
-				parties[id] = nil
-			end
-		end
-	end
-	if player.Parent then
-		Ev:FireClient(player, "Queue", nil)
-	end
-end
-
-local function run(f, ...)
-	task.spawn(function(...)
-		local ok, err = xpcall(f, debug.traceback, ...)
-		if not ok then
-			-- never leave players stuck in a broken match
-			warn("[Riftborn] match error: " .. tostring(err))
-			for _, p in Players:GetPlayers() do
-				local id = p:GetAttribute("Session")
-				if id and id ~= "lobby" then
-					for _, q in { ... } do
-						if q == p or (type(q) == "table" and table.find(q, p)) then
-							toLobby(p)
-						end
-					end
-				end
-			end
-		end
-	end, ...)
-end
-
-local function joinPvP(player)
-	local pr = profiles[player]
-	if not pr or pr.busy then
-		return
-	end
-	for _, q in queue do
-		if q.p == player then
-			return
-		end
-	end
-	leaveQueues(player)
-	table.insert(queue, { p = player, t = os.clock() })
-	Ev:FireClient(player, "Queue", "pvp", Config.QueueBotDelay)
-end
-
-local function joinStory(player, chapter: number)
-	local pr = profiles[player]
-	if not pr or pr.busy or not F.Story[chapter] then
-		return
-	end
-	if chapter > pr.d.chapter + 1 then
-		return toast(player, "Clear the previous chapter first")
-	end
-	leaveQueues(player)
-	local party = parties[chapter]
-	if not party or #party.players >= 4 then
-		party = { players = {}, t = os.clock() }
-		parties[chapter] = party
-	end
-	table.insert(party.players, player)
-	Ev:FireClient(player, "Queue", "story", math.max(1, Config.PartyDelay - (os.clock() - party.t)))
-end
-
-task.spawn(function()
-	while true do
-		task.wait(0.5)
-		while #queue >= 2 do
-			local a, b = table.remove(queue, 1), table.remove(queue, 1)
-			if a and b then
-				Ev:FireClient(a.p, "Queue", nil)
-				Ev:FireClient(b.p, "Queue", nil)
-				run(pvp, a.p, b.p)
-			end
-		end
-		local q = queue[1]
-		if q and os.clock() - q.t > Config.QueueBotDelay then
-			table.remove(queue, 1)
-			Ev:FireClient(q.p, "Queue", nil)
-			run(pvp, q.p, nil)
-		end
-		for id, party in table.clone(parties) do
-			if os.clock() - party.t > Config.PartyDelay then
-				parties[id] = nil
-				for _, p in party.players do
-					Ev:FireClient(p, "Queue", nil)
-				end
-				run(story, id, party.players)
-			end
-		end
-	end
-end)
-
-----------------------------------------------------------------------
--- requests from clients
+-- requests
 ----------------------------------------------------------------------
 local function equip(player, id)
 	local pr = profiles[player]
-	if type(id) ~= "string" or not F.List[id] or pr.busy then
+	if type(id) ~= "string" or not F.List[id] then
 		return
 	end
 	if not owns(pr, id) then
 		return toast(player, "You don't own this fighter yet")
 	end
+	local c = pr.c
 	if pr.d.fighter ~= id then
+		if c and not c.ko and Combat.now() - c.lastHit < Config.SwitchLock then
+			return toast(player, "You can't switch in the middle of a fight")
+		end
 		pr.d.fighter = id
-		local cf = if pr.c then pr.c.root.CFrame - Vector3.new(0, 3 * pr.c.scale, 0) else nil
-		toLobby(player)
-		if cf and pr.c then
-			pr.c.model:PivotTo(cf * CFrame.new(0, 3 * pr.c.scale + 0.2, 0))
+		if c and not c.ko then
+			local p = c.root.Position
+			spawnPlayer(player, CFrame.lookAlong(Vector3.new(p.X, 0, p.Z), Combat.facing(c)))
 		end
 	end
-	sync(player)
+	return sync(player)
 end
 
 local actions = {}
-function actions.Attack(player, c, dir)
+function actions.Attack(c, dir)
 	Combat.attack(c, dir)
 end
-function actions.Skill(player, c, dir, n)
+function actions.Skill(c, dir, n)
 	if type(n) == "number" then
 		Combat.skill(c, n, dir)
 	end
 end
-function actions.Ult(player, c, dir)
+function actions.Ult(c, dir)
 	Combat.ultimate(c, dir)
 end
-function actions.Dash(player, c, dir)
+function actions.Dash(c, dir)
 	Combat.dash(c, dir)
 end
 
 local menu = {}
-function menu.Equip(player, id)
-	equip(player, id)
-end
+menu.Equip = equip
 function menu.Buy(player, id)
 	local pr = profiles[player]
 	local def = type(id) == "string" and F.List[id]
@@ -626,7 +245,7 @@ function menu.Buy(player, id)
 	pr.d.owned[id] = true
 	Ev:FireClient(player, "Unlocked", id)
 	equip(player, id)
-	sync(player)
+	return sync(player)
 end
 function menu.Aura(player, key)
 	local pr = profiles[player]
@@ -656,17 +275,6 @@ function menu.Daily(player)
 	toast(player, "Day " .. d.dailyDay .. " reward: +" .. Config.Daily[d.dailyDay] .. " coins", Color3.fromRGB(255, 210, 90))
 	sync(player)
 end
-function menu.PvP(player)
-	joinPvP(player)
-end
-function menu.Story(player, n)
-	if type(n) == "number" then
-		joinStory(player, n)
-	end
-end
-function menu.Leave(player)
-	leaveQueues(player)
-end
 
 local rate = {}
 Act.OnServerEvent:Connect(function(player, kind, a, b)
@@ -685,15 +293,16 @@ Act.OnServerEvent:Connect(function(player, kind, a, b)
 	if r.n > 40 then
 		return
 	end
+	local c = pr.c
 	if menu[kind] then
 		menu[kind](player, a)
-	elseif pr.c and not pr.c.gone then
+	elseif c and not c.gone then
 		if kind == "Emote" then
-			Combat.send(pr.c.session, "Emote", pr.c.model)
+			Combat.send(arena, "Emote", c.model)
 		elseif kind == "Block" then
-			Combat.block(pr.c, a == true)
+			Combat.block(c, a == true)
 		elseif actions[kind] and typeof(a) == "Vector3" and a == a and a.Magnitude < 10 then
-			actions[kind](player, pr.c, a, b)
+			actions[kind](c, a, b)
 		end
 	end
 end)
@@ -755,7 +364,7 @@ local function added(player)
 	end
 	local ls = Instance.new("Folder")
 	ls.Name = "leaderstats"
-	for _, n in { "Trophies", "Level" } do
+	for _, n in { "KOs", "Level" } do
 		local v = Instance.new("IntValue")
 		v.Name = n
 		v.Parent = ls
@@ -765,7 +374,7 @@ local function added(player)
 	if not player.Parent or profiles[player] then
 		return
 	end
-	local pr = { d = d, canSave = ok, passes = {}, c = nil, busy = false }
+	local pr = { d = d, canSave = ok, passes = {}, c = nil, streak = 0 }
 	profiles[player] = pr
 	for _, p in Config.Passes do
 		if p.id ~= 0 then
@@ -778,7 +387,7 @@ local function added(player)
 	if not owns(pr, d.fighter) then
 		d.fighter = "Kairo"
 	end
-	toLobby(player)
+	spawnPlayer(player)
 	if not ok then
 		toast(player, "Progress can't be saved right now")
 	end
@@ -787,7 +396,6 @@ end
 Players.PlayerAdded:Connect(added)
 Players.PlayerRemoving:Connect(function(player)
 	local pr = profiles[player]
-	leaveQueues(player)
 	rate[player] = nil
 	if not pr then
 		return
@@ -821,7 +429,6 @@ game:BindToClose(function()
 	end
 end)
 
--- autosave + safety net for anyone who leaves the map
 task.spawn(function()
 	while true do
 		task.wait(120)
@@ -832,33 +439,38 @@ task.spawn(function()
 		end
 	end
 end)
-local portalAt = {}
+
+-- keep the arena populated, heal the idle, rescue anyone who leaves the plate
 task.spawn(function()
 	while true do
-		task.wait(0.4)
+		task.wait(1)
+		local humans, nb = #Players:GetPlayers(), 0
+		for _ in bots do
+			nb += 1
+		end
+		local want = if humans > 0 then math.max(0, Config.MinFighters - humans) else 0
+		if nb < want then
+			addBot()
+		elseif nb > want then
+			for c in bots do
+				if not c.ko and Combat.now() - c.lastHit > 6 then
+					bots[c] = nil
+					Combat.remove(c)
+					break
+				end
+			end
+		end
+		local t = Combat.now()
 		for _, c in Combat.list do
-			local o = c.session.origin.Position
-			if c.root.Position.Y < o.Y - 25 then
-				local cf = CFrame.new(o + Vector3.new(0, 4 * c.scale, 12))
+			if not c.ko and c.hp < c.maxHp and t - c.lastHit > 7 then
+				Combat.setHP(c, c.hp + c.maxHp * 0.05)
+			end
+			local p = c.root.Position
+			if p.Y < -20 then
+				local cf = CFrame.new(0, 4 * c.scale, 0)
 				c.model:PivotTo(cf)
 				if c.player then
 					Ev:FireClient(c.player, "Teleport", cf)
-				end
-			end
-			if c.player and c.session == lobby then
-				local near = nil
-				if (c.root.Position - pvpPortal.Position).Magnitude < 10 then
-					near = "pvp"
-				elseif (c.root.Position - storyPortal.Position).Magnitude < 10 then
-					near = "story"
-				end
-				if near ~= portalAt[c.player] then
-					portalAt[c.player] = near
-					if near == "pvp" then
-						joinPvP(c.player)
-					elseif near == "story" then
-						Ev:FireClient(c.player, "OpenStory")
-					end
 				end
 			end
 		end

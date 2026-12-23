@@ -10,6 +10,6 @@
       "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
     },
     "Players": { "$properties": { "CharacterAutoLoads": false } },
-    "Lighting": { "$properties": { "ClockTime": 17, "Technology": "Future", "Brightness": 2.5, "GlobalShadows": true, "EnvironmentDiffuseScale": 0.6, "EnvironmentSpecularScale": 0.6 } }
+    "Lighting": { "$properties": { "ClockTime": 13.4, "Technology": "Future", "Brightness": 2.4, "GlobalShadows": true, "EnvironmentDiffuseScale": 0.6, "EnvironmentSpecularScale": 0.6 } }
   }
 }

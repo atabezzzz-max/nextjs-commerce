@@ -212,14 +212,14 @@ local function chip(icon, color)
 	return label(f, "0", 18, UDim2.fromOffset(42, 0), UDim2.new(1, -54, 1, 0), { Font = HEAVY, TextXAlignment = Enum.TextXAlignment.Right })
 end
 local lvlL = chip("LV", C3(120, 210, 255))
-local trophyL = chip("♛", C3(255, 140, 90))
+local trophyL = chip("KO", C3(255, 110, 90))
 local coinL = chip("●", GOLD)
 local xpBar = corner(new("Frame", lobby, { BackgroundColor3 = C3(120, 210, 255), Size = UDim2.new(0, 0, 0, 4), Position = UDim2.fromScale(0, 0) }), 2)
 
 local side = new("Frame", lobby, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 18, 0.5, 0), Size = UDim2.fromOffset(210, 400) })
 scaled(side)
 new("UIListLayout", side, { Padding = UDim.new(0, 9), VerticalAlignment = Enum.VerticalAlignment.Center })
-local logo = label(side, "RIFTBORN", 42, UDim2.new(), UDim2.fromOffset(230, 48), { Font = HEAVY })
+local logo = label(side, "RIFTBORN", 30, UDim2.new(), UDim2.fromOffset(190, 36), { Font = HEAVY })
 grad(logo, C3(255, 120, 90), C3(180, 90, 255), 0)
 new("UIStroke", logo, { Thickness = 2, Color = C3(20, 10, 40) })
 local panels = {}
@@ -243,14 +243,12 @@ local function show(name: string?)
 end
 UI.show = show
 local function sideBtn(text, color, f)
-	return button(side, text, UDim2.new(), UDim2.fromOffset(200, 50), color, f, 19)
+	return button(side, text, UDim2.new(), UDim2.fromOffset(158, 40), color, f, 16)
 end
-sideBtn("STORY", C3(142, 66, 224), function() show("story") end)
-local pvpBtn = sideBtn("PVP 1v1", C3(226, 62, 58), function() UI.send("PvP") end)
 sideBtn("FIGHTERS", C3(46, 112, 220), function() show("fighters") end)
 sideBtn("SHOP", C3(222, 146, 28), function() show("shop") end)
 sideBtn("AURAS", C3(60, 160, 130), function() show("auras") end)
-local dailyBtn = sideBtn("DAILY REWARD", C3(216, 74, 150), function() UI.send("Daily") end)
+local dailyBtn = sideBtn("DAILY", C3(216, 74, 150), function() UI.send("Daily") end)
 
 local function panel(name, title, w, h, color)
 	local root = new("Frame", gui, { Name = name, BackgroundColor3 = C3(4, 2, 12), BackgroundTransparency = 0.35, Size = UDim2.fromScale(1, 1), Visible = false, Active = true })
@@ -393,40 +391,6 @@ fp.open = function()
 end
 
 ----------------------------------------------------------------------
--- story
-----------------------------------------------------------------------
-local sf, sp = panel("story", "STORY MODE", 1080, 560, C3(180, 90, 255))
-label(sf, "Friends who pick the same chapter within 6 seconds join your run (up to 4)", 15, UDim2.fromOffset(28, 56), UDim2.fromOffset(800, 22), { TextColor3 = DIM, Font = Enum.Font.Gotham })
-local chHolder = new("Frame", sf, { BackgroundTransparency = 1, Position = UDim2.fromOffset(24, 92), Size = UDim2.fromOffset(1032, 446) })
-new("UIListLayout", chHolder, { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 14) })
-local chapterUI = {}
-for i, ch in F.Story do
-	local b = F.Enemies[ch.boss]
-	local c = corner(new("Frame", chHolder, { BackgroundColor3 = Color3.new(1, 1, 1), Size = UDim2.fromOffset(247, 446), ClipsDescendants = true }), 14)
-	grad(c, b.color:Lerp(BG, 0.25), BG)
-	stroke(c, b.color, 2)
-	preview(c, ch.boss, { live = false, dist = 14, cy = 4.6, ly = 3.5, yaw = -16, size = UDim2.new(1, 0, 0, 300), pos = UDim2.fromOffset(0, 34) })
-	label(c, ch.title, 14, UDim2.fromOffset(16, 12), UDim2.fromOffset(215, 20), { TextColor3 = b.color, Font = HEAVY })
-	label(c, ch.name, 21, UDim2.fromOffset(16, 30), UDim2.fromOffset(220, 26), { Font = HEAVY })
-	local foot = new("Frame", c, { BackgroundColor3 = BG, BackgroundTransparency = 0.2, Position = UDim2.new(0, 0, 1, -122), Size = UDim2.new(1, 0, 0, 122), ZIndex = 2 })
-	label(foot, "BOSS  " .. b.name, 15, UDim2.fromOffset(14, 6), UDim2.fromOffset(222, 22), { ZIndex = 3, Font = HEAVY, TextTruncate = Enum.TextTruncate.AtEnd })
-	label(foot, "● " .. ch.coins .. "    XP " .. ch.xp, 15, UDim2.fromOffset(14, 30), UDim2.fromOffset(222, 22), { ZIndex = 3, TextColor3 = GOLD })
-	local pb = button(foot, "PLAY", UDim2.fromOffset(12, 62), UDim2.fromOffset(223, 48), b.color:Lerp(C3(120, 40, 160), 0.45), function()
-		UI.send("Story", i)
-		show(nil)
-	end, 22)
-	pb.ZIndex = 3
-	chapterUI[i] = pb
-end
-sp.open = function()
-	local done = if UI.data then UI.data.chapter else 0
-	for i, b in chapterUI do
-		b.Text = if i > done + 1 then "LOCKED" elseif i <= done then "REPLAY" else "PLAY"
-		b.Active = i <= done + 1
-	end
-end
-
-----------------------------------------------------------------------
 -- shop
 ----------------------------------------------------------------------
 local shf, shp = panel("shop", "SHOP", 980, 620, GOLD)
@@ -490,30 +454,9 @@ ap.open = function()
 end
 
 ----------------------------------------------------------------------
--- queue pill + toasts
+-- toasts, knockout feed
 ----------------------------------------------------------------------
-local queueF = corner(new("Frame", gui, { BackgroundColor3 = BG, BackgroundTransparency = 0.1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 70), Size = UDim2.fromOffset(420, 58), Visible = false }), 29)
-scaled(queueF)
-stroke(queueF, ACC, 2)
-local queueL = label(queueF, "", 18, UDim2.fromOffset(24, 0), UDim2.new(1, -130, 1, 0), { Font = HEAVY })
-button(queueF, "LEAVE", UDim2.new(1, -104, 0, 9), UDim2.fromOffset(90, 40), C3(150, 44, 60), function() UI.send("Leave") end, 15)
-local queueId = 0
-function UI.queue(kind, t)
-	queueId += 1
-	local id = queueId
-	queueF.Visible = kind ~= nil
-	pvpBtn.Text = if kind == "pvp" then "SEARCHING..." else "PVP 1v1"
-	if kind then
-		task.spawn(function()
-			local left = t
-			while id == queueId and left > -1 do
-				queueL.Text = if kind == "pvp" then "Searching opponent  " .. math.max(0, math.ceil(left)) else "Story starts in  " .. math.max(0, math.ceil(left))
-				left -= task.wait(0.2)
-			end
-		end)
-	end
-end
-local toasts = new("Frame", cine, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 140), Size = UDim2.fromOffset(600, 200) })
+local toasts = new("Frame", cine, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 90), Size = UDim2.fromOffset(600, 200) })
 scaled(toasts)
 new("UIListLayout", toasts, { HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 6) })
 function UI.toast(text, color)
@@ -572,30 +515,6 @@ for i = 1, 5 do
 	skillUI[i] = { n = n, cd = cd, ct = ct, st = st }
 end
 skillUI[4].n.Text, skillUI[5].n.Text = "Dash", "Block / Parry"
-
--- versus bars (pvp)
-local vs = new("Frame", hud, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 14), Size = UDim2.fromOffset(1040, 90), Visible = false })
-scaled(vs)
-local vL, vR = hpBar(vs, 440, 32, true), hpBar(vs, 440, 32, false)
-vL.f.Position, vR.f.Position = UDim2.fromOffset(0, 26), UDim2.fromOffset(600, 26)
-local nL = label(vs, "", 18, UDim2.fromOffset(4, 0), UDim2.fromOffset(436, 24), { Font = HEAVY, TextStrokeTransparency = 0.5 })
-local nR = label(vs, "", 18, UDim2.fromOffset(600, 0), UDim2.fromOffset(436, 24), { Font = HEAVY, TextXAlignment = Enum.TextXAlignment.Right, TextStrokeTransparency = 0.5 })
-local timerF = corner(new("Frame", vs, { BackgroundColor3 = BG, Position = UDim2.fromOffset(470, 6), Size = UDim2.fromOffset(100, 66) }), 12)
-stroke(timerF, GOLD, 2)
-local timerL = label(timerF, "90", 38, UDim2.new(), UDim2.fromScale(1, 1), { Font = HEAVY, TextXAlignment = Enum.TextXAlignment.Center })
-local pips = {}
-for i = 1, 4 do
-	local x = if i <= 2 then 440 - i * 26 else 600 + (i - 3) * 26
-	pips[i] = corner(new("Frame", vs, { BackgroundColor3 = PANEL, Position = UDim2.fromOffset(x, 64), Size = UDim2.fromOffset(20, 12) }), 4)
-	stroke(pips[i], GOLD, 1)
-end
-
--- boss bar
-local bossF = new("Frame", hud, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 16), Size = UDim2.fromOffset(760, 70), Visible = false })
-scaled(bossF)
-local bossN = label(bossF, "", 24, UDim2.new(), UDim2.fromOffset(760, 30), { Font = HEAVY, TextXAlignment = Enum.TextXAlignment.Center, TextStrokeTransparency = 0.4 })
-local bossB = hpBar(bossF, 760, 26, false)
-bossB.f.Position = UDim2.fromOffset(0, 34)
 
 -- combo counter
 local comboF = new("Frame", hud, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -40, 0.4, 0), Size = UDim2.fromOffset(260, 130) })
@@ -661,13 +580,13 @@ local function head(model)
 	end
 	local s = model:GetAttribute("Scale") or 1
 	local b = new("BillboardGui", gui, { Adornee = root, Size = UDim2.fromScale(6, 1.3), StudsOffsetWorldSpace = Vector3.new(0, 4.4 * s, 0), MaxDistance = 110, LightInfluence = 0 })
-	new("TextLabel", b, { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 0.58), Font = HEAVY, TextScaled = true, Text = model:GetAttribute("Display") or "", TextColor3 = if model:GetAttribute("Rank") then C3(255, 150, 150) else TXT, TextStrokeTransparency = 0.3 })
+	new("TextLabel", b, { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 0.58), Font = HEAVY, TextScaled = true, Text = model:GetAttribute("Display") or "", TextColor3 = if model:GetAttribute("Rank") then DIM else TXT, TextStrokeTransparency = 0.3 })
 	local bg = corner(new("Frame", b, { BackgroundColor3 = BG, Position = UDim2.fromScale(0.1, 0.66), Size = UDim2.fromScale(0.8, 0.26) }), 4)
 	local fl = corner(new("Frame", bg, { BackgroundColor3 = C3(255, 80, 80), Size = UDim2.fromScale(1, 1) }), 4)
 	heads[model] = b
 	local function upd()
 		fl.Size = UDim2.fromScale((model:GetAttribute("HP") or 1) / (model:GetAttribute("MaxHP") or 1), 1)
-		b.Enabled = not model:GetAttribute("KO") and model:GetAttribute("Rank") ~= "boss"
+		b.Enabled = not model:GetAttribute("KO") and true
 	end
 	model.AttributeChanged:Connect(upd)
 	upd()
@@ -697,6 +616,7 @@ function UI.letterbox(on)
 		tween(bars[i], 0.35, { Size = UDim2.fromScale(1, if on then 0.115 else 0) })
 	end
 	hud.Visible = UI.inFight and not on
+	lobby.Visible = UI.inFight and not on
 end
 local fade = new("Frame", cine, { BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 20 })
 function UI.fade()
@@ -786,97 +706,37 @@ function UI.banner(text, color, dur, sub)
 	end)
 end
 
--- versus splash
-function UI.versus(a, nameA, b, nameB)
-	local root = new("Frame", cine, { BackgroundColor3 = BG, Size = UDim2.fromScale(1, 1), ZIndex = 12, ClipsDescendants = true })
-	for i, q in { { a, nameA, -0.3, 0.02 }, { b, nameB, 1.3, 0.98 } } do
-		local def = F.get(q[1])
-		local band = new("Frame", root, { AnchorPoint = Vector2.new(if i == 1 then 1 else 0, 0.5), Position = UDim2.fromScale(if i == 1 then 0 else 1, 0.5), Size = UDim2.fromScale(0.62, 1.5), Rotation = 9, BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 12 })
-		grad(band, def.color:Lerp(BG, 0.15), def.color:Lerp(BG, 0.8), if i == 1 then 180 else 0)
-		tween(band, 0.35, { Position = UDim2.fromScale(0.495 + (i - 1) * 0.01, 0.5) })
-		local pv = preview(root, q[1], { dist = 11.5, cy = 4.3, ly = 4.1, yaw = if i == 1 then -32 else 32, z = 13, size = UDim2.fromScale(0.5, 0.92) })
-		pv.vp.AnchorPoint = Vector2.new(0.5, 1)
-		pv.vp.Position = UDim2.fromScale(q[3], 1)
-		tween(pv.vp, 0.5, { Position = UDim2.fromScale(0.26 + (i - 1) * 0.48, 1) })
-		task.delay(1.1 + i * 0.35, playPreview, pv, def.combo[i].anim)
-		for j, t in { { q[2], 0.8, 0.09, TXT }, { def.name .. "  •  " .. def.style, 0.89, 0.045, def.color2 } } do
-			local l = new("TextLabel", root, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.25 + (i - 1) * 0.5, t[2]), Size = UDim2.fromScale(0.42, t[3]), Text = t[1], Font = if j == 1 then COMIC else BOLD, TextScaled = true, TextColor3 = t[4], ZIndex = 15 })
-			new("UIStroke", l, { Thickness = 4, Color = C3(12, 4, 20) })
-		end
+local feed = new("Frame", gui, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -18, 0, 72), Size = UDim2.fromOffset(380, 220) })
+scaled(feed)
+new("UIListLayout", feed, { HorizontalAlignment = Enum.HorizontalAlignment.Right, Padding = UDim.new(0, 5) })
+function UI.feed(killer, kid, victim, vid)
+	local f = corner(new("Frame", feed, { BackgroundColor3 = BG, BackgroundTransparency = 0.2, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 32) }), 6)
+	new("UIPadding", f, { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12) })
+	new("UIListLayout", f, { FillDirection = Enum.FillDirection.Horizontal, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 9), SortOrder = Enum.SortOrder.LayoutOrder })
+	for i, t in { { killer, F.get(kid).color }, { "KO", TXT }, { victim, F.get(vid).color } } do
+		new("TextLabel", f, { LayoutOrder = i, BackgroundTransparency = 1, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), Text = t[1] or "", TextColor3 = t[2], Font = if i == 2 then COMIC else BOLD, TextSize = if i == 2 then 20 else 15 })
 	end
-	local v = new("TextLabel", root, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45), Size = UDim2.fromScale(0.3, 0.34), Text = "VS", Font = COMIC, TextScaled = true, TextColor3 = TXT, ZIndex = 16, Rotation = -8 })
-	grad(v, Color3.new(1, 1, 1), GOLD)
-	new("UIStroke", v, { Thickness = 8, Color = C3(12, 4, 20) })
-	local vsS = new("UIScale", v, { Scale = 4 })
-	task.delay(0.3, function()
-		tween(vsS, 0.28, { Scale = 1 }, Enum.EasingStyle.Quart)
-		sound("swordlunge.wav", 0.6, 0.7)
-	end)
-	task.delay(3.2, function()
-		UI.fade()
-		root:Destroy()
-	end)
+	task.delay(5, f.Destroy, f)
 end
-
--- story caption + boss title
-function UI.caption(text, dur, speaker, color)
-	local f = new("Frame", cine, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.87), Size = UDim2.fromScale(0.8, 0.12), ZIndex = 9 })
-	if speaker then
-		local s = new("TextLabel", f, { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 0.34), Text = speaker, Font = HEAVY, TextScaled = true, TextColor3 = color or ACC })
-		new("UIStroke", s, { Thickness = 2, Color = C3(0, 0, 0) })
+function UI.reward(coins, xp, streak)
+	UI.toast("+" .. coins .. " coins   +" .. xp .. " XP", GOLD)
+	if streak >= 2 then
+		local names = { [2] = "DOUBLE KO", [3] = "TRIPLE KO", [4] = "RAMPAGE", [5] = "UNSTOPPABLE" }
+		UI.banner(names[streak] or (if streak > 5 then "GODLIKE" else "KO"), GOLD, 0.9, streak .. " KO STREAK")
 	end
-	local l = new("TextLabel", f, { BackgroundTransparency = 1, Position = UDim2.fromScale(0, 0.38), Size = UDim2.fromScale(1, 0.42), Text = text, Font = BOLD, TextScaled = true, TextColor3 = TXT, MaxVisibleGraphemes = 0 })
-	new("UIStroke", l, { Thickness = 2, Color = C3(0, 0, 0) })
-	tween(l, math.min(dur * 0.6, #text * 0.035), { MaxVisibleGraphemes = #text }, Enum.EasingStyle.Linear)
-	task.delay(dur, f.Destroy, f)
 end
-function UI.bossTitle(id)
-	local def = F.get(id)
-	local f = new("Frame", cine, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(-0.6, 0.8), Size = UDim2.fromScale(0.62, 0.2), ZIndex = 9 })
-	for i, t in { { def.name, 0.62, 0 }, { def.title, 0.24, 0.66 } } do
-		local l = new("TextLabel", f, { BackgroundTransparency = 1, Position = UDim2.fromScale(0, t[3]), Size = UDim2.fromScale(1, t[2]), Text = t[1], Font = if i == 1 then COMIC else BOLD, TextScaled = true, TextColor3 = if i == 1 then TXT else def.color, TextXAlignment = Enum.TextXAlignment.Left })
-		if i == 1 then
-			grad(l, Color3.new(1, 1, 1), def.color)
-		end
-		new("UIStroke", l, { Thickness = 4, Color = C3(10, 4, 18) })
-	end
-	local bar = new("Frame", f, { BackgroundColor3 = def.color, Position = UDim2.fromScale(0, 0.95), Size = UDim2.new(0, 0, 0, 5) })
-	tween(f, 0.4, { Position = UDim2.fromScale(0.05, 0.8) })
-	tween(bar, 1.4, { Size = UDim2.new(0.9, 0, 0, 5) })
-	task.delay(3.2, function()
-		tween(f, 0.3, { Position = UDim2.fromScale(-0.7, 0.8) })
-		task.wait(0.35)
-		f:Destroy()
-	end)
-end
-
-function UI.result(r)
-	local col = if r.win then GOLD else C3(170, 120, 255)
+function UI.down(by, t)
 	local root = new("Frame", cine, { BackgroundColor3 = C3(4, 2, 12), BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 8 })
-	tween(root, 0.4, { BackgroundTransparency = 0.45 })
-	local holder = new("Frame", root, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(720, 330) })
-	scaled(holder)
-	rescale()
-	local t = label(holder, r.title, 86, UDim2.fromOffset(0, 0), UDim2.fromOffset(720, 100), { Font = COMIC, TextXAlignment = Enum.TextXAlignment.Center })
-	grad(t, Color3.new(1, 1, 1), col)
-	new("UIStroke", t, { Thickness = 6, Color = C3(12, 4, 20) })
-	label(holder, r.sub or "", 22, UDim2.fromOffset(0, 104), UDim2.fromOffset(720, 30), { TextXAlignment = Enum.TextXAlignment.Center, TextColor3 = DIM })
-	local items = { { "COINS", "+" .. Util.fmt(r.coins), GOLD }, { "XP", "+" .. r.xp, C3(120, 210, 255) } }
-	if r.trophies then
-		table.insert(items, { "TROPHIES", (if r.trophies >= 0 then "+" else "") .. r.trophies, C3(255, 140, 90) })
-	end
-	for i, it in items do
-		local c = corner(new("Frame", holder, { BackgroundColor3 = PANEL, Position = UDim2.fromOffset(360 - #items * 105 + (i - 1) * 210 + 5, 160), Size = UDim2.fromOffset(200, 100) }), 12)
-		stroke(c, it[3], 2)
-		label(c, it[1], 15, UDim2.fromOffset(0, 10), UDim2.new(1, 0, 0, 20), { TextXAlignment = Enum.TextXAlignment.Center, TextColor3 = DIM })
-		label(c, it[2], 34, UDim2.fromOffset(0, 36), UDim2.new(1, 0, 0, 48), { TextXAlignment = Enum.TextXAlignment.Center, Font = HEAVY, TextColor3 = it[3] })
-	end
-	if r.levelUp then
-		label(holder, "LEVEL UP!", 40, UDim2.fromOffset(0, 274), UDim2.fromOffset(720, 50), { Font = COMIC, TextXAlignment = Enum.TextXAlignment.Center, TextColor3 = C3(120, 210, 255) })
-	end
-	sound("victory.wav", 0.4, if r.win then 1 else 0.6)
-	task.delay(4.6, function()
-		UI.fade()
+	tween(root, 0.5, { BackgroundTransparency = 0.45 })
+	local a = new("TextLabel", root, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromScale(0.7, 0.15), Font = COMIC, Text = "KNOCKED OUT", TextScaled = true, TextColor3 = ACC })
+	new("UIStroke", a, { Thickness = 5, Color = C3(12, 4, 20) })
+	local b = new("TextLabel", root, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.54), Size = UDim2.fromScale(0.6, 0.045), Font = BOLD, Text = "", TextScaled = true, TextColor3 = TXT })
+	task.spawn(function()
+		local left = t
+		while left > 0 do
+			b.Text = "by " .. (by or "?") .. "   -   back in " .. math.ceil(left)
+			left -= task.wait(0.1)
+		end
 		root:Destroy()
 	end)
 end
@@ -906,52 +766,18 @@ function UI.bind(char)
 	end
 	ultGrad.Color = ColorSequence.new(def.color2, def.color)
 end
-local vsA, vsB, bossM, roundEnd = nil :: any, nil :: any, nil :: any, 0
-function UI.setVersus(a, b, s1, s2, time)
-	vsA, vsB = a, b
-	vs.Visible, bossF.Visible = true, false
-	-- own side is always on the left
-	if b == UI.char then
-		vsA, vsB, s1, s2 = b, a, s2, s1
-	end
-	nL.Text, nR.Text = vsA:GetAttribute("Display") or "", vsB:GetAttribute("Display") or ""
-	for i = 1, 2 do
-		pips[i].BackgroundColor3 = if s1 >= i then GOLD else PANEL
-		pips[i + 2].BackgroundColor3 = if s2 >= i then GOLD else PANEL
-	end
-	timerL.Text = tostring(time)
-	roundEnd = 0
-end
-function UI.startTimer(t)
-	roundEnd = os.clock() + t
-end
-function UI.stopTimer()
-	roundEnd = 0
-end
-function UI.setBoss(m, id)
-	bossM = m
-	bossF.Visible = m ~= nil
-	if m then
-		bossN.Text = F.get(id).name
-		bossN.TextColor3 = F.get(id).color
-	end
-end
-function UI.mode(kind)
-	UI.inFight = kind ~= "lobby"
-	lobby.Visible = not UI.inFight
-	hud.Visible = UI.inFight
-	vs.Visible = false
-	UI.setBoss(nil)
-	vsA, vsB = nil, nil
-	show(nil)
+function UI.ready()
+	UI.inFight = true
+	lobby.Visible = true
+	hud.Visible = true
 end
 function UI.setData(d)
 	UI.data = d
 	coinL.Text = Util.fmt(d.coins)
-	trophyL.Text = tostring(d.trophies)
+	trophyL.Text = tostring(d.kills)
 	lvlL.Text = tostring(d.level)
 	xpBar.Size = UDim2.new(d.xp / d.need, 0, 0, 4)
-	dailyBtn.Text = if d.dailyReady then "DAILY REWARD!" else "STREAK DAY " .. d.dailyDay
+	dailyBtn.Text = if d.dailyReady then "DAILY REWARD!" else "DAY " .. d.dailyDay
 	dailyBtn.BackgroundTransparency = if d.dailyReady then 0 else 0.45
 	if openPanel == "fighters" then
 		select(selected)
@@ -991,18 +817,6 @@ RunService.Heartbeat:Connect(function()
 		local left = if cd then cd[1] - t else 0
 		s.cd.Size = UDim2.fromScale(1, if left > 0 then left / cd[2] else 0)
 		s.ct.Text = if left > 0 then (if left > 1 then tostring(math.ceil(left)) else string.format("%.1f", left)) else ""
-	end
-	if vs.Visible then
-		put("a", vL, hpOf(vsA))
-		put("b", vR, hpOf(vsB))
-		if roundEnd > 0 then
-			local left = math.max(0, math.ceil(roundEnd - t))
-			timerL.Text = tostring(left)
-			timerL.TextColor3 = if left <= 10 then ACC else TXT
-		end
-	end
-	if bossM then
-		put("boss", bossB, hpOf(bossM))
 	end
 end)
 

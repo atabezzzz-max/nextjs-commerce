@@ -164,7 +164,7 @@ end
 ----------------------------------------------------------------------
 function Combat.hurt(att, vic, h, dir: Vector3, isUlt: boolean?)
 	local t = now()
-	if vic.ko or vic.gone or vic.frozen or t < vic.iframe or vic.hp <= 0 then
+	if vic.ko or vic.gone or vic.frozen or t < vic.iframe or t < (vic.shield or 0) or vic.hp <= 0 then
 		return false
 	end
 	local pos = vic.root.Position
@@ -209,6 +209,7 @@ function Combat.hurt(att, vic, h, dir: Vector3, isUlt: boolean?)
 		end
 	end
 
+	att.lastHit, vic.hitBy = t, att
 	setHP(vic, vic.hp - dmg)
 	if not isUlt then
 		addUlt(att, dmg * 0.75)
@@ -321,6 +322,10 @@ function Combat.useMove(c, key: string, dir: Vector3, aim: any?)
 	local mv = F.move(c.def, key)
 	local t = now()
 	dir = Util.flat(dir)
+	if (c.shield or 0) > 0 then
+		c.shield = 0 -- attacking ends spawn protection
+		c.model:SetAttribute("Shield", 0)
+	end
 	c.token += 1
 	c.busy = t + mv.lock
 	setBlock(c, false)
@@ -374,8 +379,9 @@ function Combat.useMove(c, key: string, dir: Vector3, aim: any?)
 				target = c.root.Position + dir * b.dist
 			end
 			local off = Vector3.new(target.X - center.X, 0, target.Z - center.Z)
-			if off.Magnitude > 54 then
-				off = off.Unit * 54
+			local lim = c.session.radius
+			if off.Magnitude > lim then
+				off = off.Unit * lim
 			end
 			local p = Vector3.new(center.X + off.X, center.Y + 3 * c.scale + 0.2, center.Z + off.Z)
 			local cf = CFrame.lookAt(p, p + dir)

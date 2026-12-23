@@ -28,23 +28,40 @@ local blur: any = Instance.new("BlurEffect")
 blur.Size = 0
 blur.Parent = Lighting
 
-local MAPS = {
-	Garden = { clock = 16.4, bright = 2.6, ambient = C3(120, 112, 140), out = C3(150, 140, 160), atmo = { 0.26, C3(214, 200, 230), C3(255, 190, 150), 0.6, 1.4 }, bloom = { 0.7, 26, 1.25 }, sat = 0.18, con = 0.08, tint = C3(255, 248, 240) },
-	Neon = { clock = 0, bright = 1.6, ambient = C3(70, 60, 120), out = C3(70, 60, 130), atmo = { 0.34, C3(80, 50, 150), C3(255, 40, 160), 0.4, 2.2 }, bloom = { 1.25, 34, 0.95 }, sat = 0.25, con = 0.16, tint = C3(236, 236, 255) },
-	Crater = { clock = 18.1, bright = 1.8, ambient = C3(120, 62, 46), out = C3(130, 70, 50), atmo = { 0.42, C3(150, 60, 40), C3(255, 100, 40), 0.5, 2.6 }, bloom = { 1.15, 32, 1.0 }, sat = 0.2, con = 0.16, tint = C3(255, 236, 222) },
-	Frost = { clock = 7.2, bright = 2.1, ambient = C3(130, 150, 190), out = C3(150, 170, 205), atmo = { 0.36, C3(196, 218, 246), C3(150, 190, 240), 0.3, 1.9 }, bloom = { 0.6, 26, 1.4 }, sat = 0.05, con = 0.1, tint = C3(238, 246, 255) },
-	Citadel = { clock = 0, bright = 1.5, ambient = C3(86, 62, 130), out = C3(80, 60, 130), atmo = { 0.3, C3(90, 50, 150), C3(200, 60, 220), 0.4, 2 }, bloom = { 1.3, 36, 0.95 }, sat = 0.22, con = 0.18, tint = C3(246, 236, 255) },
-}
-function Cinema.lighting(id: string)
-	local m = MAPS[id] or MAPS.Garden
+local clouds: any = workspace.Terrain:FindFirstChildOfClass("Clouds") or Instance.new("Clouds")
+clouds.Parent = workspace.Terrain
+
+-- clean daylight; ultimates pull it down to night
+local DAY = { clock = 13.4, bright = 2.4, ambient = C3(118, 124, 140), out = C3(134, 142, 160), dens = 0.24, col = C3(200, 220, 246), decay = C3(130, 160, 206), haze = 1.1, bloom = 0.9, thr = 1.05, sat = 0.12, con = 0.08, tint = C3(255, 255, 255), exp = 0, cloud = C3(255, 255, 255) }
+local function apply(m, t: number)
+	local ti = TweenInfo.new(t, Enum.EasingStyle.Quad)
+	TweenService:Create(Lighting, ti, { Brightness = m.bright, Ambient = m.ambient, OutdoorAmbient = m.out, ExposureCompensation = m.exp }):Play()
+	TweenService:Create(atmo, ti, { Density = m.dens, Color = m.col, Decay = m.decay, Haze = m.haze }):Play()
+	TweenService:Create(bloom, ti, { Intensity = m.bloom, Threshold = m.thr }):Play()
+	TweenService:Create(grade, ti, { Saturation = m.sat, Contrast = m.con, TintColor = m.tint }):Play()
+	TweenService:Create(clouds, ti, { Color = m.cloud }):Play()
 	Lighting.ClockTime = m.clock
-	Lighting.Brightness = m.bright
-	Lighting.Ambient = m.ambient
-	Lighting.OutdoorAmbient = m.out
-	atmo.Density, atmo.Color, atmo.Decay, atmo.Glare, atmo.Haze = m.atmo[1], m.atmo[2], m.atmo[3], m.atmo[4], m.atmo[5]
-	bloom.Intensity, bloom.Size, bloom.Threshold = m.bloom[1], m.bloom[2], m.bloom[3]
-	rays.Intensity, rays.Spread = 0.08, 0.8
-	grade.Saturation, grade.Contrast, grade.TintColor = m.sat, m.con, m.tint
+end
+function Cinema.lighting()
+	bloom.Size = 30
+	rays.Intensity, rays.Spread = 0.05, 0.7
+	clouds.Cover, clouds.Density = 0.52, 0.6
+	atmo.Glare = 0
+	apply(DAY, 0.01)
+end
+
+-- the sky goes dark in the fighter's colour so the energy is all you see
+local dimId = 0
+Fx.dim = function(c: Color3, dur: number)
+	dimId += 1
+	local id = dimId
+	local K0 = Color3.new(0, 0, 0)
+	apply({ clock = 0, bright = 0.7, ambient = c:Lerp(K0, 0.72), out = c:Lerp(K0, 0.76), dens = 0.42, col = c:Lerp(K0, 0.72), decay = c:Lerp(K0, 0.35), haze = 2.6, bloom = 1.15, thr = 0.95, sat = 0.3, con = 0.24, tint = c:Lerp(Color3.new(1, 1, 1), 0.82), exp = -0.35, cloud = c:Lerp(K0, 0.6) }, 0.18)
+	task.delay(dur, function()
+		if id == dimId then
+			apply(DAY, 0.7)
+		end
+	end)
 end
 
 ----------------------------------------------------------------------
@@ -144,51 +161,6 @@ function Cinema.ultimate(model, total: number)
 			return CFrame.lookAt((cf * CFrame.new(3 * s, 4 * s + e * 3, 11 * s + e * 7)).Position, (cf * CFrame.new(0, 0, -8)).Position)
 		end, 80 },
 	})
-end
-
--- boss entrance: feet, slow rise, orbit to face, wide reveal
-function Cinema.boss(model, dur: number)
-	local root = model:FindFirstChild("HumanoidRootPart")
-	if not root then
-		return
-	end
-	local s = model:GetAttribute("Scale") or 1
-	local cf = CFrame.lookAlong(root.Position, Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z))
-	Cinema.play({
-		{ dur * 0.3, function(k)
-			local y = -2.4 * s + ease(k) * 4.4 * s
-			return CFrame.lookAt((cf * CFrame.new(1.6 * s, y, -5.5 * s)).Position, (cf * CFrame.new(0, y + 0.4 * s, 0)).Position)
-		end, 46 },
-		{ dur * 0.34, function(k)
-			local a = math.rad(-52 + 74 * k)
-			return CFrame.lookAt((cf * CFrame.Angles(0, a, 0) * CFrame.new(0, 1.7 * s, -5.6 * s)).Position, (cf * CFrame.new(0, 2.2 * s, 0)).Position)
-		end, 44 },
-		{ dur * 0.36, function(k)
-			local e = ease(k)
-			return CFrame.lookAt((cf * CFrame.new(-6 * s, -1.2 * s + e * 5, -(12 + e * 16) * s)).Position, (cf * CFrame.new(0, 1 * s, 0)).Position)
-		end, 64 },
-	})
-end
-
--- opening / versus sweep around the arena centre
-function Cinema.sweep(center: Vector3, dur: number)
-	Cinema.play({ { dur, function(k)
-		local a = math.rad(200 + 95 * k)
-		return CFrame.lookAt(center + Vector3.new(math.cos(a) * 46, 24 - k * 13, math.sin(a) * 46), center + Vector3.new(0, 5, 0))
-	end, 70 } })
-end
-
-function Cinema.victory(model, dur: number)
-	local root = model:FindFirstChild("HumanoidRootPart")
-	if not root then
-		return
-	end
-	local s = model:GetAttribute("Scale") or 1
-	Cinema.play({ { dur, function(k)
-		local cf = CFrame.lookAlong(root.Position, Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z))
-		local a = math.rad(-35 + 60 * ease(k))
-		return CFrame.lookAt((cf * CFrame.Angles(0, a, 0) * CFrame.new(0, -0.4 * s, -9 * s)).Position, cf.Position + Vector3.new(0, 1.5 * s, 0))
-	end, 52 } })
 end
 
 function Cinema.blur(size: number, t: number)

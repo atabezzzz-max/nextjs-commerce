@@ -100,6 +100,12 @@ local function particles(pos, o)
 	e.Rotation = NumberRange.new(0, 360)
 	e.RotSpeed = NumberRange.new(-120, 120)
 	e.Acceleration = o.acc or Vector3.zero
+	if o.streak then
+		-- long needles flying along their path
+		e.Orientation = Enum.ParticleOrientation.VelocityParallel
+		e.Squash = NumberSequence.new(o.streak)
+		e.Rotation, e.RotSpeed = NumberRange.new(0), NumberRange.new(0)
+	end
 	e.TimeScale = math.max(0.2, Fx.timeScale)
 	e.Rate = 0
 	e.Parent = a
@@ -289,7 +295,7 @@ function K.spikes(x, p)
 end
 
 -- one glowing crystal: grows, holds, shatters
-function K.shard(cf, h, w, c, c2, delay, dur)
+function K.shard(cf, h, w, c, c2, delay, dur): any
 	-- four fins that all rise to one point: reads as a sharp crystal from every side
 	for s = 0, 3 do
 		spawnPart("Wedge", V(w * 0.45, h, w / 2), cf, if s % 2 == 0 then c else c:Lerp(c2, 0.35), M.Glass, 0.05, dur, function(k, part, base)
@@ -713,7 +719,7 @@ function Fx.move(model, id: string, key: string, dir: Vector3)
 			local foot = p - V(0, 3 * s, 0)
 			local ground = workspace:Raycast(p, V(0, -30, 0), RaycastParams.new())
 			local gk = e[2]
-			if ground and gk ~= "slash" and gk ~= "punch" and gk ~= "cross" and gk ~= "stab" and gk ~= "burst" and gk ~= "cuts" then
+			if ground and gk ~= "slash" and gk ~= "punch" and gk ~= "cross" and gk ~= "stab" and gk ~= "burst" and gk ~= "cuts" and gk ~= "fan" then
 				foot = V(p.X, ground.Position.Y, p.Z)
 			end
 			local fn = K[gk]
