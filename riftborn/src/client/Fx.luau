@@ -135,7 +135,7 @@ local K = {}
 function K.slash(x, p)
 	local size, n = (p.size or 7), if p.full then 30 else 18
 	local arc = if p.full then 350 else 170
-	local plane = x.cf * CF(0, 3.1 * x.s, -1.2) * ANG(0, 0, rad(p.roll or 0))
+	local plane = x.cf * CF(0, 3.7 * x.s, -1.2) * ANG(0, 0, rad(p.roll or 0))
 	local dir = p.dir or 1
 	for layer = 1, 3 do
 		local r = size * (1 - (layer - 1) * 0.07)
@@ -165,7 +165,7 @@ end
 
 function K.punch(x, p)
 	local big = if p.big then 1.5 else 1
-	local at = x.cf * CF((p.side or 0) * 0.5, 3.6 * x.s + (p.y or 0), -4.6 * x.s)
+	local at = x.cf * CF((p.side or 0) * 0.4, 4.3 * x.s + (p.y or 0), -4.4 * x.s)
 	-- compressed air cone: three rings flying forward
 	for i = 0, 2 do
 		local r = (1.6 - i * 0.35) * big * x.s
@@ -194,7 +194,7 @@ end
 
 function K.stab(x, p)
 	local len = p.len or 9
-	local at = x.cf * CF(0.4, 3.3 * x.s, -len / 2 - 1)
+	local at = x.cf * CF(0.4, 4 * x.s, -len / 2 - 1)
 	for i = 1, 3 do
 		local w = ({ 1.5, 0.8, 0.3 })[i]
 		spawnPart("Block", V(w, w, len), at * ANG(0, 0, pi / 4), ({ x.c, x.c2, WHITE })[i], M.Neon, ({ 0.5, 0.2, 0 })[i], 0.22, function(k, part, base)
@@ -401,7 +401,7 @@ function K.cuts(x, p)
 			local cf = if root and p.kind == "punch" then CFrame.lookAlong(root.Position - V(0, 3 * x.s, 0), x.cf.LookVector) else x.cf
 			local at = cf * CF((math.random() - 0.5) * 2 * p.r, 3 * x.s + (math.random() - 0.4) * p.r * 1.2, -(p.off or 0) + (math.random() - 0.5) * p.r)
 			if p.kind == "punch" then
-				local y = { cf = at * CF(0, -3.6 * x.s, 4.6 * x.s), c = x.c, c2 = x.c2, s = x.s }
+				local y = { cf = at * CF(0, -4.3 * x.s, 4.4 * x.s), c = x.c, c2 = x.c2, s = x.s }
 				K.punch(y, {})
 				return
 			end
@@ -417,21 +417,49 @@ function K.cuts(x, p)
 	end
 end
 
+-- silhouettes cloned from the fighter's own meshes
+local ghosts = 0
 function K.after(x, p)
 	if not x.model then
 		return
 	end
-	local names = { "Head", "UpperTorso", "LowerTorso", "LeftUpperArm", "LeftLowerArm", "RightUpperArm", "RightLowerArm", "LeftUpperLeg", "LeftLowerLeg", "RightUpperLeg", "RightLowerLeg" }
 	for i = 1, p.n do
 		task.delay((i - 1) / p.n * (p.dur or 0.25), function()
-			for _, n in names do
-				local b = x.model:FindFirstChild(n)
-				if b then
-					spawnPart("Block", b.Size * 1.04, b.CFrame, if i % 2 == 0 then x.c else x.c2, M.Neon, 0.5, 0.36, function(k, part)
-						part.Transparency = 0.5 + k * 0.5
-					end)
+			if ghosts > 160 or not x.model.Parent then
+				return
+			end
+			local set = {}
+			for _, b in x.model:GetChildren() do
+				if b:GetAttribute("Main") and b:IsA("BasePart") then
+					local g = b:Clone()
+					for _, c in g:GetChildren() do
+						if not c:IsA("DataModelMesh") then
+							c:Destroy()
+						end
+					end
+					g.Anchored = true
+					g.CanCollide = false
+					g.CastShadow = false
+					g.Material = M.Neon
+					g.Color = if i % 2 == 0 then x.c else x.c2
+					g.Transparency = 0.55
+					g.CFrame = b.CFrame
+					g.Parent = folder
+					table.insert(set, g)
 				end
 			end
+			ghosts += #set
+			local t = 0
+			while t < 0.32 do
+				t += task.wait() * Fx.timeScale
+				for _, g in set do
+					g.Transparency = 0.55 + 0.45 * math.min(1, t / 0.32)
+				end
+			end
+			for _, g in set do
+				g:Destroy()
+			end
+			ghosts -= #set
 		end)
 	end
 end

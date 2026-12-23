@@ -7,6 +7,9 @@ Story mit Bossen, PvP 1 gegen 1, 8 Kämpfer. Alle Figuren, Maps und Namen sind e
 2. Zum Speichern: veröffentlichen, dann *Game Settings → Security → Enable Studio Access to API Services*.
 3. Gamepässe und Produkte im Creator Hub anlegen und die IDs in `ReplicatedStorage/Shared/Config` eintragen.
 
+## Glatte 3D-Modelle
+Die Kämpfer werden beim Start als echte Meshes geformt (`shared/Sculpt`). Im veröffentlichten Spiel muss dafür der Besitzer bei Roblox verifiziert sein und unter *Security* **Allow Mesh & Image APIs** einschalten. Ohne das nutzt das Spiel automatisch abgerundete Formen.
+
 ## Steuerung
 | Aktion | PC | Controller |
 |---|---|---|
@@ -16,6 +19,7 @@ Story mit Bossen, PvP 1 gegen 1, 8 Kämpfer. Alle Figuren, Maps und Namen sind e
 | Ausweichen | Q | B |
 | Blocken, kurz vor dem Treffer = Parieren | F (halten) | L2 |
 | Gegner anvisieren | R | R3 |
+| Pose zeigen | B | Steuerkreuz unten |
 
 Auf dem Handy gibt es Knöpfe.
 

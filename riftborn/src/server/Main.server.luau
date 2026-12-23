@@ -688,7 +688,9 @@ Act.OnServerEvent:Connect(function(player, kind, a, b)
 	if menu[kind] then
 		menu[kind](player, a)
 	elseif pr.c and not pr.c.gone then
-		if kind == "Block" then
+		if kind == "Emote" then
+			Combat.send(pr.c.session, "Emote", pr.c.model)
+		elseif kind == "Block" then
 			Combat.block(pr.c, a == true)
 		elseif actions[kind] and typeof(a) == "Vector3" and a == a and a.Magnitude < 10 then
 			actions[kind](player, pr.c, a, b)

@@ -219,6 +219,12 @@ function do_.block(on)
 		Act:FireServer("Block", on)
 	end
 end
+function do_.emote()
+	if free() and hum.MoveDirection.Magnitude < 0.1 then
+		Animator.play(char, def.flourish)
+		Act:FireServer("Emote")
+	end
+end
 function do_.lock()
 	if Cinema.target then
 		Cinema.target = nil
@@ -240,6 +246,7 @@ local KEYS = {
 	[Enum.KeyCode.One] = function() do_.skill(1) end, [Enum.KeyCode.Two] = function() do_.skill(2) end, [Enum.KeyCode.Three] = function() do_.skill(3) end,
 	[Enum.KeyCode.ButtonX] = function() do_.attack() end, [Enum.KeyCode.ButtonY] = function() do_.skill(1) end, [Enum.KeyCode.ButtonB] = function() do_.dash() end, [Enum.KeyCode.ButtonR1] = function() do_.skill(2) end, [Enum.KeyCode.ButtonL1] = function() do_.skill(3) end, [Enum.KeyCode.ButtonR2] = function() do_.ult() end, [Enum.KeyCode.ButtonR3] = function() do_.lock() end,
 	[Enum.KeyCode.Q] = function() do_.dash() end, [Enum.KeyCode.G] = function() do_.ult() end, [Enum.KeyCode.R] = function() do_.lock() end,
+	[Enum.KeyCode.B] = function() do_.emote() end, [Enum.KeyCode.DPadDown] = function() do_.emote() end,
 	[Enum.KeyCode.F] = function() do_.block(true) end, [Enum.KeyCode.ButtonL2] = function() do_.block(true) end,
 }
 UIS.InputBegan:Connect(function(i, processed)
@@ -292,8 +299,9 @@ local function outline(m)
 	local h = Instance.new("Highlight")
 	h.FillTransparency = 1
 	h.FillColor = Color3.new(1, 1, 1)
-	h.OutlineColor = Color3.fromRGB(12, 6, 22)
-	h.OutlineTransparency = 0.1
+	-- thin rim light in the fighter's colour keeps dark gear readable
+	h.OutlineColor = F.get(m:GetAttribute("Fighter") or "Kairo").color:Lerp(Color3.new(0, 0, 0), 0.25)
+	h.OutlineTransparency = 0.45
 	h.DepthMode = Enum.HighlightDepthMode.Occluded
 	h.Parent = m
 	outlines[m] = h
@@ -339,6 +347,10 @@ RunService.Heartbeat:Connect(function(dt)
 				c = F.get(m:GetAttribute("Fighter")).color
 			elseif not c and (m:GetAttribute("Ult") or 0) >= Config.UltMax then
 				c = F.get(m:GetAttribute("Fighter")).color
+			end
+			if m:GetAttribute("Rank") ~= "minion" then
+				-- dark mist rolling off the boots
+				Fx.particles(r.Position - Vector3.new(0, 2.7 * s, 0), { tex = "smoke", n = 1, c0 = F.get(m:GetAttribute("Fighter")).color:Lerp(Color3.new(0, 0, 0), 0.72), size = 1.6 * s, size1 = 4 * s, speed = 2.4, life = 1.5, t0 = 0.55, glow = 0.15, spread = Vector2.new(80, 80) })
 			end
 			if c then
 				Fx.particles(r.Position - Vector3.new(0, 2 * s, 0), { tex = "fire", n = 3, c0 = c:Lerp(Color3.new(1, 1, 1), 0.4), c1 = c, size = 2.6 * s, speed = 7 * s, life = 0.6, t0 = 0.45, spread = Vector2.new(35, 35), acc = Vector3.new(0, 9, 0) })
@@ -423,6 +435,19 @@ function on.Move(model, id, key, dir)
 		return
 	end
 	playMove(model, id, key, dir)
+end
+function on.Emote(model)
+	if model and model ~= char then
+		Animator.play(model, F.get(model:GetAttribute("Fighter")).flourish)
+	end
+end
+Animator.onStep = function(s)
+	-- heavy fighters are felt before they are seen
+	local d = (s.root.Position - workspace.CurrentCamera.CFrame.Position).Magnitude
+	if s.scale > 1.4 and d < 70 then
+		Fx.shake(0.16 * s.scale * (1 - d / 70))
+		Fx.particles(s.root.Position - Vector3.new(0, 3 * s.scale, 0), { tex = "smoke", n = 5, c0 = Color3.fromRGB(120, 112, 118), size = s.scale, size1 = 3 * s.scale, speed = 8, life = 0.7, t0 = 0.6, glow = 0, spread = Vector2.new(180, 10) })
+	end
 end
 function on.Dash(model, dir)
 	if not model or model == char then
@@ -577,6 +602,13 @@ function on.Round(n, s1, s2, ma, mb, time)
 	Cinema.sweep((ma:GetPivot().Position + mb:GetPivot().Position) / 2 - Vector3.new(0, 3, 0), 1.9)
 	UI.letterbox(true)
 	task.delay(1.9, UI.letterbox, false)
+	-- both fighters show off before the bell
+	for i, m in { ma, mb } do
+		task.delay(i * 0.25, function()
+			local d = F.get(m:GetAttribute("Fighter") or "Kairo")
+			Animator.play(m, d.flourish, 1.15)
+		end)
+	end
 	task.wait(0.4)
 	UI.banner(if s1 == Config.RoundsToWin - 1 and s2 == s1 then "FINAL ROUND" else "ROUND " .. n, Color3.fromRGB(255, 200, 80), 1.2)
 end

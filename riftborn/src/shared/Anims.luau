@@ -124,8 +124,8 @@ C.slashUp = { len = 0.46, keys = {
 } }
 C.slashDown = { len = 0.54, keys = {
 	K(0.13, { Root = { 14, -14, 0, 0, 0.45, -0.1 }, Waist = { 12, 0, 0 }, Neck = { -8, 12, 0 }, RS = { 186, 0, 10 }, RE = { 50, 0, 0 }, Weapon = { -10, 0, 0 }, LS = { 176, 0, -6 }, LE = { 56, 0, 0 }, RH = { 40, 0, 4 }, RK = { -70, 0, 0 }, LH = { 0, 0, -4 }, LK = { -34, 0, 0 } }),
-	K(0.22, merge(LEAD_L, { Root = { -34, 6, 0, 0, -0.8, -1.2 }, Waist = { -18, 0, 0 }, Neck = { 40, 0, 0 }, RS = { 62, 0, -8 }, RE = { 6, 0, 0 }, Weapon = { -78, 0, 0 }, LS = { 60, 0, 12 }, LE = { 10, 0, 0 } }), "snap"),
-	K(0.4, merge(LEAD_L, { Root = { -34, 6, 0, 0, -0.85, -1.2 }, Waist = { -18, 0, 0 }, Neck = { 40, 0, 0 }, RS = { 48, 0, -8 }, RE = { 8, 0, 0 }, Weapon = { -80, 0, 0 }, LS = { 48, 0, 12 }, LE = { 12, 0, 0 } })),
+	K(0.22, merge(LEAD_L, { Root = { -34, 6, 0, 0, -0.8, -1.2 }, Waist = { -18, 0, 0 }, Neck = { 40, 0, 0 }, RS = { 92, 0, -8 }, RE = { 6, 0, 0 }, Weapon = { -78, 0, 0 }, LS = { 90, 0, 12 }, LE = { 10, 0, 0 } }), "snap"),
+	K(0.4, merge(LEAD_L, { Root = { -34, 6, 0, 0, -0.85, -1.2 }, Waist = { -18, 0, 0 }, Neck = { 40, 0, 0 }, RS = { 80, 0, -8 }, RE = { 8, 0, 0 }, Weapon = { -80, 0, 0 }, LS = { 78, 0, 12 }, LE = { 12, 0, 0 } })),
 } }
 C.thrust = { len = 0.46, keys = {
 	K(0.1, merge(LEAD_R, { Root = { -2, -64, 0, 0, -0.4, 0.4 }, Neck = { 2, 58, 0 }, RS = { -30, 0, 26 }, RE = { 112, 0, 0 }, Weapon = { -92, 0, 0 }, LS = { 84, 0, -40 }, LE = { 6, 0, 0 } })),
@@ -158,8 +158,8 @@ C.heavyL = { len = 0.62, keys = {
 } }
 C.overhead = { len = 0.8, keys = {
 	K(0.24, { Root = { 20, 0, 0, 0, 0.6, 0.2 }, Waist = { 18, 0, 0 }, Neck = { -20, 0, 0 }, RS = { 196, 0, -8 }, RE = { 44, 0, 0 }, Weapon = { -30, 0, 0 }, LS = { 196, 0, 8 }, LE = { 44, 0, 0 }, RH = { 56, 0, 6 }, RK = { -86, 0, 0 }, LH = { -6, 0, -6 }, LK = { -40, 0, 0 } }),
-	K(0.34, merge(WIDE, { Root = { -44, 0, 0, 0, -1.0, -1.1 }, Waist = { -24, 0, 0 }, Neck = { 50, 0, 0 }, RS = { 58, 0, -10 }, RE = { 4, 0, 0 }, Weapon = { -80, 0, 0 }, LS = { 58, 0, 10 }, LE = { 4, 0, 0 }, LH = { 78, 0, -22 }, LK = { -84, 0, 0 }, RH = { 40, 0, 24 }, RK = { -88, 0, 0 } }), "snap"),
-	K(0.6, merge(WIDE, { Root = { -44, 0, 0, 0, -1.05, -1.1 }, Waist = { -24, 0, 0 }, Neck = { 50, 0, 0 }, RS = { 54, 0, -10 }, RE = { 6, 0, 0 }, Weapon = { -80, 0, 0 }, LS = { 54, 0, 10 }, LE = { 6, 0, 0 }, LH = { 78, 0, -22 }, LK = { -86, 0, 0 }, RH = { 40, 0, 24 }, RK = { -90, 0, 0 } })),
+	K(0.34, merge(WIDE, { Root = { -44, 0, 0, 0, -1.0, -1.1 }, Waist = { -24, 0, 0 }, Neck = { 50, 0, 0 }, RS = { 106, 0, -12 }, RE = { 4, 0, 0 }, Weapon = { -78, 0, 0 }, LS = { 106, 0, 12 }, LE = { 4, 0, 0 }, LH = { 78, 0, -22 }, LK = { -84, 0, 0 }, RH = { 40, 0, 24 }, RK = { -88, 0, 0 } }), "snap"),
+	K(0.6, merge(WIDE, { Root = { -44, 0, 0, 0, -1.05, -1.1 }, Waist = { -24, 0, 0 }, Neck = { 50, 0, 0 }, RS = { 100, 0, -12 }, RE = { 6, 0, 0 }, Weapon = { -78, 0, 0 }, LS = { 100, 0, 12 }, LE = { 6, 0, 0 }, LH = { 78, 0, -22 }, LK = { -86, 0, 0 }, RH = { 40, 0, 24 }, RK = { -90, 0, 0 } })),
 } }
 
 -- magic / utility ---------------------------------------------------------------
@@ -213,6 +213,47 @@ C.charge = { len = 1.2, keys = { -- ultimate power-up pose
 	K(0.8, merge(WIDE, { Root = { -24, 0, 0, 0, -0.7, 0 }, Waist = { -16, 0, 0 }, Neck = { 18, 0, 0 }, RS = { 24, 0, 26 }, RE = { 124, 0, 0 }, LS = { 24, 0, -26 }, LE = { 124, 0, 0 } }), "lin"),
 	K(0.95, { Root = { 12, 0, 0, 0, 0.5, 0 }, Waist = { 14, 0, 0 }, Neck = { 6, 0, 0 }, RS = { 0, 0, 58 }, RE = { 14, 0, 0 }, LS = { 0, 0, -58 }, LE = { 14, 0, 0 }, LH = { 6, 0, -12 }, LK = { -14, 0, 0 }, RH = { 22, 0, 12 }, RK = { -44, 0, 0 } }, "snap"),
 } }
+-- attitude: idle flourishes, taunts, entrances ------------------------------------------
+C.fKnuckles = { len = 2.1, keys = {
+	K(0.45, { Root = { -2, 0, 0, 0, 0, 0 }, Waist = { -4, 0, 0 }, Neck = { -10, -16, 14 }, LS = { 62, 0, 42 }, LE = { 98, 0, 0 }, RS = { 62, 0, -42 }, RE = { 98, 0, 0 } }, "io"),
+	K(0.8, { Root = { -2, 0, 0, 0, 0, 0 }, Waist = { -8, 0, 0 }, Neck = { -6, 16, -20 }, LS = { 66, 0, 46 }, LE = { 104, 0, 0 }, RS = { 66, 0, -46 }, RE = { 104, 0, 0 } }, "snap"),
+	K(1.2, { Root = { 2, 0, 0, 0, 0, 0 }, Waist = { 6, 0, 0 }, Neck = { 10, 0, 0 }, LS = { 4, 0, -34 }, LE = { 30, 0, 0 }, RS = { 4, 0, 34 }, RE = { 30, 0, 0 } }, "io"),
+	K(1.6, { Root = { 2, 0, 0, 0, 0, 0 }, Waist = { 8, 0, 0 }, Neck = { 12, 0, 0 }, LS = { 0, 0, -38 }, LE = { 26, 0, 0 }, RS = { 0, 0, 38 }, RE = { 26, 0, 0 } }, "io"),
+} }
+C.fBlade = { len = 2.2, keys = {
+	K(0.35, { Root = { 0, -30, 0, 0, 0, 0 }, Neck = { 4, 30, 0 }, RS = { 70, 0, 30 }, RE = { 30, 0, 0 }, Weapon = { -60, 0, 0 }, LS = { 0, 0, -14 }, LE = { 30, 0, 0 } }, "io"),
+	K(0.95, { Root = { 0, -24, 0, 0, 0, 0 }, Neck = { 4, 26, 0 }, RS = { 64, 0, 34 }, RE = { 36, 0, 0 }, Weapon = { -780, 0, 0 }, LS = { 0, 0, -14 }, LE = { 30, 0, 0 } }, "io"),
+	K(1.25, { Root = { -4, 20, 0, 0, 0, 0 }, Neck = { -4, -24, 0 }, RS = { -28, 0, 30 }, RE = { 8, 0, 0 }, Weapon = { -800, 0, 0 }, LS = { 40, 0, 20 }, LE = { 100, 0, 0 } }, "snap"),
+	K(1.75, { Root = { -4, 22, 0, 0, 0, 0 }, Neck = { -8, -26, 0 }, RS = { -30, 0, 32 }, RE = { 8, 0, 0 }, Weapon = { -800, 0, 0 }, LS = { 40, 0, 20 }, LE = { 102, 0, 0 } }, "lin"),
+} }
+C.fShoulder = { len = 2.6, keys = {
+	K(0.5, { Root = { 2, 14, 0, 0, 0, 0 }, Waist = { 4, 0, 0 }, Neck = { 0, -16, 0 }, RS = { 60, 0, 10 }, RE = { 128, 0, 0 }, Weapon = { 34, 0, 0 }, LS = { -8, 0, -18 }, LE = { 30, 0, 0 } }, "io"),
+	K(1.1, { Root = { 2, 10, 2, 0, 0, 0 }, Waist = { 6, 0, 0 }, Neck = { 8, -10, 12 }, RS = { 56, 0, 12 }, RE = { 132, 0, 0 }, Weapon = { 38, 0, 0 }, LS = { 60, 0, -40 }, LE = { 20, 0, 0 } }, "io"),
+	K(1.6, { Root = { 2, 10, 2, 0, 0, 0 }, Waist = { 6, 0, 0 }, Neck = { 10, -10, -12 }, RS = { 56, 0, 12 }, RE = { 132, 0, 0 }, Weapon = { 38, 0, 0 }, LS = { 74, 0, -44 }, LE = { 6, 0, 0 } }, "snap"),
+	K(2.1, { Root = { 2, 10, 2, 0, 0, 0 }, Waist = { 6, 0, 0 }, Neck = { 10, -10, -12 }, RS = { 56, 0, 12 }, RE = { 132, 0, 0 }, Weapon = { 38, 0, 0 }, LS = { 74, 0, -44 }, LE = { 10, 0, 0 } }, "lin"),
+} }
+C.fHop = { len = 1.7, keys = {
+	K(0.2, { Root = { 0, -30, 0, 0, 0.35, 0 }, Neck = { 0, 28, 12 }, LS = { 30, 0, -26 }, LE = { 60, 0, 0 }, RS = { 10, 0, 26 }, RE = { 60, 0, 0 } }, "out"),
+	K(0.4, { Root = { -8, -34, 0, 0, 0, 0 }, Neck = { 6, 34, -14 }, LS = { 34, 0, -20 }, LE = { 84, 0, 0 }, RS = { 14, 0, 20 }, RE = { 90, 0, 0 } }, "out"),
+	K(0.6, { Root = { 0, -30, 0, 0, 0.35, 0 }, Neck = { 0, 28, -12 }, LS = { 26, 0, -30 }, LE = { 50, 0, 0 }, RS = { 8, 0, 30 }, RE = { 50, 0, 0 } }, "out"),
+	K(0.85, { Root = { 4, -20, 0, 0, 0, 0 }, Neck = { 0, 20, 0 }, RH = { 80, 0, 20 }, RK = { -30, 0, 0 }, LS = { 40, 0, -40 }, LE = { 70, 0, 0 }, RS = { -20, 0, 40 }, RE = { 50, 0, 0 } }, "snap"),
+	K(1.1, { Root = { 4, -20, 0, 0, 0, 0 }, Neck = { 0, 20, 0 }, RH = { 84, 0, 20 }, RK = { -96, 0, 0 }, LS = { 40, 0, -40 }, LE = { 70, 0, 0 }, RS = { -20, 0, 40 }, RE = { 50, 0, 0 } }, "io"),
+} }
+C.fTwirl = { len = 2.0, keys = {
+	K(0.3, { Root = { -8, 0, 0, 0, 0, 0 }, Neck = { 14, 0, 0 }, LS = { 40, 0, -50 }, LE = { 70, 0, 0 }, RS = { 40, 0, 50 }, RE = { 70, 0, 0 } }, "io"),
+	K(1.0, { Root = { -6, 8, 0, 0, 0, 0 }, Neck = { 12, -10, 16 }, LS = { 36, 0, -54 }, LE = { 78, 0, 0 }, RS = { 36, 0, 54 }, RE = { 78, 0, 0 }, Weapon = { 700, 0, 0 }, Weapon2 = { -740, 0, 0 } }, "io"),
+	K(1.3, { Root = { -18, 0, 0, 0, 0, 0 }, Neck = { 26, 0, 0 }, LS = { 70, 0, 34 }, LE = { 96, 0, 0 }, RS = { 70, 0, -34 }, RE = { 96, 0, 0 }, Weapon = { 700, 0, 30 }, Weapon2 = { -740, 0, -30 } }, "snap"),
+	K(1.65, { Root = { -18, 0, 0, 0, 0, 0 }, Neck = { 22, 0, -10 }, LS = { 70, 0, 34 }, LE = { 98, 0, 0 }, RS = { 70, 0, -34 }, RE = { 98, 0, 0 }, Weapon = { 700, 0, 30 }, Weapon2 = { -740, 0, -30 } }, "lin"),
+} }
+C.fOrbit = { len = 2.6, keys = {
+	K(0.6, { Root = { 6, 0, 0, 0, 0.7, 0 }, Waist = { 6, 0, 0 }, Neck = { 14, 0, 0 }, LS = { 60, 0, -70 }, LE = { 20, 0, 0 }, RS = { 60, 0, 70 }, RE = { 20, 0, 0 } }, "io"),
+	K(1.3, { Root = { 0, 0, 0, 0, 0.9, 0 }, Waist = { 0, 0, 0 }, Neck = { -4, 0, 18 }, LS = { 88, 0, 10 }, LE = { 60, 0, 0 }, RS = { 88, 0, -10 }, RE = { 60, 0, 0 } }, "io"),
+	K(1.9, { Root = { 4, 0, 0, 0, 0.8, 0 }, Waist = { 8, 0, 0 }, Neck = { 10, 0, -14 }, LS = { 20, 0, -80 }, LE = { 30, 0, 0 }, RS = { 20, 0, 80 }, RE = { 30, 0, 0 } }, "io"),
+} }
+C.land = { len = 0.34, keys = {
+	K(0.07, { Root = { -20, 0, 0, 0, 0, 0 }, Waist = { -14, 0, 0 }, Neck = { 20, 0, 0 }, LH = { 74, 0, -16 }, LK = { -100, 0, 0 }, RH = { 30, 0, 16 }, RK = { -88, 0, 0 }, LS = { 30, 0, -40 }, LE = { 30, 0, 0 }, RS = { -30, 0, 40 }, RE = { 20, 0, 0 } }, "out"),
+	K(0.16, { Root = { -16, 0, 0, 0, 0, 0 }, Waist = { -10, 0, 0 }, Neck = { 16, 0, 0 }, LH = { 60, 0, -14 }, LK = { -82, 0, 0 }, RH = { 24, 0, 14 }, RK = { -70, 0, 0 }, LS = { 34, 0, -34 }, LE = { 40, 0, 0 }, RS = { -20, 0, 34 }, RE = { 30, 0, 0 } }, "lin"),
+} }
 -- reactions -----------------------------------------------------------------------
 C.hitA = { len = 0.34, keys = {
 	K(0.05, { Root = { 16, 28, -6, 0, -0.1, 0.4 }, Waist = { 14, 10, 0 }, Neck = { 22, 26, 10 }, RS = { -26, 0, 44 }, RE = { 40, 0, 0 }, LS = { 30, 0, -40 }, LE = { 50, 0, 0 } }, "snap"),
@@ -224,13 +265,13 @@ C.hitB = { len = 0.34, keys = {
 } }
 C.launched = { len = 0.95, keys = {
 	K(0.12, { Root = { 62, 20, 0, 0, 0.2, 0 }, Waist = { 26, 0, 0 }, Neck = { 30, 0, 0 }, RS = { 120, 0, 40 }, RE = { 20, 0, 0 }, LS = { 120, 0, -40 }, LE = { 20, 0, 0 }, LH = { 50, 0, -10 }, LK = { -30, 0, 0 }, RH = { 24, 0, 14 }, RK = { -60, 0, 0 } }, "snap"),
-	K(0.5, { Root = { 84, 40, 0, 0, -1.5, 0 }, Waist = { 10, 0, 0 }, Neck = { 10, 0, 0 }, RS = { 150, 0, 50 }, RE = { 10, 0, 0 }, LS = { 150, 0, -50 }, LE = { 10, 0, 0 }, LH = { 30, 0, -10 }, LK = { -40, 0, 0 }, RH = { 10, 0, 14 }, RK = { -20, 0, 0 } }, "lin"),
+	K(0.5, { Root = { 84, 40, 0, 0, -2.2, 0 }, Waist = { 10, 0, 0 }, Neck = { 10, 0, 0 }, RS = { 150, 0, 50 }, RE = { 10, 0, 0 }, LS = { 150, 0, -50 }, LE = { 10, 0, 0 }, LH = { 30, 0, -10 }, LK = { -40, 0, 0 }, RH = { 10, 0, 14 }, RK = { -20, 0, 0 } }, "lin"),
 	K(0.78, merge(TUCK, { Root = { -20, 0, 0, 0, -1.2, 0 }, Neck = { 20, 0, 0 }, RS = { 50, 0, 20 }, RE = { 20, 0, 0 }, LS = { 40, 0, -20 }, LE = { 60, 0, 0 } })),
 } }
 C.ko = { len = 60, keys = {
 	K(0.14, { Root = { 40, 26, 0, 0, 0, 0.4 }, Waist = { 26, 0, 0 }, Neck = { 34, 0, 0 }, RS = { 60, 0, 60 }, RE = { 20, 0, 0 }, LS = { 60, 0, -60 }, LE = { 20, 0, 0 }, LH = { 30, 0, -8 }, LK = { -60, 0, 0 }, RH = { 10, 0, 8 }, RK = { -50, 0, 0 } }, "snap"),
-	K(0.6, { Root = { 88, 14, 0, 0, -1.95, 0.8 }, Waist = { 2, 0, 0 }, Neck = { 4, 40, 0 }, RS = { 40, 0, 88 }, RE = { 24, 0, 0 }, LS = { 150, 0, -30 }, LE = { 40, 0, 0 }, LH = { 4, 0, -16 }, LK = { -4, 0, 0 }, RH = { 40, 0, 12 }, RK = { -70, 0, 0 } }, "lin"),
-	K(60, { Root = { 88, 14, 0, 0, -1.95, 0.8 }, Waist = { 2, 0, 0 }, Neck = { 4, 40, 0 }, RS = { 40, 0, 88 }, RE = { 24, 0, 0 }, LS = { 150, 0, -30 }, LE = { 40, 0, 0 }, LH = { 4, 0, -16 }, LK = { -4, 0, 0 }, RH = { 40, 0, 12 }, RK = { -70, 0, 0 } }),
+	K(0.6, { Root = { 88, 14, 0, 0, -2.52, 0.8 }, Waist = { 2, 0, 0 }, Neck = { 4, 40, 0 }, RS = { 40, 0, 88 }, RE = { 24, 0, 0 }, LS = { 150, 0, -30 }, LE = { 40, 0, 0 }, LH = { 4, 0, -16 }, LK = { -4, 0, 0 }, RH = { 40, 0, 12 }, RK = { -70, 0, 0 } }, "lin"),
+	K(60, { Root = { 88, 14, 0, 0, -2.52, 0.8 }, Waist = { 2, 0, 0 }, Neck = { 4, 40, 0 }, RS = { 40, 0, 88 }, RE = { 24, 0, 0 }, LS = { 150, 0, -30 }, LE = { 40, 0, 0 }, LH = { 4, 0, -16 }, LK = { -4, 0, 0 }, RH = { 40, 0, 12 }, RK = { -70, 0, 0 } }),
 } }
 C.dash = { len = 0.32, keys = {
 	K(0.06, { Root = { -44, 0, 0, 0, -0.5, 0 }, Neck = { 42, 0, 0 }, RS = { -62, 0, 16 }, RE = { 12, 0, 0 }, LS = { -62, 0, -16 }, LE = { 12, 0, 0 }, LH = { 66, 0, -4 }, LK = { -84, 0, 0 }, RH = { -44, 0, 4 }, RK = { -24, 0, 0 } }, "snap"),
@@ -275,7 +316,9 @@ end
 local EASE = {
 	lin = function(k) return k end,
 	out = function(k) return 1 - (1 - k) ^ 2.2 end,
-	snap = function(k) return 1 - (1 - k) ^ 4 end,
+	io = function(k) return k * k * (3 - 2 * k) end,
+	-- fast hit with a little overshoot that settles
+	snap = function(k) return 1 - (1 - k) ^ 4 + 0.09 * math.sin(math.pi * math.min(1, k * 1.1)) * k end,
 }
 Anims.JointNames = { "Root", "Waist", "Neck", "LS", "LE", "RS", "RE", "LH", "LK", "RH", "RK", "Weapon", "Weapon2" }
 
@@ -287,31 +330,32 @@ function Anims.toCFrames(pose)
 	return out
 end
 
+-- overlap: hips fire first, then spine, shoulder, elbow, weapon. This is what makes strikes whip.
+local LAG = { Waist = 0.008, Neck = 0.022, LS = 0.012, RS = 0.012, LE = 0.026, RE = 0.026, Weapon = 0.036, Weapon2 = 0.036, LK = 0.012, RK = 0.012 }
+
 -- returns raw pose at time t (seconds in clip time) blended from/to the stance
 function Anims.sample(clip, t: number, stance)
-	if clip.loopFrom and t > clip.loopTo then
-		local span = clip.loopTo - clip.loopFrom
-		if t < clip.loopEnd then
-			t = clip.loopFrom + (t - clip.loopFrom) % span
-		end
-	end
 	local keys = clip.keys
-	local prevT, prev = 0, stance
-	local nextT, nxt, ease = clip.len, stance, "out"
-	for _, k in keys do
-		if t <= k.t then
-			nextT, nxt, ease = k.t, k.pose, k.ease
-			break
-		end
-		prevT, prev = k.t, k.pose
-	end
-	local k = EASE[ease](math.clamp((t - prevT) / math.max(nextT - prevT, 1e-3), 0, 1))
 	local out = {}
 	for _, j in Anims.JointNames do
+		local tj = math.max(0, t - (LAG[j] or 0))
+		if clip.loopFrom and tj > clip.loopTo and tj < clip.loopEnd then
+			tj = clip.loopFrom + (tj - clip.loopFrom) % (clip.loopTo - clip.loopFrom)
+		end
+		local prevT, prev = 0, stance
+		local nextT, nxt, ease = clip.len, stance, "io"
+		for _, k in keys do
+			if tj <= k.t then
+				nextT, nxt, ease = k.t, k.pose, k.ease
+				break
+			end
+			prevT, prev = k.t, k.pose
+		end
+		local k = EASE[ease](math.clamp((tj - prevT) / math.max(nextT - prevT, 1e-3), 0, 1))
 		local a = prev[j] or stance[j]
 		local b = nxt[j] or stance[j]
 		-- unwind full turns when returning to stance
-		if j == "Root" and nxt == stance and a and math.abs(a[1]) + math.abs(a[2]) > 180 then
+		if nxt == stance and a and (j == "Root" or j == "Weapon" or j == "Weapon2") and math.abs(a[1]) + math.abs(a[2]) > 180 then
 			a = { (a[1] + 180) % 360 - 180, (a[2] + 180) % 360 - 180, a[3], a[4] or 0, a[5] or 0, a[6] or 0 }
 		end
 		out[j] = lerpV(a, b, k)
@@ -319,41 +363,103 @@ function Anims.sample(clip, t: number, stance)
 	return out
 end
 
--- locomotion: phase in radians, amount 0..1, run 0..1, local move direction
-function Anims.locomotion(stance, phase: number, amount: number, t: number, fwd: number, side: number, floaty: boolean?)
-	local breathe = math.sin(t * 2.4)
+-- gaits: every fighter moves differently
+local GAIT = {
+	march = function(s, c, f, d) return {
+		Root = { -15 * f, 9 * s, -7 * d + 2 * c, 0, 0, 0 }, Waist = { -7 * f, -18 * s, 0 }, Neck = { 16 * f, 9 * s, 0 },
+		LS = { -4 - 48 * s, 0, -12 }, LE = { 82 + 18 * s, 0, 0 }, RS = { -4 + 48 * s, 0, 12 }, RE = { 82 - 18 * s, 0, 0 } }, 50, 46 end,
+	ninja = function(s, c, f, d) return {
+		Root = { -34 * f, 6 * s, -12 * d, 0, -0.1, 0 }, Waist = { -16 * f, -8 * s, 0 }, Neck = { 44 * f, 3 * s, 0 },
+		LS = { -58 + 5 * s, 0, -24 }, LE = { 16, 0, 0 }, RS = { -58 - 5 * s, 0, 24 }, RE = { 16, 0, 0 }, Weapon = { -96, 0, 14 }, Weapon2 = { -96, 0, -14 } }, 64, 58 end,
+	sprint = function(s, c, f, d) return {
+		Root = { -22 * f, 12 * s, -10 * d, 0, 0, 0 }, Waist = { -8 * f, -24 * s, 0 }, Neck = { 24 * f, 12 * s, 0 },
+		LS = { 4 - 74 * s, 0, -8 }, LE = { 96 + 14 * s, 0, 0 }, RS = { 4 + 74 * s, 0, 8 }, RE = { 96 - 14 * s, 0, 0 } }, 70, 66 end,
+	stomp = function(s, c, f, d) return {
+		Root = { -9 * f, 13 * s, 6 * c - 4 * d, 0.1 * c, 0, 0 }, Waist = { -8 * f, -22 * s, -4 * c }, Neck = { 14 * f, 10 * s, 0 },
+		LS = { 4 - 32 * s, 0, -30 }, LE = { 46, 0, 0 }, RS = { 4 + 32 * s, 0, 30 }, RE = { 46, 0, 0 } }, 36, 40 end,
+	drag = function(s, c, f, d) return { -- greatsword trails behind, shoulder leads
+		Root = { -22 * f, 24 + 7 * s, -8 * d, 0, 0, 0 }, Waist = { -8 * f, 10 - 10 * s, 0 }, Neck = { 24 * f, -32 + 4 * s, 0 },
+		LS = { 10 - 44 * s, 0, -14 }, LE = { 70, 0, 0 }, RS = { -44 + 5 * s, 0, 24 }, RE = { 12, 0, 0 }, Weapon = { -118, 0, 12 } }, 50, 48 end,
+}
+
+-- locomotion: phase in radians, amount 0..1, local move direction
+function Anims.locomotion(stance, phase: number, amount: number, t: number, fwd: number, side: number, floaty: boolean?, gait: string?)
 	local out = {}
 	for _, j in Anims.JointNames do
 		out[j] = lerpV(stance[j], stance[j], 0)
 	end
 	local rest = 1 - amount
-	out.Root[5] += breathe * 0.045 * rest + (if floaty then math.sin(t * 1.9) * 0.18 else 0)
-	out.Waist[1] += breathe * 1.8 * rest
-	out.LS[1] += breathe * 3 * rest
-	out.RS[1] -= breathe * 3 * rest
-	out.Neck[1] -= breathe * 1.5
+	-- idle: breathing travels up the body, weight slowly shifts, hands never freeze
+	local br, sh = math.sin(t * 1.9), math.sin(t * 0.63)
+	out.Root[5] += (if floaty then math.sin(t * 1.5) * 0.16 else 0)
+	out.Root[3] += sh * 1.6 * rest
+	out.Root[4] += sh * 0.05 * rest
+	out.Root[2] += math.sin(t * 0.41) * 3 * rest
+	out.Waist[1] += math.sin(t * 1.9 - 0.4) * 2.2 * rest
+	out.Waist[3] -= sh * 1.6 * rest
+	out.LS[1] += math.sin(t * 1.9 - 0.9) * 3.4 * rest
+	out.RS[1] += math.sin(t * 1.9 - 1.1) * 3.4 * rest
+	out.LS[3] -= br * 1.6 * rest
+	out.RS[3] += br * 1.6 * rest
+	out.LE[1] += math.sin(t * 1.3) * 4 * rest
+	out.RE[1] += math.sin(t * 1.3 + 1) * 4 * rest
+	out.Weapon[1] += math.sin(t * 1.5) * 3 * rest
+	out.Neck[1] -= br * 1.4 * rest
 	if amount > 0.01 then
 		local s, c = math.sin(phase), math.cos(phase)
-		local run = {
-			Root = { -16 * fwd, 8 * s, -8 * side, 0, -0.22 + math.abs(c) * 0.26, 0 },
-			Waist = { -5 * fwd, -14 * s, 0 },
-			Neck = { 14 * fwd, 6 * s, 0 },
-			LS = { -8 - 56 * s * 1, 0, -10 }, LE = { 74 + 16 * s, 0, 0 },
-			RS = { -8 + 56 * s * 1, 0, 10 }, RE = { 74 - 16 * s, 0, 0 },
-			LH = { 14 + 52 * s * fwd, 0, -3 + 26 * s * side }, LK = { -36 - 48 * math.max(0, -math.sin(phase + 0.9)) - 14 * math.max(0, c), 0, 0 },
-			RH = { 14 - 52 * s * fwd, 0, 3 - 26 * s * side }, RK = { -36 - 48 * math.max(0, math.sin(phase + 0.9)) - 14 * math.max(0, -c), 0, 0 },
-			Weapon = { -60, 0, 0 }, Weapon2 = { -60, 0, 0 },
-		}
+		local run, stride, lift = (GAIT[gait or "march"] or GAIT.march)(s, c, fwd, side)
+		local function leg(ph)
+			local sn, cs = math.sin(ph), math.cos(ph)
+			-- swing leg folds, planted leg stays long
+			return { 12 + stride * sn * fwd, 0, stride * 0.5 * sn * side }, { -14 - lift * math.max(0, cs) ^ 1.3 * 1.5 - 12 * math.max(0, sn), 0, 0 }
+		end
+		run.LH, run.LK = leg(phase)
+		run.RH, run.RK = leg(phase + math.pi)
+		-- slight airborne beat between steps
+		run.Root[5] = (run.Root[5] or 0) + math.abs(c) * 0.12
 		if floaty then
-			run.LH, run.RH, run.LK, run.RK = { -14, 0, -4 }, { -30, 0, 4 }, { -40, 0, 0 }, { -24, 0, 0 }
-			run.Root = { -28 * fwd, 0, -14 * side, 0, 0.45 + math.sin(t * 1.9) * 0.18, 0 }
-			run.LS, run.RS = { -30, 0, -34 }, { -30, 0, 34 }
+			run.LH, run.RH, run.LK, run.RK = { -14, 0, -4 }, { -32, 0, 4 }, { -38, 0, 0 }, { -22, 0, 0 }
+			run.Root = { -30 * fwd, 0, -16 * side, 0, 0.6 + math.sin(t * 1.5) * 0.16, 0 }
+			run.Neck = { 28 * fwd, 0, 0 }
+			run.LS, run.RS = { -34, 0, -30 }, { -34, 0, 30 }
+			run.LE, run.RE = { 22, 0, 0 }, { 22, 0, 0 }
 		end
 		for j, v in run do
 			out[j] = lerpV(out[j], v, amount)
 		end
 	end
 	return out
+end
+
+-- turns a sampled pose into final joint transforms:
+-- splits the spine over two joints, flattens planted feet, points kicking feet, keeps soles on the floor
+local flatFoot = CFrame.identity
+function Anims.solve(cfs, footHeight, grounded: boolean)
+	local half = CFrame.identity:Lerp(cfs.Waist, 0.5)
+	cfs.Waist, cfs.Chest = half, half
+	local root = cfs.Root
+	for _, s in { "L", "R" } do
+		local leg = root.Rotation * cfs[s .. "H"].Rotation * cfs[s .. "K"].Rotation
+		local look = leg.LookVector
+		-- planted: sole level, toes where the shin points
+		local flat = Vector3.new(look.X, 0, look.Z)
+		local want = if flat.Magnitude > 0.05 then CFrame.lookAlong(Vector3.zero, flat.Unit) else CFrame.identity
+		local shin = -leg.UpVector.Y -- -1 upright shin, 0 horizontal
+		local planted = math.clamp((-shin - 0.35) / 0.35, 0, 1)
+		local ankle = leg:Inverse() * want
+		local toe = CFrame.Angles(math.rad(-38), 0, 0)
+		cfs[s .. "A"] = toe:Lerp(flatFoot:Lerp(ankle, 0.92), planted)
+	end
+	if grounded then
+		local up = root.UpVector.Y
+		local air = math.clamp((root.Position.Y - 0.2) / 0.35, 0, 1)
+		local fall = math.clamp((0.72 - up) / 0.25, 0, 1)
+		local k = (1 - air) * (1 - fall)
+		if k > 0 then
+			cfs.Root = CFrame.new(0, -footHeight(cfs) * k, 0) * root
+		end
+	end
+	return cfs
 end
 
 Anims.Air = {

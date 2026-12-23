@@ -11,6 +11,7 @@ local Config = require(RS.Shared.Config)
 local F = require(RS.Shared.Fighters)
 local Rig = require(RS.Shared.Rig)
 local Anims = require(RS.Shared.Anims)
+local Sculpt = require(RS.Shared.Sculpt)
 local Util = require(RS.Shared.Util)
 
 local player = Players.LocalPlayer
@@ -152,7 +153,7 @@ local function preview(parent, id: string, o)
 		if pv.clip then
 			pose = Anims.sample(pv.clip, pv.ct, pv.stance)
 		else
-			pose = Anims.locomotion(pv.stance, 0, 0, pv.t, 1, 0, def.floaty)
+			pose = Anims.locomotion(pv.stance, 0, 0, pv.t, 1, 0, def.floaty, def.gait)
 		end
 		local want = Anims.toCFrames(pose)
 		local k = 1 - math.exp(-(if pv.clip then 40 else 12) * dt)
@@ -160,12 +161,30 @@ local function preview(parent, id: string, o)
 			pv.cur[n] = if n == "Root" and pv.clip then w else pv.cur[n]:Lerp(w, k)
 		end
 		local yaw = math.rad(pv.yaw) + (if o.spin then pv.t * 0.5 else 0)
-		Rig.applyPose(info, CFrame.new(0, 3, 0) * CFrame.Angles(0, yaw, 0), pv.cur)
+		local final = {}
+		for n, c in pv.cur do
+			final[n] = c
+		end
+		Anims.solve(final, Rig.footHeight, true)
+		for i, n in { "C1", "C2", "C3", "K1", "K2", "K3", "H1", "H2" } do
+			local sway = math.sin(pv.t * 1.6 + i * 0.9) * 0.05
+			final[n] = CFrame.Angles(if n == "K2" or n == "K3" then sway else -0.12 + sway, 0, if n == "K2" then -0.12 else (if n == "K3" then 0.12 else sway * 0.5))
+		end
+		Rig.applyPose(info, CFrame.new(0, 3, 0) * CFrame.Angles(0, yaw, 0), final)
 	end
 	pv.frame = frame
 	local dist = o.dist or 13
 	cam.CFrame = CFrame.lookAt(Vector3.new(o.cx or 0, o.cy or 3.4, -dist), Vector3.new(o.lx or 0, o.ly or 3, 0))
 	frame(0.016)
+	task.spawn(function()
+		while not Sculpt.ready do
+			task.wait(0.1)
+		end
+		if previews[pv] then
+			Sculpt.skin(model, info)
+			frame(0.016)
+		end
+	end)
 	return pv
 end
 RunService.RenderStepped:Connect(function(dt)
@@ -292,7 +311,7 @@ local function select(id)
 		stagePv = nil
 	end
 	if not stagePv then
-		stagePv = { id = id, pv = preview(stage, id, { dist = 15.5, cy = 3.6, ly = 2.7, yaw = -18 }) }
+		stagePv = { id = id, pv = preview(stage, id, { dist = 16.5, cy = 3.9, ly = 3.05, yaw = -18 }) }
 	end
 	for _, c in info:GetChildren() do
 		c:Destroy()
@@ -358,7 +377,7 @@ for i, id in F.Order do
 	local c = corner(new("TextButton", gridF, { Text = "", AutoButtonColor = false, BackgroundColor3 = Color3.new(1, 1, 1), LayoutOrder = i, ClipsDescendants = true }), 10)
 	grad(c, def.color:Lerp(BG, 0.3), BG)
 	local st = stroke(c, LINE)
-	preview(c, id, { live = false, dist = 6.6, cy = 4.7, ly = 4.5, yaw = -24, size = UDim2.new(1, 0, 1, -8) })
+	preview(c, id, { live = false, dist = 6.2, cy = 5.3, ly = 5.15, yaw = -24, size = UDim2.new(1, 0, 1, -8) })
 	local shade = new("Frame", c, { BackgroundColor3 = BG, BackgroundTransparency = 0.25, Position = UDim2.new(0, 0, 1, -30), Size = UDim2.new(1, 0, 0, 30), ZIndex = 2 })
 	label(shade, def.name, 17, UDim2.fromOffset(10, 0), UDim2.new(1, -10, 1, 0), { Font = HEAVY, ZIndex = 3 })
 	local lock = new("Frame", c, { BackgroundColor3 = BG, BackgroundTransparency = 0.5, Size = UDim2.fromScale(1, 1), ZIndex = 2, Visible = false })
@@ -386,7 +405,7 @@ for i, ch in F.Story do
 	local c = corner(new("Frame", chHolder, { BackgroundColor3 = Color3.new(1, 1, 1), Size = UDim2.fromOffset(247, 446), ClipsDescendants = true }), 14)
 	grad(c, b.color:Lerp(BG, 0.25), BG)
 	stroke(c, b.color, 2)
-	preview(c, ch.boss, { live = false, dist = 12.5, cy = 4.2, ly = 3.0, yaw = -16, size = UDim2.new(1, 0, 0, 300), pos = UDim2.fromOffset(0, 34) })
+	preview(c, ch.boss, { live = false, dist = 14, cy = 4.6, ly = 3.5, yaw = -16, size = UDim2.new(1, 0, 0, 300), pos = UDim2.fromOffset(0, 34) })
 	label(c, ch.title, 14, UDim2.fromOffset(16, 12), UDim2.fromOffset(215, 20), { TextColor3 = b.color, Font = HEAVY })
 	label(c, ch.name, 21, UDim2.fromOffset(16, 30), UDim2.fromOffset(220, 26), { Font = HEAVY })
 	local foot = new("Frame", c, { BackgroundColor3 = BG, BackgroundTransparency = 0.2, Position = UDim2.new(0, 0, 1, -122), Size = UDim2.new(1, 0, 0, 122), ZIndex = 2 })
@@ -641,7 +660,7 @@ local function head(model)
 		return
 	end
 	local s = model:GetAttribute("Scale") or 1
-	local b = new("BillboardGui", gui, { Adornee = root, Size = UDim2.fromScale(6, 1.3), StudsOffsetWorldSpace = Vector3.new(0, 4.1 * s, 0), MaxDistance = 110, LightInfluence = 0 })
+	local b = new("BillboardGui", gui, { Adornee = root, Size = UDim2.fromScale(6, 1.3), StudsOffsetWorldSpace = Vector3.new(0, 4.4 * s, 0), MaxDistance = 110, LightInfluence = 0 })
 	new("TextLabel", b, { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 0.58), Font = HEAVY, TextScaled = true, Text = model:GetAttribute("Display") or "", TextColor3 = if model:GetAttribute("Rank") then C3(255, 150, 150) else TXT, TextStrokeTransparency = 0.3 })
 	local bg = corner(new("Frame", b, { BackgroundColor3 = BG, Position = UDim2.fromScale(0.1, 0.66), Size = UDim2.fromScale(0.8, 0.26) }), 4)
 	local fl = corner(new("Frame", bg, { BackgroundColor3 = C3(255, 80, 80), Size = UDim2.fromScale(1, 1) }), 4)
@@ -716,7 +735,7 @@ function UI.cutin(id: string, title: string, big: boolean)
 	end
 	tween(band, 0.14, { Size = UDim2.fromScale(1.3, h) })
 	local view = workspace.CurrentCamera.ViewportSize
-	local pv = preview(root, id, { dist = 5.6, cy = 4.7, ly = 4.45, cx = 1.1, yaw = -14, z = 7, size = UDim2.fromOffset(view.Y * h * 1.9, view.Y * h * 1.5), pos = UDim2.fromScale(0, 0) })
+	local pv = preview(root, id, { dist = 5.4, cy = 5.1, ly = 5.3, cx = 1.1, yaw = -14, z = 7, size = UDim2.fromOffset(view.Y * h * 1.9, view.Y * h * 1.5), pos = UDim2.fromScale(0, 0) })
 	pv.vp.AnchorPoint = Vector2.new(0.5, 0.5)
 	pv.vp.Position = UDim2.fromScale(-0.2, if big then 0.5 else 0.24)
 	tween(pv.vp, 0.25, { Position = UDim2.fromScale(0.27, if big then 0.5 else 0.24) }, Enum.EasingStyle.Quint)
@@ -775,7 +794,7 @@ function UI.versus(a, nameA, b, nameB)
 		local band = new("Frame", root, { AnchorPoint = Vector2.new(if i == 1 then 1 else 0, 0.5), Position = UDim2.fromScale(if i == 1 then 0 else 1, 0.5), Size = UDim2.fromScale(0.62, 1.5), Rotation = 9, BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 12 })
 		grad(band, def.color:Lerp(BG, 0.15), def.color:Lerp(BG, 0.8), if i == 1 then 180 else 0)
 		tween(band, 0.35, { Position = UDim2.fromScale(0.495 + (i - 1) * 0.01, 0.5) })
-		local pv = preview(root, q[1], { dist = 10.5, cy = 4.1, ly = 3.7, yaw = if i == 1 then -32 else 32, z = 13, size = UDim2.fromScale(0.5, 0.92) })
+		local pv = preview(root, q[1], { dist = 11.5, cy = 4.3, ly = 4.1, yaw = if i == 1 then -32 else 32, z = 13, size = UDim2.fromScale(0.5, 0.92) })
 		pv.vp.AnchorPoint = Vector2.new(0.5, 1)
 		pv.vp.Position = UDim2.fromScale(q[3], 1)
 		tween(pv.vp, 0.5, { Position = UDim2.fromScale(0.26 + (i - 1) * 0.48, 1) })
@@ -1048,5 +1067,24 @@ task.spawn(function()
 		task.wait(0.5)
 	end
 end)
+
+-- loading screen while the meshes are sculpted
+do
+	local root = new("Frame", cine, { BackgroundColor3 = C3(6, 4, 12), Size = UDim2.fromScale(1, 1), ZIndex = 50 })
+	local t = new("TextLabel", root, { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.44), Size = UDim2.fromScale(0.7, 0.16), Font = HEAVY, Text = "RIFTBORN", TextScaled = true, TextColor3 = Color3.new(1, 1, 1), ZIndex = 51 })
+	grad(t, C3(255, 120, 90), C3(180, 90, 255), 0)
+	local back = corner(new("Frame", root, { BackgroundColor3 = C3(34, 28, 56), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.58), Size = UDim2.new(0.34, 0, 0, 6), ZIndex = 51 }), 3)
+	local fill = corner(new("Frame", back, { BackgroundColor3 = ACC, Size = UDim2.fromScale(0, 1), ZIndex = 52 }), 3)
+	task.spawn(function()
+		Sculpt.prewarm(function(k)
+			fill.Size = UDim2.fromScale(k, 1)
+		end)
+		tween(root, 0.6, { BackgroundTransparency = 1 })
+		tween(t, 0.4, { TextTransparency = 1 })
+		back.Visible = false
+		task.wait(0.65)
+		root:Destroy()
+	end)
+end
 
 return UI

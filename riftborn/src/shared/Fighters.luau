@@ -21,9 +21,10 @@ end
 F.Order = { "Kairo", "Yuna", "Volt", "Brom", "Nyx", "Seren", "Raze", "Astra" }
 F.List = {
 	Kairo = {
+		gait = "march", flourish = "fKnuckles",
 		name = "KAIRO", title = "The Ember Fist", style = "Boxing", element = "Fire", stance = "boxer", price = 0,
 		hp = 1000, speed = 20, color = C3(255, 110, 30), color2 = C3(255, 215, 90), difficulty = 1,
-		look = { skin = C3(240, 190, 150), top = C3(150, 28, 30), pants = C3(35, 32, 44), trim = C3(240, 235, 225), glow = C3(255, 130, 30), hair = C3(190, 40, 25), hairStyle = "spiky", sleeves = C3(240, 190, 150), extras = { "scarf", "gauntlets" }, accent = C3(255, 150, 40) },
+		look = { suit = C3(30, 30, 34), armor = C3(52, 50, 52), trim = C3(82, 78, 78), glow = C3(255, 118, 30), head = "operator", bulk = 1.06, gear = { "pads", "gauntlets", "collar", "pack" }, cloth = C3(40, 36, 36) },
 		combo = {
 			m1("jabL", 0.14, 40, 0.28, { "punch", { side = -1 } }), m1("crossR", 0.15, 44, 0.3, { "punch", { side = 1 } }),
 			m1("hookL", 0.16, 48, 0.32, { "punch", { side = -1, big = true } }), m1("uppercut", 0.22, 70, 0.62, { "pillar", { size = 5, off = 4 } }, { kb = 34, up = 42, stun = 0.9 }),
@@ -45,9 +46,10 @@ F.List = {
 	},
 
 	Yuna = {
+		gait = "ninja", flourish = "fBlade",
 		name = "YUNA", title = "Blade of First Snow", style = "Katana", element = "Ice", stance = "blade", price = 0,
 		hp = 920, speed = 22, color = C3(110, 215, 255), color2 = C3(235, 250, 255), difficulty = 2,
-		look = { skin = C3(250, 220, 200), top = C3(235, 242, 252), pants = C3(48, 66, 120), trim = C3(48, 66, 120), glow = C3(110, 215, 255), hair = C3(215, 235, 255), hairStyle = "long", weapon = "katana", extras = { "skirt", "sash" }, accent = C3(80, 130, 220) },
+		look = { suit = C3(22, 26, 38), armor = C3(40, 50, 70), trim = C3(120, 138, 168), glow = C3(120, 220, 255), head = "ghost", skin = C3(206, 180, 168), hair = C3(206, 218, 232), slim = true, bulk = 0.92, weapon = "katana", gear = { "pads", "coat", "ponytail", "collar", "legplates" }, cloth = C3(26, 32, 50) },
 		combo = {
 			m1("slashR", 0.15, 40, 0.3, { "slash", { roll = 10, size = 6.5, dir = 1 } }), m1("slashL", 0.15, 42, 0.3, { "slash", { roll = -14, size = 6.5, dir = -1 } }),
 			m1("slashUp", 0.17, 46, 0.34, { "slash", { roll = 78, size = 7, dir = 1 } }), m1("spinSlash", 0.26, 66, 0.6, { "slash", { roll = 0, size = 8.5, dir = 1, full = true } }, { kb = 48, up = 16, r = 6.5, off = 3, stun = 0.9 }),
@@ -69,9 +71,10 @@ F.List = {
 	},
 
 	Volt = {
+		gait = "sprint", flourish = "fHop",
 		name = "VOLT", title = "The Storm Runner", style = "Kickboxing", element = "Lightning", stance = "kicker", price = 2500,
 		hp = 880, speed = 25, color = C3(255, 232, 60), color2 = C3(120, 190, 255), difficulty = 2,
-		look = { skin = C3(150, 100, 70), top = C3(30, 34, 60), pants = C3(245, 200, 40), trim = C3(20, 22, 40), glow = C3(255, 232, 60), hair = C3(255, 240, 130), hairStyle = "swept", extras = { "coat" }, boots = C3(20, 22, 40), sleeves = C3(30, 34, 60) },
+		look = { suit = C3(24, 24, 30), armor = C3(36, 36, 44), trim = C3(96, 92, 70), glow = C3(255, 226, 40), head = "racer", slim = true, bulk = 0.95, gear = { "pads", "legplates", "shortcape" }, cloth = C3(28, 28, 34) },
 		combo = {
 			m1("kickFront", 0.14, 38, 0.28, { "punch", { side = 1, y = 0.5 } }, { r = 5, off = 5 }), m1("kickRound", 0.17, 42, 0.32, { "slash", { roll = 6, size = 6, dir = 1 } }, { r = 5.5 }),
 			m1("kickSpin", 0.2, 46, 0.38, { "slash", { roll = -10, size = 7, dir = -1, full = true } }, { r = 6 }), m1("flipKick", 0.23, 66, 0.72, { "slash", { roll = 90, size = 8, dir = 1 } }, { kb = 20, up = 56, stun = 1 }),
@@ -93,9 +96,10 @@ F.List = {
 	},
 
 	Brom = {
+		gait = "stomp", flourish = "fKnuckles",
 		name = "BROM", title = "The Living Mountain", style = "Grappler", element = "Earth", stance = "brute", price = 6000,
 		hp = 1300, speed = 17, color = C3(120, 220, 90), color2 = C3(210, 170, 110), difficulty = 1, scale = 1.18,
-		look = { skin = C3(165, 115, 85), top = C3(88, 70, 56), pants = C3(58, 66, 48), trim = C3(110, 104, 98), glow = C3(120, 220, 90), hair = C3(52, 38, 30), hairStyle = "mohawk", extras = { "rocks", "sash" }, sleeves = C3(165, 115, 85), accent = C3(150, 120, 60) },
+		look = { suit = C3(34, 38, 32), armor = C3(58, 66, 54), trim = C3(92, 98, 84), glow = C3(140, 255, 80), head = "juggernaut", bulk = 1.3, gear = { "bigpads", "hugecollar", "gauntlets", "legplates", "pack" } },
 		combo = {
 			m1("hookL", 0.17, 52, 0.38, { "punch", { side = -1, big = true } }), m1("crossR", 0.17, 54, 0.4, { "punch", { side = 1, big = true } }),
 			m1("stomp", 0.28, 58, 0.55, { "crack", { r = 7, off = 3 } }, { r = 7, up = 10 }), m1("slam", 0.31, 90, 0.8, { "crack", { r = 9, off = 4 } }, { kb = 50, up = 30, r = 8, stun = 1 }),
@@ -117,9 +121,10 @@ F.List = {
 	},
 
 	Nyx = {
+		gait = "ninja", flourish = "fTwirl",
 		name = "NYX", title = "Whisper of the Void", style = "Twin Daggers", element = "Shadow", stance = "dagger", price = 12000,
 		hp = 840, speed = 25, color = C3(170, 70, 255), color2 = C3(255, 90, 200), difficulty = 3,
-		look = { skin = C3(225, 200, 215), top = C3(34, 26, 50), pants = C3(26, 20, 40), trim = C3(86, 50, 130), glow = C3(180, 80, 255), hair = C3(70, 38, 110), hairStyle = "bob", mask = C3(28, 20, 42), weapon = "daggers", extras = { "scarf", "coat" }, accent = C3(140, 50, 210) },
+		look = { suit = C3(20, 17, 28), armor = C3(38, 32, 52), trim = C3(82, 66, 112), glow = C3(178, 72, 255), head = "stalker", slim = true, bulk = 0.94, weapon = "daggers", gear = { "cape", "legplates" }, cloth = C3(30, 22, 44) },
 		combo = {
 			m1("slashR", 0.13, 34, 0.24, { "slash", { roll = 24, size = 5, dir = 1 } }), m1("stabL", 0.12, 34, 0.24, { "punch", { side = -1 } }),
 			m1("slashL", 0.13, 38, 0.26, { "slash", { roll = -24, size = 5.5, dir = -1 } }), m1("twinSlash", 0.17, 62, 0.46, { "cross", { size = 7 } }, { kb = 42, up = 18, stun = 0.9 }),
@@ -141,9 +146,10 @@ F.List = {
 	},
 
 	Seren = {
+		gait = "march", flourish = "fBlade",
 		name = "SEREN", title = "Lance of Dawn", style = "Spear", element = "Light", stance = "spear", price = 15000, pass = "Seren",
 		hp = 960, speed = 21, color = C3(255, 220, 110), color2 = C3(255, 255, 240), difficulty = 2,
-		look = { skin = C3(235, 195, 165), top = C3(248, 244, 232), pants = C3(222, 210, 186), trim = C3(214, 168, 62), glow = C3(255, 220, 110), hair = C3(255, 226, 150), hairStyle = "ponytail", weapon = "spear", extras = { "pads", "wings", "halo" } },
+		look = { suit = C3(38, 36, 36), armor = C3(196, 186, 164), trim = C3(188, 142, 52), glow = C3(255, 208, 96), head = "seraph", bulk = 1.0, weapon = "spear", gear = { "bigpads", "legplates", "coat", "wings" }, cloth = C3(58, 52, 48) },
 		combo = {
 			m1("thrust", 0.16, 42, 0.32, { "stab", { len = 9 } }, { off = 6, r = 4.5 }), m1("slashL", 0.16, 44, 0.32, { "slash", { roll = -8, size = 8, dir = -1 } }, { r = 6 }),
 			m1("slashUp", 0.18, 46, 0.36, { "slash", { roll = 80, size = 8, dir = 1 } }, { r = 5.5 }), m1("spinSlash", 0.28, 68, 0.62, { "slash", { roll = 0, size = 10, dir = 1, full = true } }, { kb = 50, up = 18, r = 8, off = 2, stun = 0.9 }),
@@ -165,9 +171,10 @@ F.List = {
 	},
 
 	Raze = {
+		gait = "drag", flourish = "fShoulder",
 		name = "RAZE", title = "The Crimson Knight", style = "Greatsword", element = "Blood", stance = "heavy", price = 18000, pass = "Raze",
 		hp = 1150, speed = 18, color = C3(255, 40, 60), color2 = C3(120, 0, 20), difficulty = 2, scale = 1.08,
-		look = { skin = C3(215, 185, 175), top = C3(40, 34, 40), pants = C3(30, 26, 32), trim = C3(74, 66, 76), glow = C3(255, 45, 60), hair = C3(236, 232, 236), hairStyle = "swept", weapon = "greatsword", extras = { "pads", "spikes", "coat" } },
+		look = { suit = C3(26, 22, 24), armor = C3(44, 38, 42), trim = C3(86, 74, 78), glow = C3(255, 34, 48), head = "skull", bulk = 1.16, weapon = "greatsword", gear = { "bigpads", "spikes", "cape", "legplates" }, cloth = C3(74, 14, 22) },
 		combo = {
 			m1("heavyR", 0.26, 58, 0.44, { "slash", { roll = 8, size = 9, dir = 1 } }, { r = 7, off = 5 }), m1("heavyL", 0.26, 60, 0.44, { "slash", { roll = -8, size = 9, dir = -1 } }, { r = 7, off = 5 }),
 			m1("overhead", 0.33, 96, 0.8, { "slash", { roll = 90, size = 11, dir = -1 } }, { kb = 40, up = 34, r = 7.5, off = 6, stun = 1 }),
@@ -189,9 +196,10 @@ F.List = {
 	},
 
 	Astra = {
+		gait = "march", flourish = "fOrbit",
 		name = "ASTRA", title = "Keeper of Dead Stars", style = "Gravity Magic", element = "Cosmos", stance = "caster", price = 22000, pass = "Astra",
 		hp = 860, speed = 21, color = C3(110, 120, 255), color2 = C3(255, 120, 240), difficulty = 3, floaty = true,
-		look = { skin = C3(200, 190, 235), top = C3(36, 32, 84), pants = C3(26, 24, 60), trim = C3(196, 170, 255), glow = C3(130, 140, 255), hair = C3(120, 90, 220), hairStyle = "long", weapon = "orbs", extras = { "coat", "crown", "sash" }, accent = C3(255, 120, 240), eye = C3(255, 120, 240) },
+		look = { suit = C3(18, 20, 38), armor = C3(34, 36, 68), trim = C3(150, 134, 206), glow = C3(128, 138, 255), head = "oracle", slim = true, bulk = 0.96, weapon = "orbs", gear = { "novest", "pads", "coat", "cape", "core" }, cloth = C3(26, 26, 54) },
 		combo = {
 			m1("castPush", 0.2, 38, 0.32, { "burst", { size = 5, off = 7 } }, { off = 7, r = 5, lunge = 12 }), m1("castPushL", 0.17, 38, 0.32, { "burst", { size = 5, off = 7 } }, { off = 7, r = 5, lunge = 12 }),
 			m1("doublePalm", 0.24, 46, 0.42, { "ring", { size = 11, off = 7, vertical = true } }, { off = 7, r = 6, lunge = 12 }), m1("castUp", 0.3, 66, 0.62, { "pillar", { size = 8, off = 7 } }, { kb = 20, up = 50, off = 7, r = 7, stun = 1, lunge = 6 }),
@@ -221,26 +229,30 @@ local function tele(t, off, r)
 end
 F.Enemies = {
 	Husk = {
-		name = "Rift Husk", stance = "brute", hp = 230, speed = 13, power = 0.45, color = C3(170, 90, 255), color2 = C3(70, 30, 120), rank = "minion",
-		look = { skin = C3(70, 60, 90), top = C3(48, 40, 66), pants = C3(36, 30, 50), trim = C3(30, 26, 40), glow = C3(180, 90, 255), hair = C3(36, 30, 50), hairStyle = "helm", extras = { "spikes" } },
+		gait = "march", flourish = "fKnuckles",
+		name = "Rift Trooper", stance = "brute", hp = 230, speed = 13, power = 0.45, color = C3(170, 90, 255), color2 = C3(70, 30, 120), rank = "minion",
+		look = { suit = C3(28, 26, 34), armor = C3(44, 42, 54), trim = C3(76, 72, 90), glow = C3(180, 90, 255), head = "riot", bulk = 1.1, gear = { "pads", "legplates" } },
 		combo = { m1("hookL", 0.26, 70, 0.7, { "punch", { side = -1 } }), m1("crossR", 0.26, 80, 0.8, { "punch", { side = 1 } }) }, skills = {},
 	},
 	Blade = {
-		name = "Rift Blade", stance = "blade", hp = 280, speed = 17, power = 0.5, color = C3(255, 90, 120), color2 = C3(120, 20, 50), rank = "minion",
-		look = { skin = C3(80, 66, 84), top = C3(60, 34, 48), pants = C3(40, 28, 38), trim = C3(28, 22, 30), glow = C3(255, 90, 120), hair = C3(30, 22, 30), hairStyle = "helm", weapon = "katana", extras = { "coat" } },
+		gait = "ninja", flourish = "fBlade",
+		name = "Rift Operative", stance = "blade", hp = 280, speed = 17, power = 0.5, color = C3(255, 90, 120), color2 = C3(120, 20, 50), rank = "minion",
+		look = { suit = C3(28, 24, 28), armor = C3(50, 40, 46), trim = C3(88, 70, 78), glow = C3(255, 70, 100), head = "operator", weapon = "katana", gear = { "pads", "coat" }, cloth = C3(44, 26, 32) },
 		combo = { m1("slashR", 0.24, 72, 0.6, { "slash", { roll = 10, size = 6, dir = 1 } }), m1("slashL", 0.24, 72, 0.6, { "slash", { roll = -12, size = 6, dir = -1 } }), m1("slashDown", 0.3, 100, 0.9, { "slash", { roll = 90, size = 7, dir = -1 } }, { kb = 30 }) }, skills = {},
 	},
 	Caster = {
-		name = "Rift Caller", stance = "caster", hp = 200, speed = 13, power = 0.5, color = C3(90, 220, 255), color2 = C3(20, 80, 140), rank = "minion", ranged = true, floaty = true,
-		look = { skin = C3(70, 80, 110), top = C3(30, 52, 80), pants = C3(24, 40, 62), trim = C3(20, 30, 48), glow = C3(90, 220, 255), hair = C3(24, 40, 62), hairStyle = "helm", weapon = "orbs", extras = { "coat" } },
+		gait = "march", flourish = "fOrbit",
+		name = "Rift Phantom", stance = "caster", hp = 200, speed = 13, power = 0.5, color = C3(90, 220, 255), color2 = C3(20, 80, 140), rank = "minion", ranged = true, floaty = true,
+		look = { suit = C3(20, 28, 38), armor = C3(34, 48, 62), trim = C3(70, 96, 118), glow = C3(90, 220, 255), head = "stalker", slim = true, weapon = "orbs", gear = { "shortcape", "coat" }, cloth = C3(22, 34, 48) },
 		combo = { { anim = "castPush", lock = 1.1, hits = {}, proj = { t = 0.35, speed = 48, life = 2, r = 3.5, dmg = 90, kb = 14, stun = 0.5, kind = "star", size = 3 }, fx = { { 0.1, "gather", { r = 4, dur = 0.25 } } } } }, skills = {},
 	},
 
 	-- BOSSES --------------------------------------------------------------
 	Gridlock = {
+		gait = "stomp", flourish = "fKnuckles",
 		name = "GRIDLOCK", title = "Warden of Neon District", rank = "boss", stance = "boxer", hp = 5200, speed = 16, power = 0.8, scale = 1.9, poise = 900,
 		color = C3(0, 235, 255), color2 = C3(255, 40, 160),
-		look = { skin = C3(66, 74, 92), top = C3(44, 50, 68), pants = C3(34, 38, 54), trim = C3(92, 102, 124), glow = C3(0, 235, 255), hair = C3(44, 50, 68), hairStyle = "helm", bodyMaterial = Enum.Material.Metal, extras = { "pads", "gauntlets", "core" } },
+		look = { suit = C3(28, 32, 42), armor = C3(60, 68, 86), trim = C3(112, 124, 150), glow = C3(0, 235, 255), head = "juggernaut", bulk = 1.34, armorMaterial = Enum.Material.Metal, gear = { "bigpads", "hugecollar", "gauntlets", "legplates", "core", "pack" } },
 		combo = { m1("hookL", 0.4, 90, 0.8, { "punch", { side = -1, big = true } }, { off = 7, r = 8, kb = 20 }), m1("crossR", 0.4, 110, 0.9, { "punch", { side = 1, big = true } }, { off = 8, r = 8, kb = 50, up = 16 }) },
 		skills = {
 			{ name = "Piston Slam", anim = "slam", animSpeed = 0.42, lock = 1.5, cd = 7, range = 16, hits = { { t = 0.75, off = 0, r = 18, dmg = 150, kb = 45, up = 40, stun = 0.9, brk = true } }, fx = { tele(0.75, 0, 18), { 0.75, "crack", { r = 18, off = 0 } }, { 0.75, "ring", { size = 40, off = 0 } }, { 0.75, "shake", { p = 1.4 } } } },
@@ -250,9 +262,10 @@ F.Enemies = {
 		ult = { name = "TOTAL SHUTDOWN", anim = "roar", anim2 = { t = 1.4, "slam", 1 }, lock = 2.9, hits = { { t = 1.75, off = 0, r = 30, dmg = 260, kb = 60, up = 50, stun = 1.2, brk = true } }, fx = { { 0, "aura", { dur = 1.7, size = 12 } }, tele(1.75, 0, 30), { 1.75, "flash", {} }, { 1.75, "bolts", { n = 14, r = 26, off = 0 } }, { 1.75, "nova", { r = 32, off = 0 } }, { 1.75, "shake", { p = 2.4 } } } },
 	},
 	Magmaroth = {
+		gait = "stomp", flourish = "fKnuckles",
 		name = "MAGMAROTH", title = "Heart of the Crater", rank = "boss", stance = "brute", hp = 7200, speed = 13, power = 0.9, scale = 2.3, poise = 1200,
 		color = C3(255, 95, 20), color2 = C3(255, 210, 80),
-		look = { skin = C3(66, 48, 44), top = C3(58, 42, 40), pants = C3(48, 36, 34), trim = C3(78, 60, 56), glow = C3(255, 110, 20), hair = C3(255, 95, 20), hairStyle = "none", bodyMaterial = Enum.Material.Basalt, extras = { "rocks", "horns", "core", "spikes" } },
+		look = { suit = C3(40, 26, 22), armor = C3(58, 42, 38), trim = C3(104, 72, 58), glow = C3(255, 104, 20), head = "skull", bone = C3(92, 66, 56), bulk = 1.42, armorMaterial = Enum.Material.Basalt, gear = { "bigpads", "spikes", "horns", "hugecollar", "gauntlets", "legplates", "core" } },
 		combo = { m1("hookL", 0.45, 100, 0.95, { "punch", { side = -1, big = true } }, { off = 8, r = 9, kb = 30 }), m1("stomp", 0.45, 110, 1.0, { "crack", { r = 13, off = 5 } }, { off = 5, r = 12, kb = 26, up = 26 }) },
 		skills = {
 			{ name = "Eruption", anim = "slam", animSpeed = 0.36, lock = 1.7, cd = 8, range = 40, hits = { { t = 0.85, off = 10, r = 11, dmg = 120, kb = 10, up = 34, stun = 0.8 }, { t = 1.05, off = 24, r = 12, dmg = 120, kb = 10, up = 34, stun = 0.8 }, { t = 1.25, off = 38, r = 13, dmg = 120, kb = 20, up = 40, stun = 0.8 } }, fx = { { 0, "teleline", { len = 48, w = 20, dur = 0.85 } }, { 0.83, "spikes", { n = 14, len = 46, size = 10 } }, { 0.85, "shake", { p = 1.5 } } } },
@@ -262,9 +275,10 @@ F.Enemies = {
 		ult = { name = "CORE MELTDOWN", anim = "roar", anim2 = { t = 1.5, "slam", 1 }, lock = 3.1, hits = { { t = 1.85, off = 0, r = 34, dmg = 280, kb = 60, up = 60, stun = 1.2, brk = true } }, fx = { { 0, "aura", { dur = 1.9, size = 15 } }, tele(1.85, 0, 34), { 1.85, "flash", {} }, { 1.85, "pillars", { n = 16, r = 26, size = 8 } }, { 1.85, "nova", { r = 36, off = 0 } }, { 1.85, "crack", { r = 32, off = 0 } }, { 1.85, "shake", { p = 2.8 } } } },
 	},
 	Isolde = {
+		gait = "march", flourish = "fBlade",
 		name = "QUEEN ISOLDE", title = "Sovereign of the Frozen Shrine", rank = "boss", stance = "spear", hp = 8200, speed = 20, power = 0.95, scale = 1.6, poise = 1000,
 		color = C3(130, 225, 255), color2 = C3(255, 255, 255),
-		look = { skin = C3(214, 232, 250), top = C3(190, 220, 248), pants = C3(120, 160, 214), trim = C3(238, 246, 255), glow = C3(130, 225, 255), hair = C3(244, 250, 255), hairStyle = "long", weapon = "spear", extras = { "crown", "skirt", "coat", "pads", "wings" } },
+		look = { suit = C3(32, 40, 58), armor = C3(148, 172, 204), trim = C3(214, 228, 244), glow = C3(130, 225, 255), head = "ghost", skin = C3(196, 208, 224), hair = C3(232, 240, 250), slim = true, weapon = "spear", gear = { "bigpads", "crown", "cape", "coat", "legplates", "ponytail", "wings" }, cloth = C3(60, 84, 124) },
 		combo = { m1("thrust", 0.32, 95, 0.6, { "stab", { len = 14 } }, { off = 8, r = 7, kb = 16, lunge = 60 }), m1("slashL", 0.3, 95, 0.6, { "slash", { roll = -8, size = 11, dir = -1 } }, { off = 5, r = 9, kb = 14, lunge = 50 }), m1("spinSlash", 0.4, 120, 0.9, { "slash", { roll = 0, size = 14, dir = 1, full = true } }, { off = 0, r = 12, kb = 50, up = 20 }) },
 		skills = {
 			{ name = "Glacial Line", anim = "slashDown", animSpeed = 0.42, lock = 1.3, cd = 7, range = 45, hits = { { t = 0.62, off = 9, r = 8, dmg = 110, kb = 6, up = 26, stun = 1 }, { t = 0.76, off = 22, r = 9, dmg = 110, kb = 6, up = 26, stun = 1 }, { t = 0.9, off = 36, r = 10, dmg = 110, kb = 6, up = 26, stun = 1 } }, fx = { { 0, "teleline", { len = 44, w = 15, dur = 0.6 } }, { 0.6, "spikes", { n = 14, len = 42, size = 10 } } } },
@@ -274,9 +288,10 @@ F.Enemies = {
 		ult = { name = "ABSOLUTE ZERO", anim = "castUp", anim2 = { t = 1.4, "castUp", 1.2 }, lock = 3, float = 1.8, hits = { { t = 1.8, off = 0, r = 34, dmg = 270, kb = 10, up = 10, stun = 2, brk = true } }, fx = { { 0, "aura", { dur = 1.8, size = 11 } }, tele(1.8, 0, 34), { 1.8, "flash", {} }, { 1.8, "spikering", { r = 16, n = 20, size = 13 } }, { 1.88, "spikering", { r = 28, n = 32, size = 16 } }, { 1.8, "dome", { r = 34, off = 0, dur = 0.9 } }, { 1.8, "shake", { p = 2.2 } } } },
 	},
 	Vael = {
+		gait = "drag", flourish = "fShoulder",
 		name = "VAEL, THE RIFTLORD", title = "He Who Opened the Sky", rank = "boss", stance = "heavy", hp = 11500, speed = 19, power = 1.05, scale = 1.8, poise = 1500,
 		color = C3(190, 70, 255), color2 = C3(255, 60, 120),
-		look = { skin = C3(58, 42, 82), top = C3(26, 20, 42), pants = C3(20, 16, 34), trim = C3(64, 44, 100), glow = C3(200, 80, 255), hair = C3(240, 230, 255), hairStyle = "swept", weapon = "greatsword", extras = { "horns", "pads", "spikes", "coat", "wings" }, eye = C3(255, 60, 120) },
+		look = { suit = C3(20, 16, 30), armor = C3(38, 30, 58), trim = C3(92, 70, 132), glow = C3(200, 70, 255), head = "skull", bone = C3(70, 58, 92), bulk = 1.22, weapon = "greatsword", gear = { "bigpads", "spikes", "horns", "cape", "legplates", "wings", "core" }, cloth = C3(40, 14, 60) },
 		combo = { m1("heavyR", 0.34, 105, 0.6, { "slash", { roll = 8, size = 15, dir = 1 } }, { off = 7, r = 11, kb = 16, lunge = 60 }), m1("heavyL", 0.34, 105, 0.6, { "slash", { roll = -8, size = 15, dir = -1 } }, { off = 7, r = 11, kb = 16, lunge = 60 }), m1("overhead", 0.44, 150, 1.0, { "slash", { roll = 90, size = 18, dir = -1 } }, { off = 9, r = 12, kb = 50, up = 36, lunge = 40 }) },
 		skills = {
 			{ name = "Void Crescents", anim = "spinSlash", animSpeed = 0.55, lock = 1.3, cd = 8, range = 80, proj = { t = 0.5, speed = 80, life = 1.3, r = 7, dmg = 115, kb = 24, up = 12, stun = 0.8, kind = "crescent", size = 11, n = 3, spread = 26, pierce = true }, fx = { { 0, "gather", { r = 9, dur = 0.45 } }, { 0.46, "slash", { roll = 0, size = 16, dir = 1, full = true } } } },

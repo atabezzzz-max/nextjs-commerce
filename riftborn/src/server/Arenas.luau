@@ -299,9 +299,12 @@ local function blossom(k, c, s, rng, leaf)
 	for i = 1, 9 do
 		local a = i * 2.4
 		local d = (if i <= 2 then 1 else 5.2) * s
-		local z = rng:NextNumber(6, 9) * s
+		local z = rng:NextNumber(8, 11.5) * s
 		local p = k.part(V(z, z * 0.8, z), c * CF(math.cos(a) * d, (15 + rng:NextNumber(-1.5, 3)) * s, math.sin(a) * d) * ANG(a, a, 0), leaf:Lerp(Color3.new(1, 1, 1), rng:NextNumber(0, 0.28)), M.Grass, { ghost = true })
 		p.CastShadow = true
+		local puff = Instance.new("SpecialMesh")
+		puff.MeshType = Enum.MeshType.Sphere
+		puff.Parent = p
 		if i == 1 then
 			k.emit(p, leaf, 5, 0.6, 7, 3, V(0.8, -1.4, 0))
 		end

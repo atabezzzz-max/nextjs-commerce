@@ -129,11 +129,11 @@ function Cinema.ultimate(model, total: number)
 	end
 	local s = model:GetAttribute("Scale") or 1
 	local cf = CFrame.lookAlong(root.Position, Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z))
-	local head = Vector3.new(0, 1.7 * s, 0)
+	local head = Vector3.new(0, 2.35 * s, 0)
 	Cinema.play({
 		{ total * 0.42, function(k)
 			local e = ease(k)
-			return CFrame.lookAt((cf * CFrame.new(2.2 * s - e * 1.2, -1.6 * s + e * 0.5, -6.4 * s + e * 1.6)).Position, cf.Position + head)
+			return CFrame.lookAt((cf * CFrame.new(2.0 * s - e * 1.1, 0.4 * s + e * 1.2 * s, -5.6 * s + e * 2.1 * s)).Position, cf.Position + head)
 		end, 48 },
 		{ total * 0.36, function(k)
 			local a = math.rad(-120 + 150 * ease(k))
@@ -156,12 +156,12 @@ function Cinema.boss(model, dur: number)
 	local cf = CFrame.lookAlong(root.Position, Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z))
 	Cinema.play({
 		{ dur * 0.3, function(k)
-			local y = -2.4 * s + ease(k) * 3.6 * s
+			local y = -2.4 * s + ease(k) * 4.4 * s
 			return CFrame.lookAt((cf * CFrame.new(1.6 * s, y, -5.5 * s)).Position, (cf * CFrame.new(0, y + 0.4 * s, 0)).Position)
 		end, 46 },
 		{ dur * 0.34, function(k)
 			local a = math.rad(-52 + 74 * k)
-			return CFrame.lookAt((cf * CFrame.Angles(0, a, 0) * CFrame.new(0, 1.2 * s, -7.4 * s)).Position, (cf * CFrame.new(0, 1.3 * s, 0)).Position)
+			return CFrame.lookAt((cf * CFrame.Angles(0, a, 0) * CFrame.new(0, 1.7 * s, -5.6 * s)).Position, (cf * CFrame.new(0, 2.2 * s, 0)).Position)
 		end, 44 },
 		{ dur * 0.36, function(k)
 			local e = ease(k)
@@ -187,7 +187,7 @@ function Cinema.victory(model, dur: number)
 	Cinema.play({ { dur, function(k)
 		local cf = CFrame.lookAlong(root.Position, Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z))
 		local a = math.rad(-35 + 60 * ease(k))
-		return CFrame.lookAt((cf * CFrame.Angles(0, a, 0) * CFrame.new(0, -0.8 * s, -9.5 * s)).Position, cf.Position + Vector3.new(0, 1.2 * s, 0))
+		return CFrame.lookAt((cf * CFrame.Angles(0, a, 0) * CFrame.new(0, -0.4 * s, -9 * s)).Position, cf.Position + Vector3.new(0, 1.5 * s, 0))
 	end, 52 } })
 end
 
