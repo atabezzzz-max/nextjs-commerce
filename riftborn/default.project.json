@@ -1,0 +1,15 @@
+{
+  "name": "Riftborn",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": { "$properties": { "StreamingEnabled": false, "Gravity": 150 } },
+    "ReplicatedStorage": { "Shared": { "$path": "src/shared" } },
+    "ServerScriptService": { "Server": { "$path": "src/server" } },
+    "StarterPlayer": {
+      "$properties": { "CameraMaxZoomDistance": 28, "CameraMinZoomDistance": 8 },
+      "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
+    },
+    "Players": { "$properties": { "CharacterAutoLoads": false } },
+    "Lighting": { "$properties": { "ClockTime": 17, "Brightness": 2.5, "GlobalShadows": true, "EnvironmentDiffuseScale": 0.6, "EnvironmentSpecularScale": 0.6 } }
+  }
+}
