@@ -158,9 +158,9 @@ function Rig.build(look, name: string?)
 	end
 	local function spike(x, y, z, rx, ry, rz, len, wid)
 		-- wedge pair = pointed lock of hair
-		local c = CF(x, y, z) * ANG(rad(rx), rad(ry), rad(rz))
-		deco("Head", V(wid, len, wid * 0.55), c * CF(0, len / 2, -wid * 0.27), hair, nil, "wedge")
-		deco("Head", V(wid, len, wid * 0.55), c * ANG(0, math.pi, 0) * CF(0, len / 2, -wid * 0.27), hair:Lerp(Color3.new(1, 1, 1), 0.08), nil, "wedge")
+		local c = CF(x, y, z) * ANG(rad(rx), rad(ry), rad(rz)) * ANG(0, math.pi / 2, 0)
+		deco("Head", V(wid * 0.8, len, wid * 0.55), c * CF(0, len / 2, -wid * 0.27), hair, nil, "wedge")
+		deco("Head", V(wid * 0.8, len, wid * 0.55), c * ANG(0, math.pi, 0) * CF(0, len / 2, -wid * 0.27), hair:Lerp(Color3.new(1, 1, 1), 0.08), nil, "wedge")
 	end
 	if style == "spiky" then
 		for i = -2, 2 do
@@ -243,7 +243,7 @@ function Rig.build(look, name: string?)
 			for _, s in { -1, 1 } do
 				local b = if s < 0 then "LeftUpperArm" else "RightUpperArm"
 				for i = 0, 2 do
-					deco(b, V(0.26, 0.9 - i * 0.14, 0.3), CF(s * 0.3, 0.75 - i * 0.12, -0.3 + i * 0.3) * ANG(0, 0, rad(-s * 40)), glow, M.Neon, "wedge")
+					deco(b, V(0.26, 0.9 - i * 0.14, 0.3), CF(s * 0.3, 0.75 - i * 0.12, -0.3 + i * 0.3) * ANG(0, 0, rad(-s * 40)) * ANG(0, rad(s * 90), 0), glow, M.Neon, "wedge")
 				end
 			end
 		elseif e == "scarf" then
@@ -275,7 +275,7 @@ function Rig.build(look, name: string?)
 		elseif e == "horns" then
 			for _, s in { -1, 1 } do
 				deco("Head", V(0.3, 0.6, 0.3), CF(s * 0.6, 0.62, -0.1) * ANG(0, 0, rad(-s * 50)), trim)
-				deco("Head", V(0.24, 1.0, 0.26), CF(s * 0.98, 1.15, -0.14) * ANG(0, 0, rad(-s * 12)), glow, M.Neon, "wedge")
+				deco("Head", V(0.24, 1.0, 0.26), CF(s * 0.98, 1.15, -0.14) * ANG(0, 0, rad(-s * 12)) * ANG(0, rad(s * 90), 0), glow, M.Neon, "wedge")
 			end
 		elseif e == "halo" then
 			for i = 0, 9 do
@@ -302,7 +302,7 @@ function Rig.build(look, name: string?)
 		elseif e == "crown" then
 			for i = 0, 7 do
 				local a = i / 8 * math.pi * 2
-				deco("Head", V(0.22, if i % 2 == 0 then 1.0 else 0.6, 0.2), CF(0, 0.72, 0.03) * ANG(0, a, 0) * CF(0, 0.28, -0.6) * ANG(rad(14), 0, 0), glow, M.Neon, "wedge")
+				deco("Head", V(0.22, if i % 2 == 0 then 1.0 else 0.6, 0.2), CF(0, 0.72, 0.03) * ANG(0, a, 0) * CF(0, 0.28, -0.6) * ANG(rad(14), 0, 0) * ANG(0, math.pi / 2, 0), glow, M.Neon, "wedge")
 			end
 		end
 	end
